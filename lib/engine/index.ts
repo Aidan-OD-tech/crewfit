@@ -1,5 +1,8 @@
 /** CrewFit engine: pure TypeScript, no React or network code (spec §4–5). */
-export { runEngine, summarize } from "./run";
+export { buildSummary, runEngine, summarize } from "./run";
+export { simulateCrew } from "./simulate";
+export { sizePeople } from "./size";
+export { chooseOrder, type OrderChoice } from "./order";
 export { normalizeChart, validateChart } from "./chart";
 export { validateCrew } from "./crew";
 export { loadPopulation, parsePopulationCsv } from "./population";

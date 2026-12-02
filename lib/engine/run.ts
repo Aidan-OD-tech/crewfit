@@ -3,12 +3,22 @@ import { normalizeChart, validateChart } from "./chart";
 import { validateCrew } from "./crew";
 import { buildFacts } from "./facts";
 import { KahanSum, cmpStr, maskedSum, pyRound } from "./numeric";
-import { chooseOrder } from "./order";
+import { chooseOrder, type OrderChoice } from "./order";
 import { loadPopulation } from "./population";
 import { roundToTotal } from "./quantities";
 import { simulateCrew } from "./simulate";
 import { sizePeople } from "./size";
-import type { BySex, Chart, Crew, EngineResult, NormalizedChart, OkResult, Population } from "./types";
+import type {
+  BySex,
+  Chart,
+  Crew,
+  EngineResult,
+  NormalizedChart,
+  OkResult,
+  Population,
+  SimulatedCrew,
+  SizedPeople,
+} from "./types";
 
 /**
  * The whole engine for one crew + one (parsed, not yet normalized) chart.
@@ -36,7 +46,20 @@ export function summarize(
 ): OkResult {
   const people = simulateCrew(pop, crew);
   const sized = sizePeople(people, chart);
-  const { chosen, nextBest, assigned, exact, up, method } = chooseOrder(people, sized, crew.max_skus);
+  const choice = chooseOrder(people, sized, crew.max_skus);
+  return buildSummary(crew, chart, warnings, people, sized, choice);
+}
+
+/** The summary + facts for already simulated, sized and ordered people (lets the pipeline time each step). */
+export function buildSummary(
+  crew: Crew,
+  chart: NormalizedChart,
+  warnings: string[],
+  people: SimulatedCrew,
+  sized: SizedPeople,
+  choice: OrderChoice,
+): OkResult {
+  const { chosen, nextBest, assigned, exact, up, method } = choice;
   const n = crew.headcount;
   const w = people.crewW;
   const N = people.n;

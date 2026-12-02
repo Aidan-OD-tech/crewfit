@@ -4,6 +4,25 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Phase 3 · Pipeline + API + first deploy (2026-12-02, deploy pending)
+**Done**
+- `lib/pipeline.ts`: parse → normalize → validate (→ repair once | reject) → simulate → size → order → summarize → explain → fill_and_check. Crew is validated before any model call. Each stage that ran goes in `stages[]` (name, status, detail, ms). A parse-time API failure returns `{status: "error", message}` (HTTP 502) with no internals.
+- Engine: `summarize` now calls `buildSummary(crew, chart, warnings, people, sized, choice)` so the pipeline can time simulate / size / order separately. No behavior change (13 fixtures still pass).
+- `lib/llm/explain.ts`: placeholder-only prompt (facts names + values as input), strict JSON `{text}`, 10 s budget (abort + race). `fillAndCheck` rejects any digit outside a placeholder (any script), unknown placeholders, stray braces, empty or very long drafts. `templateDraft` builds the fallback from the same placeholders and goes through the same check; its next step follows the top outside-chart reason (shorter → ask for a length below `{shortest_length_starts}`).
+- `app/api/plan/route.ts`: POST per the architecture contract, one JSON response, `maxDuration = 60`. Copies only the five crew fields; chart text capped at 20k chars. Optional `options.force_explain_failure: true` skips the explain call (added for the Phase 3 done-check; not in the architecture contract, harmless: it only forces the template).
+- `lib/engine/population.ts`: the default CSV path is written literally so Turbopack traces only `data/bridged_adults.csv` (it was tracing the whole project). `next.config.ts` also lists the CSV in `outputFileTracingIncludes` for `/api/plan`. Checked in `.next/.../route.js.nft.json`.
+- Bare page: server component reads the men's coverall text; "Try an example" → headline with exact + one-size-up split, women vs men, order table, explanation and its source.
+- Tests: `explain.test.ts` (fill-and-check rules, template text for the demo, template passes its check on every fixture, timeout aborts), `pipeline.test.ts` (fake models: full stage trace, template on bad draft / error / timeout / forced, garment stops before the engine, crew checked first, API error). Suite 76/76 with the real key.
+- Local check with the real key (dev server): example button returns the spec §9 order with an LLM explanation; curl with the garment text → `garment_chart`; forced failure → same order + template text.
+
+**Next**
+- Deploy to Vercel (needs Aidan's Vercel account: import the GitHub repo, set `OPENAI_API_KEY` and `OPENAI_MODEL`), then run the done-check on the deployed URL.
+
+**Open issues**
+- Headline shows engine decimals as JS prints them ("8" not "8.0"); Phase 4 formats numbers.
+
+---
+
 ## Phase 2 · Chart parsing (2026-12-02)
 **Done**
 - `lib/llm/client.ts`: server-only OpenAI client (Responses API, strict JSON schema). Key and model from `OPENAI_API_KEY` / `OPENAI_MODEL`; a refusal throws.

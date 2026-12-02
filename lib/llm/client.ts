@@ -11,6 +11,8 @@ export type CompleteJson = (req: {
   input: string;
   schemaName: string;
   schema: Record<string, unknown>;
+  /** aborts the request (used for the explanation's ~10 s budget) */
+  signal?: AbortSignal;
 }) => Promise<string>;
 
 export class LlmConfigError extends Error {}
@@ -29,13 +31,16 @@ function getClient(): OpenAI {
   return client;
 }
 
-export const openaiCompleteJson: CompleteJson = async ({ instructions, input, schemaName, schema }) => {
-  const res = await getClient().responses.create({
-    model: getModel(),
-    instructions,
-    input,
-    text: { format: { type: "json_schema", name: schemaName, schema, strict: true } },
-  });
+export const openaiCompleteJson: CompleteJson = async ({ instructions, input, schemaName, schema, signal }) => {
+  const res = await getClient().responses.create(
+    {
+      model: getModel(),
+      instructions,
+      input,
+      text: { format: { type: "json_schema", name: schemaName, schema, strict: true } },
+    },
+    signal ? { signal, maxRetries: 0 } : undefined,
+  );
   for (const item of res.output) {
     if (item.type !== "message") continue;
     for (const part of item.content) {

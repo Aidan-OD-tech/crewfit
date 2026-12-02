@@ -1,0 +1,127 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import type { Chart } from "@/lib/engine/types";
+import type { WireChart } from "@/lib/llm/chart-schema";
+import type { CompleteJson } from "@/lib/llm/client";
+import { runPipeline } from "@/lib/pipeline";
+
+// The whole pipeline with fake model calls (offline). The real-key run is the deployed done-check.
+
+const ROOT = path.resolve(__dirname, "..");
+const DEMO = { headcount: 35, pct_women: 60, age_min: 22, age_max: 55, max_skus: 5 };
+const readJson = (p: string) => JSON.parse(readFileSync(path.join(ROOT, p), "utf8"));
+
+/** A structured chart as the parser would emit it. */
+function toWire(c: Chart): WireChart {
+  const dim = (d: string) => c.dims[d]?.map(([lo, hi]) => ({ lo, hi })) ?? null;
+  return {
+    name: c.name,
+    units: c.units as "in" | "cm",
+    weight_units: c.weight_units ?? null,
+    measure: c.measure as WireChart["measure"],
+    sizes: c.sizes,
+    dims: {
+      chest: dim("chest"),
+      waist: dim("waist"),
+      hip: dim("hip"),
+      thigh: dim("thigh"),
+      stature: dim("stature"),
+      weight: dim("weight"),
+    },
+    lengths: Object.entries(c.lengths_height_in ?? {}).map(([name, [lo, hi]]) => ({ name, lo_in: lo, hi_in: hi })),
+    rules: c.rules ?? [],
+    unrecognized: c.unrecognized ?? [],
+    parse_notes: "",
+  };
+}
+
+const parseAs = (chartFile: string): CompleteJson => async () => JSON.stringify(toWire(readJson(`data/charts/${chartFile}`)));
+const explainWith = (text: string): CompleteJson => async () => JSON.stringify({ text });
+const noCall: CompleteJson = async () => {
+  throw new Error("should not be called");
+};
+
+describe("runPipeline", () => {
+  it("returns the demo order with the LLM explanation and a full stage trace", async () => {
+    const res = await runPipeline(DEMO, "chart text", {
+      parseComplete: parseAs("carhartt_mens_coverall.json"),
+      explainComplete: explainWith("Order {order_skus}. It covers {covered_people} of {headcount} people."),
+    });
+    if (res.status !== "ok") throw new Error(res.status);
+    const want = readJson("data/fixtures/crews/expected/01_demo_mixed_crew_mens_coverall.json");
+    expect(res.result.order).toEqual(want.order);
+    expect(res.result.facts).toEqual(want.facts);
+    expect(res.explanation_source).toBe("llm");
+    expect(res.explanation).toContain("It covers 19 of 35 people.");
+    expect(res.stages.map((s) => s.stage)).toEqual([
+      "parse_chart",
+      "normalize",
+      "validate_chart",
+      "simulate",
+      "size",
+      "order",
+      "summarize",
+      "explain",
+      "fill_and_check",
+    ]);
+    expect(res.stages.every((s) => s.status === "done")).toBe(true);
+  });
+
+  it("falls back to the template when the draft has a number of its own", async () => {
+    const res = await runPipeline(DEMO, "chart text", {
+      parseComplete: parseAs("carhartt_mens_coverall.json"),
+      explainComplete: explainWith("It covers 19 people."),
+    });
+    if (res.status !== "ok") throw new Error(res.status);
+    expect(res.explanation_source).toBe("template");
+    expect(res.explanation).toContain("about 19 of 35 people (55%)");
+    expect(res.stages.at(-1)).toMatchObject({ stage: "fill_and_check", status: "failed" });
+  });
+
+  it("falls back to the template when the explain call errors or times out", async () => {
+    for (const explainComplete of [noCall, (() => new Promise(() => {})) as CompleteJson]) {
+      const res = await runPipeline(DEMO, "chart text", {
+        parseComplete: parseAs("carhartt_mens_coverall.json"),
+        explainComplete,
+        explainTimeoutMs: 20,
+      });
+      if (res.status !== "ok") throw new Error(res.status);
+      expect(res.explanation_source).toBe("template");
+      expect(res.stages.find((s) => s.stage === "explain")?.status).toBe("failed");
+      expect(res.stages.at(-1)).toMatchObject({ stage: "fill_and_check", status: "skipped" });
+    }
+  });
+
+  it("can be told to skip the explain call (deployed done-check)", async () => {
+    const res = await runPipeline(DEMO, "chart text", {
+      parseComplete: parseAs("carhartt_mens_coverall.json"),
+      explainComplete: noCall,
+      forceExplainFailure: true,
+    });
+    if (res.status !== "ok") throw new Error(res.status);
+    expect(res.explanation_source).toBe("template");
+    expect(res.stages.find((s) => s.stage === "explain")?.status).toBe("skipped");
+  });
+
+  it("stops at a garment chart without calling the engine or the explainer", async () => {
+    const res = await runPipeline(DEMO, "chart text", {
+      parseComplete: parseAs("test_garment_flat_synthetic.json"),
+      explainComplete: noCall,
+    });
+    expect(res.status).toBe("rejected");
+    if (res.status !== "rejected") return;
+    expect(res.reason_code).toBe("garment_chart");
+    expect(res.stages.map((s) => s.stage)).toEqual(["parse_chart", "normalize", "validate_chart"]);
+  });
+
+  it("checks the crew before any model call", async () => {
+    const res = await runPipeline({ ...DEMO, headcount: 3 }, "chart text", { parseComplete: noCall });
+    expect(res.status).toBe("invalid_input");
+  });
+
+  it("reports an API failure while parsing as an error, without details", async () => {
+    const res = await runPipeline(DEMO, "chart text", { parseComplete: noCall });
+    expect(res).toMatchObject({ status: "error", message: "Couldn't reach the chart reader. Please try again." });
+  });
+});

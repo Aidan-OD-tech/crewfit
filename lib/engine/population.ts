@@ -25,8 +25,17 @@ export function populationPath(): string {
   return path.join(process.cwd(), "data", "bridged_adults.csv");
 }
 
-/** Load once per server instance and cache (docs/architecture.md, performance notes). */
-export function loadPopulation(file = populationPath()): Population {
-  if (!cached) cached = parsePopulationCsv(readFileSync(file, "utf8"));
+/**
+ * Load once per server instance and cache (docs/architecture.md, performance notes).
+ * The default path is spelled out literally so the bundler traces only this file into the
+ * deployment, not the whole project.
+ */
+export function loadPopulation(file?: string): Population {
+  if (!cached) {
+    const text = file
+      ? readFileSync(/* turbopackIgnore: true */ file, "utf8")
+      : readFileSync(path.join(process.cwd(), "data", "bridged_adults.csv"), "utf8");
+    cached = parsePopulationCsv(text);
+  }
   return cached;
 }
