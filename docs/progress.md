@@ -14,13 +14,13 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - Scripts: `typecheck` = `next typegen && tsc --noEmit` (typegen is needed for Next's global `LayoutProps` type); `test` = `vitest run` with `tests/setup.test.ts` (alias smoke test).
 - `@types/node` bumped to ^24 to match Node 24 and Vitest 5's peer range.
 - `.claude/launch.json` starts the dev server for the Claude desktop preview.
+- Pushed to the public GitHub repo https://github.com/Aidan-OD-tech/crewfit (`origin`, branch `main`). `gh` lives at `~/.local/bin/gh` (not on PATH by default).
 - Lint, typecheck, test and `next build` all pass.
 
 **Next**
 - Phase 1: engine in `lib/engine/` + `tests/engine.test.ts` against the 13 fixtures.
 
 **Open issues**
-- Not pushed yet: `gh` isn't installed and there is no GitHub remote. Create the GitHub repo, add it as `origin` and push.
 - `shadcn` is a runtime dependency because `globals.css` imports `shadcn/tailwind.css`.
 
 ---
