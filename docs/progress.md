@@ -4,7 +4,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
-## Phase 3 · Pipeline + API + first deploy (2026-12-02, deploy pending)
+## Phase 3 · Pipeline + API + first deploy (2026-12-02)
 **Done**
 - `lib/pipeline.ts`: parse → normalize → validate (→ repair once | reject) → simulate → size → order → summarize → explain → fill_and_check. Crew is validated before any model call. Each stage that ran goes in `stages[]` (name, status, detail, ms). A parse-time API failure returns `{status: "error", message}` (HTTP 502) with no internals.
 - Engine: `summarize` now calls `buildSummary(crew, chart, warnings, people, sized, choice)` so the pipeline can time simulate / size / order separately. No behavior change (13 fixtures still pass).
@@ -15,11 +15,16 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - Tests: `explain.test.ts` (fill-and-check rules, template text for the demo, template passes its check on every fixture, timeout aborts), `pipeline.test.ts` (fake models: full stage trace, template on bad draft / error / timeout / forced, garment stops before the engine, crew checked first, API error). Suite 76/76 with the real key.
 - Local check with the real key (dev server): example button returns the spec §9 order with an LLM explanation; curl with the garment text → `garment_chart`; forced failure → same order + template text.
 
+- **Deployed:** https://crewfit-theta.vercel.app (Vercel project `crewfit`, deployed with `npx vercel deploy --prod` from this folder). `OPENAI_API_KEY` and `OPENAI_MODEL` set for Production and Preview.
+- **Done-check on the deployed URL (2026-12-02, real key): all three pass.** Example → L·Short 6, L·Regular 3, XL·Short 3, 2XL·Regular 4, 3XL·Short 3 (19 units), 19.3 covered = 11.4 exact + 8.0 one size up, LLM explanation passed fill-and-check (parse ~11 s, explain ~4 s, engine < 1 s; the deployed route reads `bridged_adults.csv`). Garment text → `rejected` / `garment_chart`. `force_explain_failure` → same order with the template text.
+
 **Next**
-- Deploy to Vercel (needs Aidan's Vercel account: import the GitHub repo, set `OPENAI_API_KEY` and `OPENAI_MODEL`), then run the done-check on the deployed URL.
+- Phase 4: the full UI per `docs/design.md`.
 
 **Open issues**
 - Headline shows engine decimals as JS prints them ("8" not "8.0"); Phase 4 formats numbers.
+- `vercel link` couldn't connect the GitHub repo (the Vercel GitHub app likely isn't installed for it), so pushes don't auto-deploy. Deploy with `npx vercel deploy --prod`, or install the app and run `vercel git connect`.
+- `vercel link` added `VERCEL_OIDC_TOKEN` to `.env.local` and `.env*` to `.gitignore`; the `.gitignore` change was reverted (it would hide `.env.example`; `.env.local` is already ignored).
 
 ---
 
