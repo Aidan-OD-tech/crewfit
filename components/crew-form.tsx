@@ -110,7 +110,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
         <div className="flex items-center gap-2">
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="icon"
             aria-label="One fewer SKU"
             disabled={disabled || !(skus > 1)}
@@ -129,7 +129,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           />
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="icon"
             aria-label="One more SKU"
             disabled={disabled || !(skus < 10)}

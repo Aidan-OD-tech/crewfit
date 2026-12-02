@@ -27,8 +27,8 @@ export function OrderTable({ r, oneSizeUp }: { r: OkResult; oneSizeUp: Record<st
                   <span className="font-medium">{o.sku}</span>
                   {up >= 0.5 && (
                     <Badge
-                      variant="outline"
-                      className="border-status-covered-up text-foreground"
+                      variant="secondary"
+                      className="bg-status-covered-soft text-foreground"
                       title={`About ${one(up)} of the people on this line wear it one size up`}
                     >
                       includes one size up

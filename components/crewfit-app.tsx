@@ -94,7 +94,7 @@ export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> 
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
-      <form onSubmit={onSubmit} className="flex flex-col gap-8 self-start rounded-lg border bg-card p-5 sm:p-6">
+      <form onSubmit={onSubmit} className="flex flex-col gap-8 self-start rounded-lg border bg-card p-5 sm:p-6 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
         <CrewForm draft={draft} errors={errors} onChange={setField} disabled={running} />
         <ChartInput
           value={chartText}
@@ -117,7 +117,7 @@ export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> 
         </div>
       </form>
 
-      <div ref={resultsRef} className="flex scroll-mt-6 flex-col gap-6" aria-live="polite" aria-busy={running}>
+      <div ref={resultsRef} className="flex scroll-mt-6 flex-col gap-8" aria-live="polite" aria-busy={running}>
         {view.kind === "empty" && <EmptyState onExample={onExample} />}
         {view.kind === "running" && (
           <div className="rounded-lg border bg-card p-6">

@@ -7,21 +7,27 @@
 
 :root {
   /* Base */
-  --color-bg: #faf8f5; /* warm off-white page background */
+  --color-bg: #f7f5f1; /* quiet off-white page background */
   --color-surface: #ffffff; /* cards */
-  --color-text: #1f2933; /* slate/charcoal */
-  --color-muted: #5b6670; /* supporting text (AA on bg and surface) */
-  --color-border: #e3ded6; /* thin borders */
+  --color-text: #2b3036; /* charcoal: body text and the headline number (12:1 on bg) */
+  --color-muted: #5b6670; /* supporting text (AA on bg, surface and soft) */
+  --color-border: #e6e2da; /* thin borders */
+  --color-soft: #f0ede7; /* soft fill: chips, pills, secondary buttons, empty bar track */
+  --color-track: #a8a39a; /* the one neutral slider track */
+  --color-focus: #7d8288; /* keyboard focus ring (neutral, so the accent stays on the button) */
 
-  /* One accent: deep safety orange, used sparingly */
-  --color-accent: #c2410c;
+  /* One accent: soft terracotta. Only the primary button uses it. */
+  --color-accent: #b5583c; /* white text on it is 4.7:1 */
+  --color-accent-hover: #a34d33;
   --color-accent-contrast: #ffffff;
 
-  /* Status: never used alone; always paired with an icon and words */
-  --color-covered: #2f7d4f; /* exact size */
-  --color-covered-up: #8cc5a0; /* one size up */
-  --color-warning: #b7791f; /* left out */
-  --color-error: #b4443c; /* rejected / error */
+  /* Status: never used alone; always paired with an icon and words.
+     Amber and the green tint are fills and rules only; text on or beside them stays charcoal. */
+  --color-covered: #2f7d4f; /* exact size (5:1 as text on white) */
+  --color-covered-up: #a9d4b8; /* one size up: a tint of the same green */
+  --color-covered-soft: #dcefe3; /* pill fill for "includes one size up" */
+  --color-warning: #c9953a; /* outside the chart / left out */
+  --color-error: #b4443c; /* rejected / error only */
 
   /* Type */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,

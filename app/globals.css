@@ -23,6 +23,9 @@
   --color-status-covered-up: var(--color-covered-up);
   --color-status-warning: var(--color-warning);
   --color-status-error: var(--color-error);
+  --color-status-covered-soft: var(--color-covered-soft);
+  --color-track: var(--color-track);
+  --color-primary-hover: var(--color-accent-hover);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
@@ -62,16 +65,16 @@
   --popover-foreground: var(--color-text);
   --primary: var(--color-accent);
   --primary-foreground: var(--color-accent-contrast);
-  --secondary: var(--color-bg);
+  --secondary: var(--color-soft);
   --secondary-foreground: var(--color-text);
-  --muted: var(--color-bg);
+  --muted: var(--color-soft);
   --muted-foreground: var(--color-muted);
-  --accent: var(--color-bg);
+  --accent: var(--color-soft);
   --accent-foreground: var(--color-text);
   --destructive: var(--color-error);
   --border: var(--color-border);
   --input: var(--color-border);
-  --ring: var(--color-accent);
+  --ring: var(--color-focus);
   --chart-1: var(--color-covered);
   --chart-2: var(--color-covered-up);
   --chart-3: var(--color-muted);
@@ -84,7 +87,7 @@
   --sidebar-accent: var(--color-bg);
   --sidebar-accent-foreground: var(--color-text);
   --sidebar-border: var(--color-border);
-  --sidebar-ring: var(--color-accent);
+  --sidebar-ring: var(--color-focus);
 }
 
 @layer base {

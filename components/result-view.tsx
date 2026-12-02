@@ -1,6 +1,7 @@
-import { ArrowRight, CircleAlert } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import { ConfidenceCard } from "@/components/confidence-card";
 import { CoverageBars } from "@/components/coverage-bars";
+import { Disclosure } from "@/components/disclosure";
 import { LeftOutPanel } from "@/components/left-out-panel";
 import { OrderTable } from "@/components/order-table";
 import { WorkTrace } from "@/components/work-trace";
@@ -9,7 +10,7 @@ import type { PlanResponse } from "@/lib/pipeline";
 
 type Ok = Extract<PlanResponse, { status: "ok" }>;
 
-/** The result, top to bottom (docs/design.md): headline, order, who's left out, next step, confidence, trace. */
+/** The result, top to bottom (docs/design.md): headline + bars + order, who's left out (with the next step), confidence, trace. */
 export function ResultView({ res }: { res: Ok }) {
   const r = res.result;
   const f = r.facts;
@@ -19,76 +20,75 @@ export function ResultView({ res }: { res: Ok }) {
   const dimsUnique = [...new Set(dims)];
 
   return (
-    <div className="flex flex-col gap-6">
-      <section aria-labelledby="headline" className="flex flex-col gap-4 rounded-lg border bg-card p-5">
-        <p className="text-xs text-muted-foreground">
-          {r.chart} · {r.crew.headcount} people, {r.crew.pct_women}% women, ages {r.crew.age_min}–{r.crew.age_max}, up
-          to {r.crew.max_skus} SKUs
-        </p>
-        {noOrder ? (
-          <h2 id="headline" className="flex items-start gap-2 text-xl font-semibold">
-            <CircleAlert className="mt-1 size-5 shrink-0 text-status-warning" aria-hidden />
-            This chart fits almost no one in this crew.
-          </h2>
-        ) : (
-          <div className="flex flex-col gap-1">
-            <h2 id="headline" className="text-xl leading-snug font-semibold sm:text-2xl">
-              This order fits about{" "}
-              <span className="text-primary tabular-nums">
-                {f.covered_people} of {f.headcount}
-              </span>{" "}
-              people ({f.covered_pct})
+    <div className="flex flex-col gap-8">
+      {/* First screen: headline, women and men bars, the order. */}
+      <section aria-labelledby="headline" className="flex flex-col gap-6 rounded-lg border bg-card p-5 sm:p-6">
+        <div className="flex flex-col gap-3">
+          <p className="text-xs text-muted-foreground">
+            {r.chart} · {r.crew.headcount} people, {r.crew.pct_women}% women, ages {r.crew.age_min}–{r.crew.age_max},
+            up to {r.crew.max_skus} SKUs
+          </p>
+          {noOrder ? (
+            <h2 id="headline" className="flex items-start gap-2 text-xl font-semibold">
+              <CircleAlert className="mt-1 size-5 shrink-0 text-status-warning" aria-hidden />
+              This chart fits almost no one in this crew.
             </h2>
-            <p className="text-base">
-              <span className="font-semibold text-status-covered tabular-nums">{f.exact_people}</span> in their exact
-              size
-              {f.one_size_up_people !== "0" ? (
-                <>
-                  {" "}
-                  and <span className="font-semibold tabular-nums">{f.one_size_up_people}</span> one size up{" "}
-                  <span className="text-muted-foreground">(plan a try-on)</span>
-                </>
-              ) : (
-                <span className="text-muted-foreground"> (nobody needs one size up)</span>
-              )}
+          ) : (
+            <div className="flex flex-col gap-1">
+              <h2 id="headline" className="text-xl leading-snug font-semibold sm:text-2xl">
+                This order fits about{" "}
+                <span className="tabular-nums">
+                  {f.covered_people} of {f.headcount}
+                </span>{" "}
+                people ({f.covered_pct})
+              </h2>
+              <p className="text-base">
+                <span className="font-semibold text-status-covered tabular-nums">{f.exact_people}</span> in their exact
+                size
+                {f.one_size_up_people !== "0" ? (
+                  <>
+                    {" "}
+                    and <span className="font-semibold tabular-nums">{f.one_size_up_people}</span> one size up{" "}
+                    <span className="text-muted-foreground">(plan a try-on)</span>
+                  </>
+                ) : (
+                  <span className="text-muted-foreground"> (nobody needs one size up)</span>
+                )}
+              </p>
+            </div>
+          )}
+          {r.confidence.not_checked.length > 0 && (
+            <p className="flex items-start gap-1.5 text-sm font-medium">
+              <CircleAlert className="mt-0.5 size-4 shrink-0 text-status-warning" aria-hidden />
+              Not checked: {r.confidence.not_checked.join(", ")}
             </p>
+          )}
+        </div>
+
+        <CoverageBars r={r} />
+
+        {!noOrder && (
+          <div className="flex flex-col gap-2 border-t pt-5">
+            <h3 id="order-h" className="text-base font-semibold">
+              Suggested order
+            </h3>
+            <OrderTable r={r} oneSizeUp={res.order_one_size_up ?? {}} />
           </div>
         )}
-        {r.confidence.not_checked.length > 0 && (
-          <p className="text-sm font-medium text-status-warning">Not checked: {r.confidence.not_checked.join(", ")}</p>
-        )}
-        <CoverageBars r={r} />
-        <p className="text-sm leading-relaxed">{res.explanation}</p>
+
+        <div className="border-t pt-4">
+          <Disclosure title="Read the full summary" flat>
+            <p className="max-w-prose text-sm leading-relaxed">{res.explanation}</p>
+          </Disclosure>
+        </div>
       </section>
 
-      {!noOrder && (
-        <section aria-labelledby="order-h" className="flex flex-col gap-2 rounded-lg border bg-card p-5">
-          <h3 id="order-h" className="text-base font-semibold">
-            Suggested order
-          </h3>
-          <OrderTable r={r} oneSizeUp={res.order_one_size_up ?? {}} />
-        </section>
-      )}
+      <LeftOutPanel r={r} nextStep={step} />
 
-      <LeftOutPanel r={r} />
-
-      {step && (
-        <section
-          aria-labelledby="next-h"
-          className="flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/5 p-5"
-        >
-          <ArrowRight className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-          <div>
-            <h3 id="next-h" className="text-base font-semibold">
-              Next step
-            </h3>
-            <p className="text-sm">{step}</p>
-          </div>
-        </section>
-      )}
-
-      <ConfidenceCard r={r} dims={dimsUnique} />
-      <WorkTrace stages={res.stages} chart={res.chart} explanationSource={res.explanation_source} />
+      <div className="flex flex-col gap-4">
+        <ConfidenceCard r={r} dims={dimsUnique} />
+        <WorkTrace stages={res.stages} chart={res.chart} explanationSource={res.explanation_source} />
+      </div>
     </div>
   );
 }

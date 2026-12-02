@@ -1,9 +1,12 @@
-import { UserX } from "lucide-react";
+import { ArrowRight, UserX } from "lucide-react";
 import type { OkResult } from "@/lib/engine/types";
 import { one } from "@/lib/ui/format";
 
-/** Layer 2: who's left out. Amber card, never colour alone (icon + words + numbers). */
-export function LeftOutPanel({ r }: { r: OkResult }) {
+/**
+ * Layer 2: who's left out, with the next step at the end. White card with a thin amber rule;
+ * never colour alone (icon + words + numbers).
+ */
+export function LeftOutPanel({ r, nextStep }: { r: OkResult; nextStep?: string | null }) {
   const o = r.outside_order;
   // reasons that round to 0.0 people are noise; the engine still reports them
   const reasons = Object.entries(o.outside_chart_by_reason).filter(([, n]) => n > 0);
@@ -13,10 +16,10 @@ export function LeftOutPanel({ r }: { r: OkResult }) {
   return (
     <section
       aria-labelledby="left-out-h"
-      className="flex flex-col gap-5 rounded-lg border border-status-warning/40 bg-status-warning/5 p-5"
+      className="flex flex-col gap-6 rounded-lg border border-l-[3px] border-l-status-warning bg-card p-5 sm:p-6"
     >
-      <h3 id="left-out-h" className="flex items-center gap-2 text-base font-semibold">
-        <UserX className="size-4 text-status-warning" aria-hidden />
+      <h3 id="left-out-h" className="flex items-center gap-2 text-lg font-semibold">
+        <UserX className="size-5 text-status-warning" aria-hidden />
         Who&apos;s left out
       </h3>
 
@@ -30,7 +33,7 @@ export function LeftOutPanel({ r }: { r: OkResult }) {
             <>
               <ul className="flex flex-wrap gap-2">
                 {o.add_next.map((a) => (
-                  <li key={a.sku} className="rounded-md border bg-card px-3 py-1.5 text-sm">
+                  <li key={a.sku} className="rounded-md bg-muted px-3 py-1.5 text-sm">
                     Add <span className="font-semibold">{a.sku}</span>:{" "}
                     <span className="tabular-nums">+{one(a.adds_exact_expected)}</span> in their exact size,{" "}
                     <span className="tabular-nums">+{one(a.adds_covered_expected)}</span> newly covered
@@ -94,6 +97,16 @@ export function LeftOutPanel({ r }: { r: OkResult }) {
           </ul>
         )}
       </div>
+
+      {nextStep && (
+        <div className="flex items-start gap-3 rounded-md border border-l-[3px] border-l-status-covered bg-card p-4">
+          <ArrowRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <div className="flex flex-col gap-0.5">
+            <h4 className="text-sm font-semibold">Next step</h4>
+            <p className="text-sm">{nextStep}</p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

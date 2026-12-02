@@ -7,7 +7,7 @@ export function RunningSteps() {
   return (
     <div className="flex flex-col gap-4" role="status" aria-live="polite">
       <div className="flex items-center gap-2 text-sm font-medium">
-        <Loader2 className="size-4 animate-spin text-primary" aria-hidden />
+        <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden />
         Working… reading a chart usually takes 10 to 30 seconds.
       </div>
       <ol className="flex flex-col gap-2">

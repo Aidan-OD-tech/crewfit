@@ -18,7 +18,7 @@ export function ExampleButtons({ onExample, disabled }: { onExample: (k: Example
         <Button
           key={e.key}
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           disabled={disabled}
           onClick={() => onExample(e.key)}

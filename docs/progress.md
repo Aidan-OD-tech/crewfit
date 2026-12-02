@@ -4,6 +4,23 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## UI restyle: calmer look (2026-12-02)
+**Pre-restyle version**
+- Git tag `v1-before-restyle` (commit `2877a19`), pushed to GitHub.
+- Live pre-restyle deployment (permanent URL): https://crewfit-dh193w72e-aidan-o-driscoll.vercel.app. Until this restyle was deployed, https://crewfit-theta.vercel.app pointed at it.
+
+**Done** (look only; no numbers or behavior changed)
+- `styles/tokens.css`: one accent, a soft terracotta `#b5583c`, used only by the primary button (white text 4.7:1). Charcoal text `#2b3036`. One green (`--color-covered` solid for exact, `--color-covered-up` tint for one size up) and one muted amber `#c9953a` for outside the chart; the brown is gone. Red (`--color-error`) is for errors only. New tokens: `--color-soft` (chip / pill / secondary-button fill), `--color-track`, `--color-focus` (neutral focus ring), `--color-accent-hover`, `--color-covered-soft`.
+- Headline number is charcoal. Step numbers, the spinner and focus rings no longer use the accent.
+- Who's left out and error cards: white with a thin colored left border, no fill. **Next step now sits inside Who's left out** (green left border).
+- Chips, the "includes one size up" pill, example buttons and the SKU stepper: soft fill, no outline. Crew-mix slider: one neutral track.
+- Layout: input panel is sticky on desktop (scrolls inside itself if taller than the window). Headline, women and men bars and the order table share one card and fit the first screen at 1280×800. The summary paragraph is under a collapsed **Read the full summary**. Confidence and method stay collapsed below Who's left out. Section spacing 24 → 32 px.
+- Amber and the green tint are fills and rules only; all text beside them is charcoal or the muted gray, so text contrast stays AA (lowest: white on the button 4.7:1, green number 5.0:1, muted text on soft fill 5.0:1).
+- `docs/design.md` updated to match. Suite 89/89; lint and typecheck pass.
+- Local check, all three example buttons: men's 19 of 35 (11 + 8), same order; women's 22 of 35, M 2, L 4, XL 8, 2XL 8; laid-flat → garment card. No console errors.
+
+---
+
 ## UI: balanced crew-mix slider (2026-12-02)
 **Done**
 - `components/crew-mix-slider.tsx` replaces the share-of-women slider + number box: one bar split by the thumb, men's share on the left, women's on the right, both readouts update while dragging. Built on the Base UI slider primitive (the shadcn wrapper doesn't pass thumb props). The slider's own position is men %; the form state and the API still get `pct_women = 100 − men`, so the engine contract is unchanged.

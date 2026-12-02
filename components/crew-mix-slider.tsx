@@ -43,10 +43,8 @@ export function CrewMixSlider({
         className="w-full"
       >
         <SliderPrimitive.Control className="relative flex h-6 w-full touch-none items-center select-none data-disabled:opacity-50">
-          <SliderPrimitive.Track className="relative h-2.5 w-full grow overflow-hidden rounded-full bg-primary">
-            {/* left of the thumb = men */}
-            <SliderPrimitive.Indicator className="h-full bg-muted-foreground" />
-          </SliderPrimitive.Track>
+          {/* one neutral track: the readouts above say which side is which */}
+          <SliderPrimitive.Track className="relative h-1.5 w-full grow rounded-full bg-track" />
           <SliderPrimitive.Thumb
             aria-label="Crew mix, men to women"
             aria-describedby={describedBy}

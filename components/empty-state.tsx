@@ -21,7 +21,7 @@ export function EmptyState({ onExample }: { onExample: (k: ExampleKey) => void }
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">
               {i + 1}
             </span>
             <div>
@@ -33,7 +33,7 @@ export function EmptyState({ onExample }: { onExample: (k: ExampleKey) => void }
       </ol>
 
       <figure className="flex flex-col gap-2 rounded-md border border-dashed bg-background p-4">
-        <figcaption className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        <figcaption className="text-xs font-medium text-muted-foreground">
           What you get (sample)
         </figcaption>
         <p className="text-sm font-semibold">
