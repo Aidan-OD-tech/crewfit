@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { loadEnvConfig } from "@next/env";
 import { describe, expect, it } from "vitest";
 import { loadPopulation, normalizeChart, runEngine, type Chart, type NormalizedChart } from "@/lib/engine";
 import { readChart } from "@/lib/llm/read-chart";
@@ -10,7 +9,9 @@ import { readChart } from "@/lib/llm/read-chart";
 // count: run once with the real key and record the result in docs/progress.md.
 
 const ROOT = path.resolve(__dirname, "..");
-loadEnvConfig(ROOT);
+// Next's loader skips .env.local when NODE_ENV=test (Vitest sets it), so load it directly.
+const ENV_FILE = path.join(ROOT, ".env.local");
+if (existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
 const HAS_KEY = Boolean(process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL);
 
 const text = (name: string) => readFileSync(path.join(ROOT, "data/fixtures/charts", `${name}.txt`), "utf8");

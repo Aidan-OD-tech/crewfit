@@ -4,7 +4,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
-## Phase 2 · Chart parsing (2026-12-02, code done; real-key check pending)
+## Phase 2 · Chart parsing (2026-12-02)
 **Done**
 - `lib/llm/client.ts`: server-only OpenAI client (Responses API, strict JSON schema). Key and model from `OPENAI_API_KEY` / `OPENAI_MODEL`; a refusal throws.
 - `lib/llm/chart-schema.ts`: the parser's wire format. Strict schemas can't have free-form keys, so each supported dim is a nullable field (`{lo, hi}` per size) and length options are a list; `wireToChart` reshapes that into the spec §3 chart (no unit changes). Unsupported measurements can only go in `unrecognized`. `checkWireShape` is the spec's "JSON doesn't match the schema" check (repairable).
@@ -13,12 +13,14 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - `tests/read-chart.test.ts` (offline, fake model): wire conversion, strict schema, shape check, cm normalization, retry fed with problems, no third call, invalid JSON retry, garment / no-dims / implausible rejections without retry, empty text, API error.
 - `tests/parse.test.ts` (real key): the Phase 2 done-check. Men's, women's, women's cm and partial-inseam texts → reference JSON (±0.01, `unrecognized` compared case- and underscore-insensitively); garment → `garment_chart`; glove → `no_supported_dims` with hand circumference; women's text, cm text and structured chart → same engine result. Loads `.env.local` via `@next/env`; skipped without a key.
 
+- **Real-key run (2026-12-02, model `gpt-6.2-sol`): all 7 parse tests passed, twice in a row (~48 s per run).** Full suite 56/56. Done-check met.
+- Fix: Next's `loadEnvConfig` skips `.env.local` when `NODE_ENV=test`, so the tests were silently skipping; `parse.test.ts` now uses `process.loadEnvFile`.
+
 **Next**
-- Add `OPENAI_API_KEY` and `OPENAI_MODEL` to `.env.local`, run `npm test`, and record the real-key result here. Phase 2 isn't done until those 7 tests pass.
-- Then Phase 3.
+- Phase 3: pipeline + `/api/plan` + thin page + first Vercel deploy.
 
 **Open issues**
-- Real-key parse tests not run yet (no key on this machine).
+- The real-key tests make ~9 API calls per `npm test` (~48 s). If that gets slow or costly, split them into a separate script (e.g. `npm run test:llm`).
 
 ---
 
