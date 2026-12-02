@@ -4,6 +4,17 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Spec change: plausibility ceilings 70 → 90 in (2026-12-02, approved by Aidan)
+**Decision**
+- Chest, hip and waist upper bounds may go up to **90 in** (was 70); lower bounds and thigh (14–40) unchanged. 70 rejected real big-and-tall charts. Checked in `bridged_adults.csv`: 99th percentile waist 58.8, hip 60.7, chest 58.6 in; max waist 73.6, hip 73.7, chest 78.3 in.
+
+**Done**
+- `PLAUSIBLE_IN` updated in `scripts/reference_engine.py` and `lib/engine/constants.ts`; spec §4 table updated.
+- New fixture 15: `data/charts/test_big_tall_synthetic.json` (2XL–7XL, waist up to 73, hip up to 77) + `15_big_tall_waist_73.json` (50 people, 20% women, 25–60, max 4 SKUs) → `ok` (would have been `implausible` before). Expected results regenerated with the reference; 01–14 unchanged byte-for-byte. 12 (chest 20–26) is still rejected.
+- Tests: 15 fixtures; boundary tests (waist 73 accepted, an upper bound of 91 rejected as `implausible`). Suite 89/89 with the real key; lint and typecheck pass. Docs: data README, build plan, spec §9 count.
+
+---
+
 ## Spec change: no-table text and empty orders (2026-12-02, approved by Aidan)
 **Decisions**
 - **Text with no size table reads as "couldn't read".** New first check in `validate_chart` (spec §4): nothing measured at all (no `dims`, nothing in `unrecognized`) → `no_table`, **repairable**, checked before the garment/unclear/no-supported-dims checks. The pipeline retries the parse once, then returns `unreadable`. Before, such text came back as `unclear_chart` or `no_supported_dims` ("This chart sizes by none found"); that "none found" fallback is now unreachable and was removed.

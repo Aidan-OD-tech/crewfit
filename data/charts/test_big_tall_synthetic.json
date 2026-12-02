@@ -1,0 +1,15 @@
+{
+  "name": "Big & tall coverall (synthetic)",
+  "units": "in",
+  "measure": "body",
+  "sizes": ["2XL", "3XL", "4XL", "5XL", "6XL", "7XL"],
+  "dims": {
+    "waist": [[44, 48], [48, 52], [52, 56], [56, 61], [61, 67], [67, 73]],
+    "hip": [[50, 54], [54, 58], [58, 62], [62, 67], [67, 72], [72, 77]]
+  },
+  "lengths_height_in": null,
+  "rules": ["between sizes: buy the larger size"],
+  "unrecognized": [],
+  "parse_notes": "",
+  "source": "synthetic test fixture: big-and-tall body chart with waist above the old 70 in ceiling"
+}

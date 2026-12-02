@@ -76,7 +76,7 @@ Parsing rules for the prompt:
 | An unsupported measurement is in `dims` | Repairable | (move it to `unrecognized`) |
 | No supported dims | Reject | "This chart sizes by *hand circumference*. CrewFit can't estimate those measurements from the data it uses, so it won't guess." |
 | No sizes; duplicate size labels; a dim without exactly one range per size; lo > hi; ranges decrease across sizes; length options not shortest-to-tallest | Repairable | |
-| Implausible body values: any upper bound outside chest 28–70 in, hip 28–70, waist 22–70, thigh 14–40; length heights outside 48–84 in | Reject | "The chest values (20–26 in) aren't plausible body measurements. This may be a garment chart or a misread table; please check it." |
+| Implausible body values: any upper bound outside chest 28–90 in, hip 28–90, waist 22–90, thigh 14–40; length heights outside 48–84 in | Reject | "The chest values (20–26 in) aren't plausible body measurements. This may be a garment chart or a misread table; please check it." |
 | Some `unrecognized` measurements | Continue | Listed as "not checked" next to the coverage headline |
 
 Gaps between sizes are allowed (a value in a gap gets the larger size, §5).
@@ -147,7 +147,7 @@ Each stage's status and output is recorded in `stages[]` and returned with the r
 | **Red team 1** | Same crew, laid-flat garment chart (`test_garment_flat_synthetic.txt`) | Rejected (`garment_chart`); asks for the wearer's body-size chart |
 | Red team 2 | Same crew, glove chart (hand circumference) | Rejected (`no_supported_dims`) |
 | Red team 3 | Same crew, text with sizes named but no table (`test_no_table_synthetic.txt`) | Couldn't read (`no_table`, after one repair retry); no order |
-| Other checks | See `data/fixtures/crews/*.json` (14 cases) | Must match `expected/` |
+| Other checks | See `data/fixtures/crews/*.json` (15 cases) | Must match `expected/` |
 
 **Closing line for the demo:** "Before ordering, ask the supplier for a shorter length option, because the chart's shortest length starts at 5'3"."
 

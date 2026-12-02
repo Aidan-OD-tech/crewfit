@@ -36,7 +36,8 @@ UP_CREDIT = 0.5                              # a one-size-up fit counts half as 
 EXHAUSTIVE_LIMIT = 200_000
 MIN_HEADCOUNT, MAX_HEADCOUNT = 5, 500
 # plausible body ranges (inches): an upper bound outside these means a garment or misread chart
-PLAUSIBLE_IN = {"chest": (28, 70), "hip": (28, 70), "waist": (22, 70), "thigh": (14, 40)}
+# upper ceilings 90: the data's 99th percentile is ~59-61 in and its max 74-78, so big-and-tall charts pass
+PLAUSIBLE_IN = {"chest": (28, 90), "hip": (28, 90), "waist": (22, 90), "thigh": (14, 40)}
 SIMULATED_NOTE = "Crew is simulated from national data, not measured. Real crews vary."
 
 

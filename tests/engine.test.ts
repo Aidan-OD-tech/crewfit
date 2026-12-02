@@ -44,7 +44,7 @@ const cases = readdirSync(CREWS).filter((f) => f.endsWith(".json")).sort();
 describe("engine matches the reference fixtures", () => {
   const pop = loadPopulation(path.join(ROOT, "data/bridged_adults.csv"));
 
-  it("has all 14 fixtures", () => expect(cases).toHaveLength(14));
+  it("has all 15 fixtures", () => expect(cases).toHaveLength(15));
 
   for (const file of cases) {
     it(file, () => {
@@ -63,5 +63,21 @@ describe("engine matches the reference fixtures", () => {
       return { ...r, chart: undefined };
     };
     expect(run("11_all_women_womens_coverall_cm.json")).toEqual(run("03_all_women_womens_coverall.json"));
+  });
+});
+
+describe("plausibility ceilings (spec §4: chest, hip, waist up to 90 in)", () => {
+  const big = readJson(path.join(ROOT, "data/charts/test_big_tall_synthetic.json")) as Chart;
+  const crew: Crew = { headcount: 50, pct_women: 20, age_min: 25, age_max: 60, max_skus: 4 };
+
+  it("accepts a big-and-tall chart with waist up to 73 in", () => {
+    expect(runEngine(crew, big, loadPopulation()).status).toBe("ok");
+  });
+
+  it("still rejects an upper bound above 90 in", () => {
+    const waist = big.dims.waist.map(([lo, hi], i, all): [number, number] => [lo, i === all.length - 1 ? 91 : hi]);
+    const r = runEngine(crew, { ...big, dims: { ...big.dims, waist } } as Chart, loadPopulation());
+    expect(r.status).toBe("rejected");
+    if (r.status === "rejected") expect(r.reason_code).toBe("implausible");
   });
 });

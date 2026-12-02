@@ -24,7 +24,7 @@ One phase at a time. Each phase ends with its **done-check**, then lint + typech
 - `tests/engine.test.ts`: for every `data/fixtures/crews/*.json`, load its `chart_file`, run the engine, compare to `expected/`. Exact match for SKUs, order, statuses, reason codes, facts; numbers within ±0.1.
 - Match float behavior: compare scores rounded to 12 decimals, round normalized chart values to 0.01, stable sort for rounding ties.
 
-**Done-check:** all 14 fixture tests pass, including the rejections, the greedy case (09), the dropped-zero-lines case (08) and the cm case (11, identical to 03).
+**Done-check:** all 15 fixture tests pass, including the rejections, the greedy case (09), the dropped-zero-lines case (08) and the cm case (11, identical to 03).
 
 ## Phase 2 · Chart parsing (LLM)
 - `lib/llm/parse-chart.ts`: OpenAI call with a JSON schema (structured output) and the parsing rules from spec §3. Returns the raw parsed chart; normalization and validation are the engine's (Phase 1).

@@ -12,9 +12,10 @@ export const MIN_HEADCOUNT = 5;
 export const MAX_HEADCOUNT = 500;
 /** plausible body ranges (inches): an upper bound outside these means a garment or misread chart */
 export const PLAUSIBLE_IN: Record<string, [number, number]> = {
-  chest: [28, 70],
-  hip: [28, 70],
-  waist: [22, 70],
+  // ceilings 90: the data's 99th percentile is ~59-61 in and its max 74-78, so big-and-tall charts pass
+  chest: [28, 90],
+  hip: [28, 90],
+  waist: [22, 90],
   thigh: [14, 40],
 };
 export const SIMULATED_NOTE = "Crew is simulated from national data, not measured. Real crews vary.";

@@ -1,0 +1,11 @@
+{
+  "description": "Big-and-tall body chart with waist up to 73 in: must be accepted (plausibility ceiling is 90 in)",
+  "chart_file": "data/charts/test_big_tall_synthetic.json",
+  "crew": {
+    "headcount": 50,
+    "pct_women": 20,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 4
+  }
+}
