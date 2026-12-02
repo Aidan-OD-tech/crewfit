@@ -1,0 +1,3 @@
+TEST FIXTURE (synthetic, not a real vendor): size guide with no table
+Women's coverall size guide. Measure your body (bust, waist, hip) in inches over undergarments.
+Sizes: XS, S, M, L, XL. See the table below.

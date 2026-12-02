@@ -70,6 +70,11 @@ def validate_chart(c):
     probs, warns = [], []
     def bad(code, kind, msg): probs.append({"code": code, "kind": kind, "message": msg})
 
+    # nothing measured at all (no dims, nothing unrecognized): no size table was found.
+    # Checked first so text without a table reads as "couldn't read", not as a wrong-kind chart.
+    if not c.get("dims") and not c.get("unrecognized"):
+        bad("no_table", "repairable", "No size table found: the text has no body measurements.")
+        return probs, warns
     if c.get("measure") == "garment":
         bad("garment_chart", "reject", "This looks like a garment chart (the item measured, e.g. laid flat), "
             "not a body-size chart. Paste the chart for the wearer's body measurements.")
@@ -85,7 +90,7 @@ def validate_chart(c):
         bad("unsupported_in_dims", "repairable", f"Unsupported measurements were put in dims: {stray}")
     used = {d: r for d, r in c.get("dims", {}).items() if d in SUPPORTED_DIMS}
     if not used:
-        names = c.get("unrecognized") or stray or ["none found"]
+        names = c.get("unrecognized") or stray
         bad("no_supported_dims", "reject", f"This chart sizes by {', '.join(names)}. CrewFit can't estimate "
             "those measurements from the data it uses, so it won't guess.")
         return probs, warns

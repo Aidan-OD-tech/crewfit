@@ -121,7 +121,11 @@ export async function runPipeline(
   let explanation: string | null = null;
   let fallbackWhy = "";
   const t0 = Date.now();
-  if (opts.forceExplainFailure) {
+  if (result.order.length === 0) {
+    // nothing to explain: an empty order always uses the template (spec §6)
+    stages.push({ stage: "explain", status: "skipped", detail: "nothing ordered, so no explanation call", ms: 0 });
+    fallbackWhy = "nothing is ordered";
+  } else if (opts.forceExplainFailure) {
     stages.push({ stage: "explain", status: "skipped", detail: "explanation call turned off for this request", ms: 0 });
     fallbackWhy = "the explanation call was turned off";
   } else {

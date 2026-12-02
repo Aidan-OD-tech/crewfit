@@ -1,0 +1,12 @@
+{
+  "name": "Women's coverall (no table)",
+  "units": "in",
+  "measure": "body",
+  "sizes": ["XS", "S", "M", "L", "XL"],
+  "dims": {},
+  "lengths_height_in": null,
+  "rules": [],
+  "unrecognized": [],
+  "parse_notes": "The text names sizes and says to measure bust, waist and hip, but has no table of values.",
+  "source": "synthetic test fixture (no size table in the text)"
+}

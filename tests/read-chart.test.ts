@@ -101,6 +101,15 @@ describe("readChart", () => {
     if (r.status === "unreadable") expect(r.problems.map((p) => p.code)).toEqual(["duplicate_sizes"]);
   });
 
+  it("no table (nothing measured) → one retry, then unreadable, even if the measure is unclear", async () => {
+    const empty = wire({ measure: "unclear", dims: DIMS_NULL, lengths: [], unrecognized: [] });
+    const f = fake(empty, empty);
+    const r = await readChart("chart text", { complete: f.complete });
+    expect(r.status).toBe("unreadable");
+    expect(f.inputs).toHaveLength(2);
+    if (r.status === "unreadable") expect(r.problems.map((p) => p.code)).toEqual(["no_table"]);
+  });
+
   it("invalid JSON → retry", async () => {
     const f = fake("not json", wire());
     expect((await readChart("chart text", { complete: f.complete })).status).toBe("ok");

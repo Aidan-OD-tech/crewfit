@@ -70,6 +70,7 @@ Parsing rules for the prompt:
 | Check | Kind | Message / action |
 |---|---|---|
 | JSON doesn't match the schema | Repairable | |
+| **No table:** nothing measured at all (no `dims`, nothing in `unrecognized`). Checked before the `measure` checks below, so text without a size table never reads as a wrong-kind chart | Repairable | "No size table found: the text has no body measurements." (`no_table`); after the retry the UI shows "Couldn't find a size table in that text" |
 | `measure` is `garment` | Reject | "This looks like a garment chart (the item measured, e.g. laid flat), not a body-size chart. Paste the chart for the wearer's body measurements." |
 | `measure` is `unclear` | Reject | "Couldn't tell whether this chart describes the wearer's body or the garment…" |
 | An unsupported measurement is in `dims` | Repairable | (move it to `unrecognized`) |
@@ -111,6 +112,7 @@ Result JSON shape: see `data/fixtures/crews/expected/*.json`. Other statuses: `r
 - Output: 3–5 plain sentences for a buyer, written with **placeholders only**: `{covered_people} of {headcount} people`, `{covered_pct_women}`. Cover: what to order, how many it covers and how many of those get one size up (try-on), how women and men compare, the biggest reason people are left out, and one concrete next step (e.g. "Ask the supplier whether a length below {shortest_length_starts} exists").
 - **Fill and check (code):** reject the draft if it contains any digit outside a placeholder or any placeholder not in `facts`. Otherwise fill the values in. The LLM never types a number, so it can't attach a number to the wrong group.
 - If the draft fails the check, the call errors, or it takes longer than ~10 s: show the order anyway with a **template explanation** built from the same facts.
+- **Empty order** (nothing is ordered): there's nothing to explain, so skip the LLM call and always use the template.
 
 ## 7. Agent workflow
 
@@ -119,9 +121,10 @@ A fixed, visible pipeline with routing, checks and one bounded retry:
 ```
 parse_chart (LLM) → normalize → validate_chart (code)
      ├─ reject (garment / unclear / unsupported / implausible) → stop with message
-     ├─ repairable → repair_parse (LLM, once) → normalize → validate → still failing: "couldn't read"
+     ├─ repairable (incl. no table found) → repair_parse (LLM, once) → normalize → validate → still failing: "couldn't read"
      └─ ok → simulate_crew → size_people → choose_order → summarize + facts (code)
             → explain (LLM, placeholders) → fill_and_check (code) ─fail/timeout→ template
+              (empty order: skip explain, template)
 ```
 
 Each stage's status and output is recorded in `stages[]` and returned with the result, so the "How this was worked out" panel can show the decisions (which route was taken and why).
@@ -143,7 +146,8 @@ Each stage's status and output is recorded in `stages[]` and returned with the r
 | **Second example (ML visible)** | Same crew, Carhartt women's coverall text | Order: M 2, L 4, XL 8, 2XL 8 (22 units). Covers ~22.4 of 35 (64%), all exact. Outside: 10.1 larger than the largest size, 2.5 smaller than the smallest. **Uses predicted chest** |
 | **Red team 1** | Same crew, laid-flat garment chart (`test_garment_flat_synthetic.txt`) | Rejected (`garment_chart`); asks for the wearer's body-size chart |
 | Red team 2 | Same crew, glove chart (hand circumference) | Rejected (`no_supported_dims`) |
-| Other checks | See `data/fixtures/crews/*.json` (13 cases) | Must match `expected/` |
+| Red team 3 | Same crew, text with sizes named but no table (`test_no_table_synthetic.txt`) | Couldn't read (`no_table`, after one repair retry); no order |
+| Other checks | See `data/fixtures/crews/*.json` (14 cases) | Must match `expected/` |
 
 **Closing line for the demo:** "Before ordering, ask the supplier for a shorter length option, because the chart's shortest length starts at 5'3"."
 

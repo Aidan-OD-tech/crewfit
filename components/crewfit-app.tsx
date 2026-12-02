@@ -9,7 +9,7 @@ import { RunningSteps } from "@/components/pipeline-steps";
 import { ResultView } from "@/components/result-view";
 import { ErrorCard, InvalidInputCard, RejectedCard, UnreadableCard } from "@/components/status-cards";
 import { Button } from "@/components/ui/button";
-import type { Crew, NormalizedChart } from "@/lib/engine/types";
+import type { Crew } from "@/lib/engine/types";
 import type { PlanResponse } from "@/lib/pipeline";
 import { checkCrew, DEMO_CREW, toDraft, type CrewDraft, type CrewField } from "@/lib/ui/format";
 
@@ -131,26 +131,11 @@ export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> 
   );
 }
 
-function isEmptyRead(chart?: NormalizedChart): boolean {
-  if (!chart) return false;
-  return chart.sizes.length === 0 && Object.keys(chart.dims).length === 0 && chart.unrecognized.length === 0;
-}
-
 function Response({ res, onRetry }: { res: PlanResponse; onRetry: () => void }) {
   switch (res.status) {
     case "ok":
       return <ResultView res={res} />;
     case "rejected":
-      // spec §4 checks measurements before sizes, so text with no table at all arrives as a reject;
-      // with nothing read (no sizes, no measurements) it's shown as "couldn't find a size table"
-      if (isEmptyRead(res.chart)) {
-        return (
-          <UnreadableCard
-            problems={[{ code: res.reason_code, kind: "reject", message: "No sizes or body measurements were found." }]}
-            stages={res.stages}
-          />
-        );
-      }
       return <RejectedCard code={res.reason_code} reason={res.reason} chart={res.chart} stages={res.stages} />;
     case "unreadable":
       return <UnreadableCard problems={res.problems} stages={res.stages} />;

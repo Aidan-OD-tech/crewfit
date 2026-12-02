@@ -4,6 +4,23 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Spec change: no-table text and empty orders (2026-12-02, approved by Aidan; deploy pending)
+**Decisions**
+- **Text with no size table reads as "couldn't read".** New first check in `validate_chart` (spec §4): nothing measured at all (no `dims`, nothing in `unrecognized`) → `no_table`, **repairable**, checked before the garment/unclear/no-supported-dims checks. The pipeline retries the parse once, then returns `unreadable`. Before, such text came back as `unclear_chart` or `no_supported_dims` ("This chart sizes by none found"); that "none found" fallback is now unreachable and was removed.
+- **Empty orders always use the template** (spec §6, §7): no explain call when nothing is ordered; `explain` is `skipped` ("nothing ordered, so no explanation call").
+
+**Done**
+- `scripts/reference_engine.py` and `lib/engine/chart.ts` updated together. Ran the reference for the first time since Phase 1 (numpy 2.5.5 / pandas 3.1.2 in a scratch venv): before the change it reproduced all 13 committed expected files byte-for-byte; after it, they're still unchanged.
+- New fixture 14 (`test_no_table_synthetic` chart + text, `14_redteam_no_table.json`) → `rejected` / `no_table` from the engine (structured input); spec §9 red team 3; data README and build plan say 14 fixtures.
+- UI: removed the Phase 4 workaround that showed some rejects as "couldn't find a size table"; the pipeline now returns `unreadable` itself.
+- Tests: engine 14 fixtures; read-chart (no table → one retry → unreadable, even with `measure: unclear`); pipeline (empty order → template, explain skipped, no model call); real key: the no-table text → `unreadable` with `no_table`. Suite 86/86 with the real key.
+- Local browser check: shop text and the no-table text → "Couldn't find a size table"; one-size 6XL chart → "fits almost no one" with the template summary and the skip shown in the trace.
+
+**Next**
+- Deploy and re-check the three example buttons on the live URL; then Phase 5.
+
+---
+
 ## Phase 4 · UI (2026-12-02)
 **Done**
 - Full single page per `docs/design.md`: inputs left (~40%), results right (~60%), stacked below `lg`. `components/crewfit-app.tsx` holds the state; `crew-form`, `chart-input`, `example-buttons`, `empty-state`, `pipeline-steps` (running list + `stages[]` trace), `result-view`, `coverage-bars`, `order-table`, `left-out-panel`, `confidence-card`, `validation-card`, `work-trace` (trace + parsed chart table), `status-cards` (rejected / unreadable / error / invalid input), `disclosure`. shadcn input, textarea, label, slider, badge, collapsible, card added; colors only via tokens (slider thumb `bg-white` → `bg-card`).
@@ -21,9 +38,9 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 **Next**
 - Phase 5: demo readiness (real vendor copy-paste smoke test, `docs/demo-script.md`, backup recording).
 
-**Open issues**
-- Text with no size table comes back as a reject (`unclear_chart` or `no_supported_dims`, "This chart sizes by none found") because spec §4 checks the measure and dims before sizes. The UI shows these as "Couldn't find a size table" when nothing at all was read (no sizes, dims or unrecognized). Changing the validation order or that message would be a spec + reference change: ask Aidan.
-- The LLM explanation for a no-order result reads awkwardly ("Order: nothing. This covers 0 of 35…"). Numbers are right; consider using the template whenever the order is empty.
+**Open issues** (both resolved by the spec change above)
+- ~~Text with no size table comes back as a reject (`unclear_chart` or `no_supported_dims`, "This chart sizes by none found") because spec §4 checks the measure and dims before sizes. The UI shows these as "Couldn't find a size table" when nothing at all was read (no sizes, dims or unrecognized). Changing the validation order or that message would be a spec + reference change: ask Aidan.~~
+- ~~The LLM explanation for a no-order result reads awkwardly~~: empty orders now always use the template.
 
 ---
 

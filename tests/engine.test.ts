@@ -44,7 +44,7 @@ const cases = readdirSync(CREWS).filter((f) => f.endsWith(".json")).sort();
 describe("engine matches the reference fixtures", () => {
   const pop = loadPopulation(path.join(ROOT, "data/bridged_adults.csv"));
 
-  it("has all 13 fixtures", () => expect(cases).toHaveLength(13));
+  it("has all 14 fixtures", () => expect(cases).toHaveLength(14));
 
   for (const file of cases) {
     it(file, () => {

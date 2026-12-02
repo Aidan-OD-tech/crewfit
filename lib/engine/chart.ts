@@ -30,6 +30,12 @@ export function validateChart(c: NormalizedChart): { problems: ChartProblem[]; w
   const warnings: string[] = [];
   const bad = (code: string, kind: ProblemKind, message: string) => problems.push({ code, kind, message });
 
+  // nothing measured at all (no dims, nothing unrecognized): no size table was found.
+  // Checked first so text without a table reads as "couldn't read", not as a wrong-kind chart.
+  if (Object.keys(c.dims ?? {}).length === 0 && (c.unrecognized ?? []).length === 0) {
+    bad("no_table", "repairable", "No size table found: the text has no body measurements.");
+    return { problems, warnings };
+  }
   if (c.measure === "garment") {
     bad(
       "garment_chart",
@@ -56,7 +62,7 @@ export function validateChart(c: NormalizedChart): { problems: ChartProblem[]; w
   }
   const used = Object.entries(dims).filter(([d]) => isSupportedDim(d));
   if (!used.length) {
-    const names = c.unrecognized?.length ? c.unrecognized : stray.length ? stray : ["none found"];
+    const names = c.unrecognized?.length ? c.unrecognized : stray;
     bad(
       "no_supported_dims",
       "reject",

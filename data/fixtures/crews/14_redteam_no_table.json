@@ -1,0 +1,11 @@
+{
+  "description": "Red team: text with sizes named but no table of measurements (couldn't read, no order)",
+  "chart_file": "data/charts/test_no_table_synthetic.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

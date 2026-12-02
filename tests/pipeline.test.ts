@@ -104,6 +104,29 @@ describe("runPipeline", () => {
     expect(res.stages.find((s) => s.stage === "explain")?.status).toBe("skipped");
   });
 
+  it("uses the template without an explain call when nothing is ordered", async () => {
+    const tiny: Chart = {
+      name: "One huge size",
+      units: "in",
+      measure: "body",
+      sizes: ["6XL"],
+      dims: { chest: [[66, 70]] },
+      lengths_height_in: null,
+      rules: [],
+      unrecognized: [],
+    };
+    const res = await runPipeline(DEMO, "chart text", {
+      parseComplete: async () => JSON.stringify(toWire(tiny)),
+      explainComplete: noCall,
+    });
+    if (res.status !== "ok") throw new Error(res.status);
+    expect(res.result.order).toEqual([]);
+    expect(res.explanation_source).toBe("template");
+    expect(res.explanation).toMatch(/^No size on this chart covers enough of the crew to order\./);
+    expect(res.stages.find((s) => s.stage === "explain")).toMatchObject({ status: "skipped" });
+    expect(res.stages.at(-1)).toMatchObject({ stage: "fill_and_check", status: "skipped" });
+  });
+
   it("stops at a garment chart without calling the engine or the explainer", async () => {
     const res = await runPipeline(DEMO, "chart text", {
       parseComplete: parseAs("test_garment_flat_synthetic.json"),

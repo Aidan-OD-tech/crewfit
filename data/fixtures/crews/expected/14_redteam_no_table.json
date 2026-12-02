@@ -1,0 +1,12 @@
+{
+  "status": "rejected",
+  "reason_code": "no_table",
+  "reason": "No size table found: the text has no body measurements.",
+  "problems": [
+    {
+      "code": "no_table",
+      "kind": "repairable",
+      "message": "No size table found: the text has no body measurements."
+    }
+  ]
+}

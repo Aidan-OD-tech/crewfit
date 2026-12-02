@@ -61,6 +61,12 @@ describe.skipIf(!HAS_KEY)("chart parsing with the real model", { timeout: 120_00
     if (r.status === "rejected") expect(r.reason_code).toBe("garment_chart");
   });
 
+  it("text with no size table → unreadable (no_table), not a wrong-kind reject", async () => {
+    const r = await readChart(text("test_no_table_synthetic"));
+    expect(r.status).toBe("unreadable");
+    if (r.status === "unreadable") expect(r.problems.map((p) => p.code)).toContain("no_table");
+  });
+
   it("glove text → no supported dims, hand circumference unrecognized", async () => {
     const r = await readChart(text("test_glove_synthetic"));
     expect(r.status).toBe("rejected");
