@@ -12,6 +12,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - `PLAUSIBLE_IN` updated in `scripts/reference_engine.py` and `lib/engine/constants.ts`; spec §4 table updated.
 - New fixture 15: `data/charts/test_big_tall_synthetic.json` (2XL–7XL, waist up to 73, hip up to 77) + `15_big_tall_waist_73.json` (50 people, 20% women, 25–60, max 4 SKUs) → `ok` (would have been `implausible` before). Expected results regenerated with the reference; 01–14 unchanged byte-for-byte. 12 (chest 20–26) is still rejected.
 - Tests: 15 fixtures; boundary tests (waist 73 accepted, an upper bound of 91 rejected as `implausible`). Suite 89/89 with the real key; lint and typecheck pass. Docs: data README, build plan, spec §9 count.
+- **Deployed** to https://crewfit-theta.vercel.app. Live check (real key): a pasted big-and-tall chart (waist to 73, hip to 77) is accepted and gives an order; Try an example still gives 19 of 35 (11 exact + 8 one size up).
 
 ---
 
