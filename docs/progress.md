@@ -18,6 +18,8 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - Amber and the green tint are fills and rules only; all text beside them is charcoal or the muted gray, so text contrast stays AA (lowest: white on the button 4.7:1, green number 5.0:1, muted text on soft fill 5.0:1).
 - `docs/design.md` updated to match. Suite 89/89; lint and typecheck pass.
 - Local check, all three example buttons: men's 19 of 35 (11 + 8), same order; women's 22 of 35, M 2, L 4, XL 8, 2XL 8; laid-flat → garment card. No console errors.
+- **Deployed** to https://crewfit-theta.vercel.app (`npx vercel deploy --prod`, deployment `crewfit-6mfza3tpf`). Live check (real key): terracotta button, charcoal headline; the three examples are unchanged (men's 19 of 35, 11 + 8; women's M 2, L 4, XL 8, 2XL 8; laid-flat → garment card).
+- Note: the pre-restyle deployment URL redirects to a Vercel sign-in when signed out (deployment protection on non-production URLs), so open it while logged in to Vercel.
 
 ---
 
