@@ -4,6 +4,27 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Phase 0 · Project setup (2026-12-02)
+**Done**
+- Git initialized on `main`; docs/data committed first (`3ecba73`), then the scaffold.
+- Next.js 16.4 (App Router, TypeScript, Tailwind v4, ESLint, no `src/`) scaffolded in a temp folder and moved to the repo root. Kept this repo's `README.md` and `.gitignore` (added Next's extra entries; `.env.example` stays tracked). Next 16 writes a block into `AGENTS.md` on every `next dev`; it's committed so the tree stays clean.
+- shadcn/ui (`base-nova` style, Base UI primitives, lucide icons). Its default palettes are removed; `app/globals.css` maps every shadcn variable onto `styles/tokens.css`, plus `bg-status-covered`, `-covered-up`, `-warning`, `-error` utilities. Light theme only.
+- `styles/tokens.css`: all tokens named in `docs/design.md` (colors, Inter via `next/font`, 10 px radius, spacing scale).
+- Placeholder page (`app/page.tsx`) shows the header, status swatches and a disabled "Build my order" button. Checked in the browser: all tokens resolve.
+- Scripts: `typecheck` = `next typegen && tsc --noEmit` (typegen is needed for Next's global `LayoutProps` type); `test` = `vitest run` with `tests/setup.test.ts` (alias smoke test).
+- `@types/node` bumped to ^24 to match Node 24 and Vitest 5's peer range.
+- `.claude/launch.json` starts the dev server for the Claude desktop preview.
+- Lint, typecheck, test and `next build` all pass.
+
+**Next**
+- Phase 1: engine in `lib/engine/` + `tests/engine.test.ts` against the 13 fixtures.
+
+**Open issues**
+- Not pushed yet: `gh` isn't installed and there is no GitHub remote. Create the GitHub repo, add it as `origin` and push.
+- `shadcn` is a runtime dependency because `globals.css` imports `shadcn/tailwind.css`.
+
+---
+
 ## Doc review fixes (2026-12-02, before Phase 0)
 External review (ChatGPT) of the docs; every finding was checked against the reference engine and confirmed. Spec changes approved by Aidan.
 

@@ -9,7 +9,7 @@ It's built on U.S. civilian body measurements (NHANES 2021–23), with a regress
 DESIGNTK 530 final project, Duke University · Aidan O'Driscoll
 
 ## Status
-Docs and data are in place; the app hasn't been built yet. See `docs/progress.md`.
+Phase 0 (project setup) is done: a placeholder Next.js page using the design tokens. See `docs/progress.md`.
 
 ## Repo map
 - `CLAUDE.md`: instructions for coding agents (start here)

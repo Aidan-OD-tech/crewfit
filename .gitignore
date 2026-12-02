@@ -17,3 +17,13 @@ __pycache__/
 
 # os
 .DS_Store
+
+# next.js extras
+.pnp
+.pnp.*
+/coverage
+*.pem
+.vercel
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
