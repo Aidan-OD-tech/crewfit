@@ -21,6 +21,15 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - **Deployed** to https://crewfit-theta.vercel.app (`npx vercel deploy --prod`, deployment `crewfit-6mfza3tpf`). Live check (real key): terracotta button, charcoal headline; the three examples are unchanged (men's 19 of 35, 11 + 8; women's M 2, L 4, XL 8, 2XL 8; laid-flat → garment card).
 - Note: the pre-restyle deployment URL redirects to a Vercel sign-in when signed out (deployment protection on non-production URLs), so open it while logged in to Vercel.
 
+**Next**
+- Phase 5: demo readiness (real vendor copy-paste smoke test, `docs/demo-script.md`, backup recording). Unchanged by the restyle.
+
+**Open issues**
+- The sticky input panel scrolls inside itself when it's taller than the window, so on a short desktop window "Build my order" sits below the panel's own fold. Not yet tried on a laptop-height screen by a person.
+- The crew-mix slider's neutral track is about 2.5:1 against white (under the 3:1 guideline for control parts); the thumb keeps a dark outline. Darken `--color-track` if that matters for the review.
+- Only desktop (1280×800) was checked in the browser for the restyle; the stacked mobile layout wasn't re-checked.
+- To go back: `git checkout v1-before-restyle`, or redeploy that tag with `npx vercel deploy --prod`.
+
 ---
 
 ## UI: balanced crew-mix slider (2026-12-02)
