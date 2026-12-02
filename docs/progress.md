@@ -4,7 +4,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
-## Phase 4 · UI (2026-12-02, deploy pending)
+## Phase 4 · UI (2026-12-02)
 **Done**
 - Full single page per `docs/design.md`: inputs left (~40%), results right (~60%), stacked below `lg`. `components/crewfit-app.tsx` holds the state; `crew-form`, `chart-input`, `example-buttons`, `empty-state`, `pipeline-steps` (running list + `stages[]` trace), `result-view`, `coverage-bars`, `order-table`, `left-out-panel`, `confidence-card`, `validation-card`, `work-trace` (trace + parsed chart table), `status-cards` (rejected / unreadable / error / invalid input), `disclosure`. shadcn input, textarea, label, slider, badge, collapsible, card added; colors only via tokens (slider thumb `bg-white` → `bg-card`).
 - Headline uses the engine's `facts` (same rounding as the explanation): "fits about 19 of 35 people (55%) · 11 exact and 8 one size up (plan a try-on)", always visible; women vs men bars drawn from the engine's exact / covered / outside-chart percentages (no numbers derived in the UI). "Not checked: …" under the headline. Left out: not-ordered count + add-next chips showing **both** exact and newly covered; outside-chart reasons with women/men bars and counts written out (reasons at 0.0 hidden). Next step callout. Confidence + model validation card (from `data/model_metrics.json`). Empty-state sample is rendered from the committed demo result (fixture 01), not typed in.
@@ -15,9 +15,11 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - Tests: `tests/ui.test.ts` (crew check messages, formatting, demo next step, per-line one-size-up sums to the engine's total). Suite 82/82 with the real key; lint, typecheck, `next build` pass.
 - Local browser check (dev server, real key), every state in the design table: empty; invalid input (headcount 3 → message, button disabled); running; men's example (spec §9 order, 19 of 35, 11 + 8); women's example (M 2, L 4, XL 8, 2XL 8; uses predicted chest); laid-flat → garment card with what was detected; implausible chest; glove → hand circumference; no-table text → "couldn't find a size table"; one-size 6XL chart → "fits almost no one"; inseam chart → "Not checked: inseam"; `?template=1` → template note in the trace; fetch failure → error card, inputs kept. Narrow (375 px): stacked, no horizontal scroll, scrolls to results on run.
 
+- **Deployed** to https://crewfit-theta.vercel.app (`npx vercel deploy --prod`).
+- **Done-check on the deployed URL (2026-12-02, real key): passes.** Desktop and 375 px: Try an example → L·Short 6, L·Regular 3, XL·Short 3, 2XL·Regular 4, 3XL·Short 3 (19 units), 19 of 35 (55%), 11 exact + 8 one size up, uses measured dimensions only, next step "length below 5'3"" (~12 s). Women's chart → M 2, L 4, XL 8, 2XL 8 (22 units), 22 of 35 (64%), all exact, uses predicted chest (~13 s). Laid-flat → garment card, no order (~4 s). No horizontal scroll on narrow. The other design-table states were triggered locally (see above).
+
 **Next**
-- Deploy (`npx vercel deploy --prod`) and run the Phase 4 done-check on the live URL: three example buttons, desktop + narrow.
-- Then Phase 5: demo readiness.
+- Phase 5: demo readiness (real vendor copy-paste smoke test, `docs/demo-script.md`, backup recording).
 
 **Open issues**
 - Text with no size table comes back as a reject (`unclear_chart` or `no_supported_dims`, "This chart sizes by none found") because spec §4 checks the measure and dims before sizes. The UI shows these as "Couldn't find a size table" when nothing at all was read (no sizes, dims or unrecognized). Changing the validation order or that message would be a spec + reference change: ask Aidan.
