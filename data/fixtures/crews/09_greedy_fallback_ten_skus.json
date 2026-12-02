@@ -1,0 +1,11 @@
+{
+  "description": "10 SKUs on the men's chart: C(21,10) > 200k, so greedy search",
+  "chart_file": "data/charts/carhartt_mens_coverall.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 10
+  }
+}

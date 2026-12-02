@@ -1,0 +1,11 @@
+{
+  "description": "Red team: laid-flat garment chart must be rejected",
+  "chart_file": "data/charts/test_garment_flat_synthetic.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

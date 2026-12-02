@@ -1,0 +1,21 @@
+{
+  "SEQN": "NHANES respondent ID",
+  "w": "NHANES MEC exam weight (WTMEC2YR): use for all population %",
+  "female": "1 = female, 0 = male",
+  "age": "years",
+  "stature": "cm, measured",
+  "weight": "kg, measured",
+  "waist": "cm, measured",
+  "hip": "cm, measured",
+  "upper_arm": "cm, measured (acromion to olecranon); may be blank; NOT a predictor (protocol mismatch with ANSUR)",
+  "chest": "cm, predicted",
+  "sleeve": "cm, predicted; ANSUR sleevelengthspinewrist: midspine, over the raised and bent elbow, to the wrist. Not a finished-garment shoulder-seam-to-cuff length; not used in the app",
+  "back_len": "cm, predicted (cervicale to waist)",
+  "shoulder": "cm, predicted (biacromial breadth)",
+  "thigh": "cm, predicted",
+  "hand_len": "cm, predicted",
+  "hand_br": "cm, predicted",
+  "outside_body_range": "1 = stature, weight, waist or hip outside the ANSUR range for that sex",
+  "outside_age_range": "1 = age 59-65 (ANSUR max is 58)",
+  "extrapolated": "1 = either of the above; prediction not validated"
+}

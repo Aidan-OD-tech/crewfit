@@ -1,0 +1,99 @@
+{
+  "name": "Carhartt women's coverall",
+  "units": "in",
+  "measure": "body",
+  "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+  ],
+  "dims": {
+    "chest": [
+      [
+        33,
+        33
+      ],
+      [
+        34,
+        35
+      ],
+      [
+        36,
+        37
+      ],
+      [
+        38.5,
+        40
+      ],
+      [
+        41.5,
+        43.5
+      ],
+      [
+        45.5,
+        47.5
+      ]
+    ],
+    "waist": [
+      [
+        27,
+        27
+      ],
+      [
+        28,
+        29
+      ],
+      [
+        30,
+        31
+      ],
+      [
+        32.5,
+        34
+      ],
+      [
+        35.75,
+        38
+      ],
+      [
+        40.25,
+        42.5
+      ]
+    ],
+    "hip": [
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        38
+      ],
+      [
+        39,
+        40
+      ],
+      [
+        41.5,
+        43
+      ],
+      [
+        44.5,
+        46.5
+      ],
+      [
+        48.5,
+        50.5
+      ]
+    ]
+  },
+  "lengths_height_in": null,
+  "rules": [
+    "between sizes: buy the larger size",
+    "size to the largest part of the body"
+  ],
+  "source": "reworked.carhartt.com/pages/womens-coveralls-size-guide (checked 2026-12-02)"
+}

@@ -1,0 +1,11 @@
+{
+  "description": "All-women crew on the women's chart (uses predicted bust)",
+  "chart_file": "data/charts/carhartt_womens_coverall.json",
+  "crew": {
+    "headcount": 20,
+    "pct_women": 100,
+    "age_min": 25,
+    "age_max": 50,
+    "max_skus": 4
+  }
+}

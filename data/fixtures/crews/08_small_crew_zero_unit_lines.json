@@ -1,0 +1,11 @@
+{
+  "description": "Small crew: SKUs that round to 0 units are dropped from the order",
+  "chart_file": "data/charts/carhartt_mens_coverall.json",
+  "crew": {
+    "headcount": 5,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

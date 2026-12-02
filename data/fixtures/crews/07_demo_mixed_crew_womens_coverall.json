@@ -1,0 +1,11 @@
+{
+  "description": "Second demo example: same crew on the women's chart (predicted chest drives sizing)",
+  "chart_file": "data/charts/carhartt_womens_coverall.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

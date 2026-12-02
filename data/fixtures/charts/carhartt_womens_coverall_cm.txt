@@ -1,0 +1,11 @@
+TEST FIXTURE (derived from the Carhartt women's chart, converted to cm)
+WOMEN'S COVERALLS SIZE GUIDE (cm)
+Size        Bust (cm)        Waist (cm)       Hip (cm)
+XS          83.82            68.58            91.44
+S           86.36 - 88.9     71.12 - 73.66    93.98 - 96.52
+M           91.44 - 93.98    76.2 - 78.74     99.06 - 101.6
+L           97.79 - 101.6    82.55 - 86.36    105.41 - 109.22
+XL          105.41 - 110.49  90.805 - 96.52   113.03 - 118.11
+2XL         115.57 - 120.65  102.235 - 107.95 123.19 - 128.27
+
+Body measurements in centimetres. If between sizes, buy the larger size.

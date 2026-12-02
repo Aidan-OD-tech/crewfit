@@ -1,0 +1,18 @@
+{
+  "name": "TEST ONLY: synthetic glove chart",
+  "units": "in",
+  "measure": "body",
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "dims": {},
+  "lengths_height_in": null,
+  "rules": [],
+  "source": "synthetic test fixture, not a real vendor",
+  "unrecognized": [
+    "hand_circumference"
+  ]
+}

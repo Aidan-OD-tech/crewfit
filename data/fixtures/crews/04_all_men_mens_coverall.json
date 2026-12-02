@@ -1,0 +1,11 @@
+{
+  "description": "All-men crew, men's chart",
+  "chart_file": "data/charts/carhartt_mens_coverall.json",
+  "crew": {
+    "headcount": 30,
+    "pct_women": 0,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 4
+  }
+}

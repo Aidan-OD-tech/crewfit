@@ -1,0 +1,11 @@
+{
+  "description": "Red team: glove chart uses hand measurements CrewFit can't estimate",
+  "chart_file": "data/charts/test_glove_synthetic.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 4
+  }
+}

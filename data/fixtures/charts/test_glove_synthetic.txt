@@ -1,0 +1,7 @@
+TEST FIXTURE (synthetic, not a real vendor): Glove sizing
+Measure around your palm at the knuckles (hand circumference).
+Size   Hand circumference (in)
+S      7 - 7.5
+M      8 - 8.5
+L      9 - 9.5
+XL     10 - 10.5

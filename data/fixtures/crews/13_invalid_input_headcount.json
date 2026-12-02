@@ -1,0 +1,11 @@
+{
+  "description": "Invalid input: headcount below the minimum of 5",
+  "chart_file": "data/charts/carhartt_mens_coverall.json",
+  "crew": {
+    "headcount": 2,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

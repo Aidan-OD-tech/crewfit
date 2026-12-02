@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "crew": {
+    "headcount": 20,
+    "pct_women": 100,
+    "age_min": 25,
+    "age_max": 50,
+    "max_skus": 4
+  },
+  "chart": "Carhartt women's coverall (cm)",
+  "order": [
+    {
+      "sku": "M",
+      "quantity": 1
+    },
+    {
+      "sku": "L",
+      "quantity": 3
+    },
+    {
+      "sku": "XL",
+      "quantity": 5
+    },
+    {
+      "sku": "2XL",
+      "quantity": 4
+    }
+  ],
+  "units_ordered": 13,
+  "covered_expected": 13.3,
+  "covered_exact_expected": 13.1,
+  "covered_one_size_up_expected": 0.1,
+  "covered_but_loose_somewhere_expected": 4.1,
+  "covered_pct": {
+    "all": 66.4,
+    "women": 66.4,
+    "men": null
+  },
+  "covered_exact_pct": {
+    "all": 65.7,
+    "women": 65.7,
+    "men": null
+  },
+  "outside_order": {
+    "fits_chart_but_size_not_ordered": 0.0,
+    "add_next": [
+      {
+        "sku": "S",
+        "adds_covered_expected": 0.0,
+        "adds_exact_expected": 0.1
+      }
+    ],
+    "outside_chart_expected": 6.7,
+    "outside_chart_by_reason": {
+      "larger than the largest size": 5.3,
+      "smaller than the smallest size": 1.4
+    },
+    "outside_chart_by_reason_and_sex": {
+      "larger than the largest size": {
+        "women": 5.3,
+        "men": 0.0
+      },
+      "smaller than the smallest size": {
+        "women": 1.4,
+        "men": 0.0
+      }
+    },
+    "outside_chart_pct": {
+      "women": 33.6,
+      "men": null
+    }
+  },
+  "confidence": {
+    "predicted_dims_used": [
+      "chest"
+    ],
+    "measured_dims_only": false,
+    "pct_crew_outside_army_range": 10.5,
+    "simulated_people": 1124,
+    "not_checked": [],
+    "order_method": "exhaustive",
+    "note": "Crew is simulated from national data, not measured. Real crews vary."
+  },
+  "warnings": [],
+  "facts": {
+    "headcount": "20",
+    "order_skus": "1 × M, 3 × L, 5 × XL, 4 × 2XL",
+    "units_ordered": "13",
+    "covered_people": "13",
+    "covered_pct": "66%",
+    "exact_people": "13",
+    "one_size_up_people": "0",
+    "not_ordered_people": "0",
+    "outside_chart_people": "7",
+    "covered_pct_women": "66%",
+    "outside_chart_pct_women": "34%",
+    "top_outside_reason": "larger than the largest size",
+    "top_outside_reason_people": "5",
+    "best_add_sku": "S",
+    "best_add_covered_people": "0",
+    "best_add_exact_people": "0",
+    "smallest_size": "XS",
+    "largest_size": "2XL"
+  }
+}

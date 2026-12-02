@@ -1,0 +1,153 @@
+{
+  "status": "ok",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 10
+  },
+  "chart": "Carhartt men's coverall",
+  "order": [
+    {
+      "sku": "M · Short",
+      "quantity": 3
+    },
+    {
+      "sku": "L · Short",
+      "quantity": 3
+    },
+    {
+      "sku": "L · Regular",
+      "quantity": 4
+    },
+    {
+      "sku": "XL · Short",
+      "quantity": 3
+    },
+    {
+      "sku": "XL · Regular",
+      "quantity": 2
+    },
+    {
+      "sku": "XL · Tall",
+      "quantity": 2
+    },
+    {
+      "sku": "2XL · Short",
+      "quantity": 2
+    },
+    {
+      "sku": "3XL · Short",
+      "quantity": 1
+    },
+    {
+      "sku": "3XL · Regular",
+      "quantity": 2
+    },
+    {
+      "sku": "3XL · Tall",
+      "quantity": 1
+    }
+  ],
+  "units_ordered": 23,
+  "covered_expected": 23.4,
+  "covered_exact_expected": 18.8,
+  "covered_one_size_up_expected": 4.7,
+  "covered_but_loose_somewhere_expected": 4.2,
+  "covered_pct": {
+    "all": 67.0,
+    "women": 57.1,
+    "men": 81.8
+  },
+  "covered_exact_pct": {
+    "all": 53.7,
+    "women": 52.2,
+    "men": 55.8
+  },
+  "outside_order": {
+    "fits_chart_but_size_not_ordered": 1.7,
+    "add_next": [
+      {
+        "sku": "2XL · Regular",
+        "adds_covered_expected": 0.0,
+        "adds_exact_expected": 1.5
+      },
+      {
+        "sku": "L · Tall",
+        "adds_covered_expected": 0.4,
+        "adds_exact_expected": 1.0
+      },
+      {
+        "sku": "M · Regular",
+        "adds_covered_expected": 0.1,
+        "adds_exact_expected": 1.1
+      }
+    ],
+    "outside_chart_expected": 9.8,
+    "outside_chart_by_reason": {
+      "shorter than the shortest length": 7.2,
+      "larger than the largest size": 1.3,
+      "smaller than the smallest size": 1.0,
+      "taller than the tallest length": 0.3
+    },
+    "outside_chart_by_reason_and_sex": {
+      "shorter than the shortest length": {
+        "women": 6.9,
+        "men": 0.3
+      },
+      "larger than the largest size": {
+        "women": 0.7,
+        "men": 0.5
+      },
+      "smaller than the smallest size": {
+        "women": 0.7,
+        "men": 0.3
+      },
+      "taller than the tallest length": {
+        "women": 0.0,
+        "men": 0.3
+      }
+    },
+    "outside_chart_pct": {
+      "women": 39.8,
+      "men": 10.4
+    }
+  },
+  "confidence": {
+    "predicted_dims_used": [],
+    "measured_dims_only": true,
+    "pct_crew_outside_army_range": 8.3,
+    "simulated_people": 2598,
+    "not_checked": [],
+    "order_method": "greedy",
+    "note": "Crew is simulated from national data, not measured. Real crews vary."
+  },
+  "warnings": [],
+  "facts": {
+    "headcount": "35",
+    "order_skus": "3 × M · Short, 3 × L · Short, 4 × L · Regular, 3 × XL · Short, 2 × XL · Regular, 2 × XL · Tall, 2 × 2XL · Short, 1 × 3XL · Short, 2 × 3XL · Regular, 1 × 3XL · Tall",
+    "units_ordered": "23",
+    "covered_people": "23",
+    "covered_pct": "67%",
+    "exact_people": "19",
+    "one_size_up_people": "5",
+    "not_ordered_people": "2",
+    "outside_chart_people": "10",
+    "covered_pct_women": "57%",
+    "outside_chart_pct_women": "40%",
+    "covered_pct_men": "82%",
+    "outside_chart_pct_men": "10%",
+    "top_outside_reason": "shorter than the shortest length",
+    "top_outside_reason_people": "7",
+    "best_add_sku": "2XL · Regular",
+    "best_add_covered_people": "0",
+    "best_add_exact_people": "2",
+    "shortest_length_name": "Short",
+    "shortest_length_starts": "5'3\"",
+    "tallest_length_name": "Tall",
+    "tallest_length_ends": "6'3\"",
+    "smallest_size": "S",
+    "largest_size": "4XL"
+  }
+}

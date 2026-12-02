@@ -1,0 +1,270 @@
+{
+  "model": "Ridge regression (standardized, sex interactions), trained on ANSUR II, 80/20 split, seed 530",
+  "predictors": [
+    "stature",
+    "weight",
+    "waist",
+    "hip",
+    "female",
+    "age"
+  ],
+  "targets": {
+    "chest": {
+      "mae_cm": 2.54,
+      "r2": 0.901,
+      "mae_pct_of_mean": 2.48,
+      "mae_women": 2.88,
+      "mae_men": 2.38,
+      "baseline_height_weight_sex": {
+        "mae_cm": 2.77,
+        "r2": 0.881
+      }
+    },
+    "sleeve": {
+      "mae_cm": 1.71,
+      "r2": 0.865,
+      "mae_pct_of_mean": 1.98,
+      "mae_women": 1.64,
+      "mae_men": 1.75,
+      "baseline_height_weight_sex": {
+        "mae_cm": 1.73,
+        "r2": 0.863
+      }
+    },
+    "back_len": {
+      "mae_cm": 1.46,
+      "r2": 0.752,
+      "mae_pct_of_mean": 3.18,
+      "mae_women": 1.47,
+      "mae_men": 1.46,
+      "baseline_height_weight_sex": {
+        "mae_cm": 1.63,
+        "r2": 0.693
+      }
+    },
+    "shoulder": {
+      "mae_cm": 1.12,
+      "r2": 0.782,
+      "mae_pct_of_mean": 2.81,
+      "mae_women": 1.2,
+      "mae_men": 1.08,
+      "baseline_height_weight_sex": {
+        "mae_cm": 1.15,
+        "r2": 0.772
+      }
+    },
+    "thigh": {
+      "mae_cm": 1.3,
+      "r2": 0.918,
+      "mae_pct_of_mean": 2.1,
+      "mae_women": 1.35,
+      "mae_men": 1.28,
+      "baseline_height_weight_sex": {
+        "mae_cm": 1.74,
+        "r2": 0.851
+      }
+    },
+    "hand_len": {
+      "mae_cm": 0.56,
+      "r2": 0.637,
+      "mae_pct_of_mean": 2.98,
+      "mae_women": 0.59,
+      "mae_men": 0.55,
+      "baseline_height_weight_sex": {
+        "mae_cm": 0.58,
+        "r2": 0.617
+      }
+    },
+    "hand_br": {
+      "mae_cm": 0.28,
+      "r2": 0.718,
+      "mae_pct_of_mean": 3.25,
+      "mae_women": 0.26,
+      "mae_men": 0.28,
+      "baseline_height_weight_sex": {
+        "mae_cm": 0.28,
+        "r2": 0.698
+      }
+    }
+  },
+  "mae_by_bmi_band_cm": {
+    "<25": {
+      "chest": 2.45,
+      "sleeve": 1.59,
+      "back_len": 1.36,
+      "shoulder": 1.12,
+      "thigh": 1.24,
+      "hand_len": 0.56,
+      "hand_br": 0.27
+    },
+    "25-30": {
+      "chest": 2.6,
+      "sleeve": 1.7,
+      "back_len": 1.47,
+      "shoulder": 1.08,
+      "thigh": 1.29,
+      "hand_len": 0.56,
+      "hand_br": 0.27
+    },
+    "30-35": {
+      "chest": 2.51,
+      "sleeve": 1.91,
+      "back_len": 1.65,
+      "shoulder": 1.18,
+      "thigh": 1.43,
+      "hand_len": 0.57,
+      "hand_br": 0.29
+    },
+    "35+": {
+      "chest": 2.95,
+      "sleeve": 1.99,
+      "back_len": 1.52,
+      "shoulder": 1.44,
+      "thigh": 1.49,
+      "hand_len": 0.63,
+      "hand_br": 0.28
+    }
+  },
+  "data": {
+    "ansur_n": 6068,
+    "ansur_age_range": [
+      17,
+      58
+    ],
+    "nhanes_adults_18_65": 4484,
+    "nhanes_complete_cases": 4232,
+    "dropped_pct_weighted": 5.4,
+    "dropped_vs_kept_weighted_mean_weight_kg": [
+      85.7,
+      84.6
+    ],
+    "extrapolation_pct_weighted": {
+      "all": {
+        "any (extrapolated)": 21.6,
+        "outside Army body-size range": 7.3,
+        "age 59-65": 15.2
+      },
+      "women": {
+        "any (extrapolated)": 23.6,
+        "outside Army body-size range": 9.4,
+        "age 59-65": 15.6
+      },
+      "men": {
+        "any (extrapolated)": 19.6,
+        "outside Army body-size range": 5.2,
+        "age 59-65": 14.9
+      }
+    }
+  },
+  "gear_ranking": [
+    {
+      "gear": "Hi-vis safety vest",
+      "bridged": "chest",
+      "direct": "none",
+      "joint % within half a step": 94.9,
+      "joint % women": 92.2,
+      "joint % men": 96.2,
+      "worst bridged": "chest",
+      "worst single %": 94.9,
+      "detail": {
+        "chest": {
+          "step_cm": 12.7,
+          "MAE_cm": 2.54,
+          "MAE / step": 0.2,
+          "% within half a step": 94.9
+        }
+      }
+    },
+    {
+      "gear": "Fall-arrest harness",
+      "bridged": "chest, thigh",
+      "direct": "stature, weight",
+      "joint % within half a step": 86.7,
+      "joint % women": 83.4,
+      "joint % men": 88.2,
+      "worst bridged": "chest",
+      "worst single %": 89.0,
+      "detail": {
+        "chest": {
+          "step_cm": 10.0,
+          "MAE_cm": 2.54,
+          "MAE / step": 0.25,
+          "% within half a step": 89.0
+        },
+        "thigh": {
+          "step_cm": 7.6,
+          "MAE_cm": 1.3,
+          "MAE / step": 0.17,
+          "% within half a step": 97.3
+        }
+      }
+    },
+    {
+      "gear": "Coverall",
+      "bridged": "chest",
+      "direct": "stature, waist, hip",
+      "joint % within half a step": 57.3,
+      "joint % women": 50.9,
+      "joint % men": 60.5,
+      "worst bridged": "chest",
+      "worst single %": 57.3,
+      "detail": {
+        "chest": {
+          "step_cm": 5.1,
+          "MAE_cm": 2.54,
+          "MAE / step": 0.5,
+          "% within half a step": 57.3
+        }
+      }
+    },
+    {
+      "gear": "Gloves",
+      "bridged": "hand_len, hand_br",
+      "direct": "none",
+      "joint % within half a step": 44.7,
+      "joint % women": 44.8,
+      "joint % men": 44.7,
+      "worst bridged": "hand_len",
+      "worst single %": 56.3,
+      "detail": {
+        "hand_len": {
+          "step_cm": 1.1,
+          "MAE_cm": 0.56,
+          "MAE / step": 0.51,
+          "% within half a step": 56.3
+        },
+        "hand_br": {
+          "step_cm": 0.8,
+          "MAE_cm": 0.28,
+          "MAE / step": 0.35,
+          "% within half a step": 75.3
+        }
+      }
+    },
+    {
+      "gear": "Lab coat / jacket",
+      "bridged": "chest, back_len",
+      "direct": "hip",
+      "joint % within half a step": 29.7,
+      "joint % women": 27.5,
+      "joint % men": 30.8,
+      "worst bridged": "back_len",
+      "worst single %": 51.1,
+      "detail": {
+        "chest": {
+          "step_cm": 5.1,
+          "MAE_cm": 2.54,
+          "MAE / step": 0.5,
+          "% within half a step": 57.3
+        },
+        "back_len": {
+          "step_cm": 2.5,
+          "MAE_cm": 1.46,
+          "MAE / step": 0.59,
+          "% within half a step": 51.1
+        }
+      }
+    }
+  ],
+  "version": 3
+}

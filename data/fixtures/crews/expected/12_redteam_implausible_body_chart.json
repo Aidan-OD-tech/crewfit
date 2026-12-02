@@ -1,0 +1,17 @@
+{
+  "status": "rejected",
+  "reason_code": "implausible",
+  "reason": "The chest values (20-26 in) aren't plausible body measurements. This may be a garment chart or a misread table; please check it.",
+  "problems": [
+    {
+      "code": "unsupported_in_dims",
+      "kind": "repairable",
+      "message": "Unsupported measurements were put in dims: ['body_length']"
+    },
+    {
+      "code": "implausible",
+      "kind": "reject",
+      "message": "The chest values (20-26 in) aren't plausible body measurements. This may be a garment chart or a misread table; please check it."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "rejected",
+  "reason_code": "garment_chart",
+  "reason": "This looks like a garment chart (the item measured, e.g. laid flat), not a body-size chart. Paste the chart for the wearer's body measurements.",
+  "problems": [
+    {
+      "code": "garment_chart",
+      "kind": "reject",
+      "message": "This looks like a garment chart (the item measured, e.g. laid flat), not a body-size chart. Paste the chart for the wearer's body measurements."
+    }
+  ]
+}

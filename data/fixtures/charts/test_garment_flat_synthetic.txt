@@ -1,0 +1,7 @@
+TEST FIXTURE (synthetic, not a real vendor): Product Measurements
+Measurements are taken of the garment laid flat.
+Size   Chest (1/2 chest, laid flat)   Body Length
+S      20"                            29"
+M      22"                            30"
+L      24"                            31"
+XL     26"                            32"

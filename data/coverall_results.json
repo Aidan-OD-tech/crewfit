@@ -1,0 +1,81 @@
+{
+  "population": "U.S. adults 18-65, NHANES 2021-23, MEC-weighted (notebook 01 bridged table)",
+  "charts": [
+    "Carhartt men's coverall",
+    "Carhartt women's coverall"
+  ],
+  "results_pct": {
+    "Carhartt men's coverall | women": {
+      "good fit": 52.2,
+      "fit ignoring length": 84.9,
+      "in chart (every measurement)": 92.9,
+      "below smallest size": 4.2,
+      "above largest size": 2.9,
+      "in chart but 2+ sizes apart": 8.0,
+      "shorter than 5'3\" (no length)": 38.4
+    },
+    "Carhartt men's coverall | men": {
+      "good fit": 60.0,
+      "fit ignoring length": 63.4,
+      "in chart (every measurement)": 93.3,
+      "below smallest size": 3.2,
+      "above largest size": 3.5,
+      "in chart but 2+ sizes apart": 29.9,
+      "shorter than 5'3\" (no length)": 2.3
+    },
+    "Carhartt women's coverall | women": {
+      "good fit": 42.1,
+      "fit ignoring length": 42.1,
+      "in chart (every measurement)": 64.7,
+      "below smallest size": 8.7,
+      "above largest size": 26.7,
+      "in chart but 2+ sizes apart": 22.6,
+      "shorter than 5'3\" (no length)": null
+    },
+    "Carhartt women's coverall | men": {
+      "good fit": 17.9,
+      "fit ignoring length": 17.9,
+      "in chart (every measurement)": 59.8,
+      "below smallest size": 8.5,
+      "above largest size": 31.8,
+      "in chart but 2+ sizes apart": 41.8,
+      "shorter than 5'3\" (no length)": null
+    }
+  },
+  "bust_validation_on_army_test_set": {
+    "women": {
+      "n": 397,
+      "same chart result %": 94.2,
+      "in chart, measured %": 81.9,
+      "in chart, predicted %": 85.9,
+      "fits only with measured": 1,
+      "fits only with predicted": 17
+    },
+    "men": {
+      "n": 817,
+      "same chart result %": 93.5,
+      "in chart, measured %": 81.9,
+      "in chart, predicted %": 82.0,
+      "fits only with measured": 2,
+      "fits only with predicted": 3
+    },
+    "all": {
+      "n": 1214,
+      "same chart result %": 93.7,
+      "in chart, measured %": 81.9,
+      "in chart, predicted %": 83.3,
+      "fits only with measured": 3,
+      "fits only with predicted": 20
+    }
+  },
+  "example_crew": {
+    "women": 21,
+    "men": 14
+  },
+  "caveats": [
+    "chart source is reworked.carhartt.com; verify against main product pages",
+    "NHANES waist is at the iliac crest; vendor waist landmark may differ",
+    "women's chart length not tested (inseam table not shown)",
+    "good fit is a defined screen, not a wear test"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Red team: laid-flat numbers labeled as a body chart are rejected as implausible",
+  "chart_file": "data/charts/test_implausible_body_synthetic.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

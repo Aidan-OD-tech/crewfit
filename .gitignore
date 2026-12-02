@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.local
+.env*.local
+
+# node / next
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+.ipynb_checkpoints/
+
+# os
+.DS_Store

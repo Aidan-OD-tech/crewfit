@@ -1,0 +1,6 @@
+{
+  "status": "invalid_input",
+  "errors": [
+    "headcount must be 5-500"
+  ]
+}

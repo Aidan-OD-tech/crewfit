@@ -1,0 +1,52 @@
+{
+  "name": "TEST ONLY: synthetic laid-flat garment chart",
+  "units": "in",
+  "measure": "garment",
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "dims": {
+    "chest": [
+      [
+        20,
+        20
+      ],
+      [
+        22,
+        22
+      ],
+      [
+        24,
+        24
+      ],
+      [
+        26,
+        26
+      ]
+    ],
+    "body_length": [
+      [
+        29,
+        29
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ]
+    ]
+  },
+  "lengths_height_in": null,
+  "rules": [],
+  "source": "synthetic test fixture, not a real vendor"
+}

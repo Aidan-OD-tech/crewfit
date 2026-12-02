@@ -1,0 +1,98 @@
+{
+  "status": "ok",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  },
+  "chart": "Carhartt women's coverall",
+  "order": [
+    {
+      "sku": "M",
+      "quantity": 2
+    },
+    {
+      "sku": "L",
+      "quantity": 4
+    },
+    {
+      "sku": "XL",
+      "quantity": 8
+    },
+    {
+      "sku": "2XL",
+      "quantity": 8
+    }
+  ],
+  "units_ordered": 22,
+  "covered_expected": 22.4,
+  "covered_exact_expected": 22.4,
+  "covered_one_size_up_expected": 0.0,
+  "covered_but_loose_somewhere_expected": 10.3,
+  "covered_pct": {
+    "all": 63.9,
+    "women": 65.5,
+    "men": 61.6
+  },
+  "covered_exact_pct": {
+    "all": 63.9,
+    "women": 65.5,
+    "men": 61.6
+  },
+  "outside_order": {
+    "fits_chart_but_size_not_ordered": 0.0,
+    "add_next": [],
+    "outside_chart_expected": 12.6,
+    "outside_chart_by_reason": {
+      "larger than the largest size": 10.1,
+      "smaller than the smallest size": 2.5
+    },
+    "outside_chart_by_reason_and_sex": {
+      "larger than the largest size": {
+        "women": 5.6,
+        "men": 4.5
+      },
+      "smaller than the smallest size": {
+        "women": 1.6,
+        "men": 0.9
+      }
+    },
+    "outside_chart_pct": {
+      "women": 34.5,
+      "men": 38.4
+    }
+  },
+  "confidence": {
+    "predicted_dims_used": [
+      "chest"
+    ],
+    "measured_dims_only": false,
+    "pct_crew_outside_army_range": 8.3,
+    "simulated_people": 2598,
+    "not_checked": [],
+    "order_method": "exhaustive",
+    "note": "Crew is simulated from national data, not measured. Real crews vary."
+  },
+  "warnings": [],
+  "facts": {
+    "headcount": "35",
+    "order_skus": "2 × M, 4 × L, 8 × XL, 8 × 2XL",
+    "units_ordered": "22",
+    "covered_people": "22",
+    "covered_pct": "64%",
+    "exact_people": "22",
+    "one_size_up_people": "0",
+    "not_ordered_people": "0",
+    "outside_chart_people": "13",
+    "covered_pct_women": "66%",
+    "outside_chart_pct_women": "34%",
+    "covered_pct_men": "62%",
+    "outside_chart_pct_men": "38%",
+    "top_outside_reason": "larger than the largest size",
+    "top_outside_reason_people": "10",
+    "smallest_size": "XS",
+    "largest_size": "2XL"
+  }
+}

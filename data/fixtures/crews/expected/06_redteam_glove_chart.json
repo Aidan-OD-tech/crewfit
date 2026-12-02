@@ -1,0 +1,12 @@
+{
+  "status": "rejected",
+  "reason_code": "no_supported_dims",
+  "reason": "This chart sizes by hand_circumference. CrewFit can't estimate those measurements from the data it uses, so it won't guess.",
+  "problems": [
+    {
+      "code": "no_supported_dims",
+      "kind": "reject",
+      "message": "This chart sizes by hand_circumference. CrewFit can't estimate those measurements from the data it uses, so it won't guess."
+    }
+  ]
+}
