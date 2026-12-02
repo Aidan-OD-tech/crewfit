@@ -1,6 +1,6 @@
 /**
  * Pure text helpers for the explanation (spec §6): fill-and-check, the template fallback and
- * its next step. No network code, so the browser can use them too.
+ * the next step (chosen here, in one place, for both the Next step box and the summary). No network code, so the browser can use them too.
  */
 
 import type { OkResult } from "@/lib/engine/types";
@@ -79,7 +79,10 @@ function nextStep({ facts, outside_order: o }: Explainable): { draft: string; fa
   return null;
 }
 
-/** The fallback explanation, written with the same placeholders and filled by the same check. */
+/**
+ * The fallback explanation without its next step, written with the same placeholders and
+ * filled by the same check. The next step is appended by withNextStep.
+ */
 export function templateDraft(r: Explainable): string {
   const f = r.facts;
   const s: string[] = [];
@@ -101,21 +104,28 @@ export function templateDraft(r: Explainable): string {
   if (f.top_outside_reason) {
     s.push("The biggest reason people are left out: about {top_outside_reason_people} are {top_outside_reason}.");
   }
-  const step = nextStep(r);
-  if (step) s.push(step.draft);
   return s.join(" ");
 }
 
-export function templateExplanation(r: Explainable): string {
-  const filled = fillAndCheck(templateDraft(r), nextStep(r)?.facts ?? r.facts);
-  if (!filled.ok) throw new Error(`template failed its own check: ${filled.problems.join("; ")}`);
-  return filled.text;
-}
-
-/** The template's next step, filled from the result (shown as the "Next step" callout). */
+/** The next step, filled from the result. The one source for the "Next step" box and the summary's last sentence. */
 export function nextStepText(r: Explainable): string | null {
   const step = nextStep(r);
   if (!step) return null;
   const filled = fillAndCheck(step.draft, step.facts);
   return filled.ok ? filled.text : null;
+}
+
+/**
+ * Ends a filled summary (LLM-written or template) with the same sentence the Next step box
+ * shows. Appends nothing when there is no next step.
+ */
+export function withNextStep(summary: string, r: Explainable): string {
+  const step = nextStepText(r);
+  return step ? `${summary.trimEnd()} ${step}` : summary;
+}
+
+export function templateExplanation(r: Explainable): string {
+  const filled = fillAndCheck(templateDraft(r), r.facts);
+  if (!filled.ok) throw new Error(`template failed its own check: ${filled.problems.join("; ")}`);
+  return withNextStep(filled.text, r);
 }

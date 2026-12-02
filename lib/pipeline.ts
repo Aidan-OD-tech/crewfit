@@ -9,7 +9,7 @@ import {
 } from "@/lib/engine";
 import type { ChartProblem, Crew, NormalizedChart, OkResult } from "@/lib/engine/types";
 import type { CompleteJson } from "@/lib/llm/client";
-import { draftExplanation, fillAndCheck, templateExplanation } from "@/lib/llm/explain";
+import { draftExplanation, fillAndCheck, templateExplanation, withNextStep } from "@/lib/llm/explain";
 import { readChart } from "@/lib/llm/read-chart";
 
 /**
@@ -145,8 +145,9 @@ export async function runPipeline(
       const t1 = Date.now();
       const filled = fillAndCheck(draft, result.facts);
       if (filled.ok) {
-        explanation = filled.text;
-        stages.push({ stage: "fill_and_check", status: "done", detail: "no stray numbers; values filled from the engine", ms: Date.now() - t1 });
+        // the next step is the same sentence the Next step box shows; the model doesn't write one
+        explanation = withNextStep(filled.text, result);
+        stages.push({ stage: "fill_and_check", status: "done", detail: "no stray numbers; values filled from the engine; next step added by code", ms: Date.now() - t1 });
       } else {
         fallbackWhy = `the draft failed the check (${filled.problems.join("; ")})`;
         stages.push({ stage: "fill_and_check", status: "failed", detail: `${fallbackWhy}; template used`, ms: Date.now() - t1 });

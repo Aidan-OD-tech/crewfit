@@ -4,6 +4,25 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Summary's next step comes from the Next step box (2026-12-02)
+**Why**
+- The LLM-written summary chose its own next step from the facts, so it could name a different one than the Next step box.
+
+**Done**
+- One source: `nextStep` in `lib/llm/fill.ts`. New `withNextStep(summary, result)` appends the box's sentence (`nextStepText`) to the end of a filled summary, or nothing when there is no box. The pipeline applies it to the LLM summary after fill-and-check; `templateExplanation` uses the same call (`templateDraft` no longer contains a next step).
+- Explain prompt (`lib/llm/explain.ts`): now 3 to 4 sentences, the "one concrete next step" item is gone, and it says not to write a next step or advice. The `best_add_*` facts are left out of the list the model sees (they only matter for the next step); they are still in `facts`, and no engine facts were added or changed.
+- Tests (`tests/pipeline.test.ts`), each for both the LLM and the template summary: last sentence equals the box for the men's example (01), the women's example (07) and fixture 04 (4XL · Regular), said once; fixture 16 has no next step in the summary. Plus: the prompt asks for no next step and the model's input has no `best_add_` facts. Suite 106/106; lint and typecheck pass.
+
+**Next**
+- Phase 5: demo readiness (unchanged).
+
+**Open issues**
+- `docs/spec.md` §6 still lists "one concrete next step" among the things the LLM output covers. The code now adds it instead; the spec line was left alone because spec changes need Aidan's OK.
+- The prompt tells the model not to write a next step, but nothing rejects a draft that does anyway; if it did, the summary would carry the model's advice and then the box's sentence.
+- (Closes the first open issue of the entry below.)
+
+---
+
 ## Next step: show whichever helps more people (2026-12-02)
 **Why**
 - The Next step box always showed the supplier question when any outside-the-chart reason existed, even a tiny one, over an extra SKU that would cover more people.

@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import type { Chart } from "@/lib/engine/types";
 import type { WireChart } from "@/lib/llm/chart-schema";
 import type { CompleteJson } from "@/lib/llm/client";
+import { EXPLAIN_INSTRUCTIONS } from "@/lib/llm/explain";
+import { nextStepText } from "@/lib/llm/fill";
 import { runPipeline } from "@/lib/pipeline";
 
 // The whole pipeline with fake model calls (offline). The real-key run is the deployed done-check.
@@ -146,5 +148,56 @@ describe("runPipeline", () => {
   it("reports an API failure while parsing as an error, without details", async () => {
     const res = await runPipeline(DEMO, "chart text", { parseComplete: noCall });
     expect(res).toMatchObject({ status: "error", message: "Couldn't reach the chart reader. Please try again." });
+  });
+});
+
+describe("the summary's next step comes from the Next step box", () => {
+  const LLM_TEXT = "Order {order_skus}. It covers {covered_people} of {headcount} people.";
+  const cases = [
+    { name: "01_demo_mixed_crew_mens_coverall", step: `Before ordering, ask the supplier whether a length below 5'3" exists.` },
+    { name: "07_demo_mixed_crew_womens_coverall", step: "Before ordering, ask the supplier whether sizes above 2XL exist." },
+    { name: "04_all_men_mens_coverall", step: "If you can add one more SKU, 4XL · Regular helps most." },
+    { name: "16_small_all_men_no_next_step", step: null },
+  ];
+
+  for (const { name, step } of cases) {
+    for (const source of ["llm", "template"] as const) {
+      it(`${name} (${source} summary): ${step ? "last sentence matches the box" : "no next step"}`, async () => {
+        const fixture = readJson(`data/fixtures/crews/${name}.json`);
+        const res = await runPipeline(fixture.crew, "chart text", {
+          parseComplete: parseAs(path.basename(fixture.chart_file)),
+          explainComplete: source === "llm" ? explainWith(LLM_TEXT) : noCall,
+          forceExplainFailure: source === "template",
+        });
+        if (res.status !== "ok") throw new Error(res.status);
+        expect(res.explanation_source).toBe(source);
+        const box = nextStepText(res.result);
+        expect(box).toBe(step);
+        if (step) {
+          expect(res.explanation.endsWith(` ${step}`)).toBe(true);
+          // said once, not twice
+          expect(res.explanation.split(step)).toHaveLength(2);
+        } else {
+          expect(res.explanation).not.toMatch(/ask the supplier|add one more SKU/);
+          if (source === "llm") expect(res.explanation).toMatch(/It covers \d+ of 5 people\.$/);
+        }
+      });
+    }
+  }
+
+  it("the explain prompt asks for no next step and hides the add-next facts", async () => {
+    expect(EXPLAIN_INSTRUCTIONS).toMatch(/Do NOT write a next step/);
+    expect(EXPLAIN_INSTRUCTIONS).not.toMatch(/best_add_sku|shortest_length_starts/);
+    let seen = "";
+    const fixture = readJson("data/fixtures/crews/04_all_men_mens_coverall.json");
+    await runPipeline(fixture.crew, "chart text", {
+      parseComplete: parseAs("carhartt_mens_coverall.json"),
+      explainComplete: async (req) => {
+        seen = req.input;
+        return JSON.stringify({ text: "Order {order_skus}." });
+      },
+    });
+    expect(seen).toContain("order_skus");
+    expect(seen).not.toContain("best_add_");
   });
 });
