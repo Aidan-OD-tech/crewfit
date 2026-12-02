@@ -3,6 +3,8 @@
  * its next step. No network code, so the browser can use them too.
  */
 
+import type { OkResult } from "@/lib/engine/types";
+
 export type Facts = Record<string, string>;
 
 const PLACEHOLDER = /\{([a-z][a-z0-9_]*)\}/g;
@@ -23,8 +25,14 @@ export function fillAndCheck(draft: string, facts: Facts): FillResult {
   return { ok: true, text: draft.replace(PLACEHOLDER, (_, name: string) => facts[name]) };
 }
 
-/** Next step suggested by the template, keyed on the biggest reason people are left out. */
-function nextStep(f: Facts): string | null {
+/** The parts of an engine result the template reads: the facts, plus the raw left-out counts. */
+export type Explainable = Pick<OkResult, "facts" | "outside_order">;
+
+/** A next step only counts if it would help at least this many people (expected). */
+export const NEXT_STEP_MIN_PEOPLE = 1.0;
+
+/** The question to ask the supplier about the biggest outside-the-chart reason, if there is one. */
+function supplierQuestion(f: Facts): string | null {
   const reason = f.top_outside_reason;
   if (reason === "shorter than the shortest length" && f.shortest_length_starts) {
     return "Before ordering, ask the supplier whether a length below {shortest_length_starts} exists.";
@@ -38,12 +46,42 @@ function nextStep(f: Facts): string | null {
   if (reason === "smaller than the smallest size") {
     return "Before ordering, ask the supplier whether sizes below {smallest_size} exist.";
   }
-  if (f.best_add_sku) return "If you can add one more SKU, {best_add_sku} helps most.";
+  return null;
+}
+
+/**
+ * Next step suggested by the template: whichever helps more people (expected), with nothing
+ * suggested under NEXT_STEP_MIN_PEOPLE.
+ * - Supplier question: the people in the biggest outside-the-chart reason.
+ * - Extra SKU: the add-next SKU with the most newly covered people. The engine ranks add_next
+ *   by score (exact fits + half credit for one size up), not by newly covered, so this isn't
+ *   always the first one; ties go to the engine's order.
+ * On a tie between the two, the supplier question wins.
+ */
+function nextStep({ facts, outside_order: o }: Explainable): { draft: string; facts: Facts } | null {
+  const question = supplierQuestion(facts);
+  const outsidePeople = question ? (o.outside_chart_by_reason[facts.top_outside_reason] ?? 0) : 0;
+  const add = o.add_next.reduce<(typeof o.add_next)[number] | null>(
+    (best, a) => (best === null || a.adds_covered_expected > best.adds_covered_expected ? a : best),
+    null,
+  );
+  const addPeople = add ? add.adds_covered_expected : 0;
+
+  if (question && outsidePeople >= NEXT_STEP_MIN_PEOPLE && outsidePeople >= addPeople) {
+    return { draft: question, facts };
+  }
+  if (add && addPeople >= NEXT_STEP_MIN_PEOPLE) {
+    return {
+      draft: "If you can add one more SKU, {best_add_sku} helps most.",
+      facts: { ...facts, best_add_sku: add.sku },
+    };
+  }
   return null;
 }
 
 /** The fallback explanation, written with the same placeholders and filled by the same check. */
-export function templateDraft(f: Facts): string {
+export function templateDraft(r: Explainable): string {
+  const f = r.facts;
   const s: string[] = [];
   if (f.order_skus === "nothing") {
     s.push("No size on this chart covers enough of the crew to order.");
@@ -63,21 +101,21 @@ export function templateDraft(f: Facts): string {
   if (f.top_outside_reason) {
     s.push("The biggest reason people are left out: about {top_outside_reason_people} are {top_outside_reason}.");
   }
-  const step = nextStep(f);
-  if (step) s.push(step);
+  const step = nextStep(r);
+  if (step) s.push(step.draft);
   return s.join(" ");
 }
 
-export function templateExplanation(facts: Facts): string {
-  const filled = fillAndCheck(templateDraft(facts), facts);
+export function templateExplanation(r: Explainable): string {
+  const filled = fillAndCheck(templateDraft(r), nextStep(r)?.facts ?? r.facts);
   if (!filled.ok) throw new Error(`template failed its own check: ${filled.problems.join("; ")}`);
   return filled.text;
 }
 
-/** The template's next step, filled from the facts (shown as the "Next step" callout). */
-export function nextStepText(facts: Facts): string | null {
-  const step = nextStep(facts);
+/** The template's next step, filled from the result (shown as the "Next step" callout). */
+export function nextStepText(r: Explainable): string | null {
+  const step = nextStep(r);
   if (!step) return null;
-  const filled = fillAndCheck(step, facts);
+  const filled = fillAndCheck(step.draft, step.facts);
   return filled.ok ? filled.text : null;
 }

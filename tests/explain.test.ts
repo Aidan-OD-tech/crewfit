@@ -9,7 +9,8 @@ import { draftExplanation, fillAndCheck, templateDraft, templateExplanation } fr
 const ROOT = path.resolve(__dirname, "..");
 const expected = (name: string) =>
   JSON.parse(readFileSync(path.join(ROOT, "data/fixtures/crews/expected", `${name}.json`), "utf8"));
-const FACTS: Record<string, string> = expected("01_demo_mixed_crew_mens_coverall").facts;
+const DEMO = expected("01_demo_mixed_crew_mens_coverall");
+const FACTS: Record<string, string> = DEMO.facts;
 
 describe("fillAndCheck", () => {
   it("fills placeholders from the facts", () => {
@@ -45,7 +46,7 @@ describe("fillAndCheck", () => {
 
 describe("template", () => {
   it("writes the demo explanation from facts only", () => {
-    expect(templateExplanation(FACTS)).toBe(
+    expect(templateExplanation(DEMO)).toBe(
       "Order 6 × L · Short, 3 × L · Regular, 3 × XL · Short, 4 × 2XL · Regular, 3 × 3XL · Short (19 units). " +
         "This covers about 19 of 35 people (55%): 11 in their exact size and 8 one size up, so plan a try-on for those. " +
         "It covers 54% of women and 57% of men; 40% of women and 10% of men fall outside the chart entirely. " +
@@ -59,18 +60,17 @@ describe("template", () => {
     for (const f of readdirSync(dir)) {
       const r = JSON.parse(readFileSync(path.join(dir, f), "utf8"));
       if (r.status !== "ok") continue;
-      expect(fillAndCheck(templateDraft(r.facts), r.facts).ok, f).toBe(true);
+      expect(fillAndCheck(templateDraft(r), r.facts).ok, f).toBe(true);
+      expect(() => templateExplanation(r), f).not.toThrow();
     }
   });
 
   it("says 'all in their exact size' when nobody is one size up", () => {
-    const facts = expected("07_demo_mixed_crew_womens_coverall").facts;
-    expect(templateExplanation(facts)).toContain("all in their exact size");
+    expect(templateExplanation(expected("07_demo_mixed_crew_womens_coverall"))).toContain("all in their exact size");
   });
 
   it("omits the women vs men sentence for a single-sex crew", () => {
-    const facts = expected("03_all_women_womens_coverall").facts;
-    expect(templateExplanation(facts)).not.toContain("of men");
+    expect(templateExplanation(expected("03_all_women_womens_coverall"))).not.toContain("of men");
   });
 });
 

@@ -15,7 +15,7 @@ export function ResultView({ res }: { res: Ok }) {
   const r = res.result;
   const f = r.facts;
   const noOrder = r.order.length === 0 || r.covered_expected < 1;
-  const step = nextStepText(f);
+  const step = nextStepText(r);
   const dims = [...Object.keys(res.chart.dims), ...(res.chart.lengths_height_in ? ["stature"] : [])];
   const dimsUnique = [...new Set(dims)];
 

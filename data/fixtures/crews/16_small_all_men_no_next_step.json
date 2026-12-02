@@ -1,0 +1,11 @@
+{
+  "description": "Small all-men crew: no outside-the-chart reason and no extra SKU reaches one person, so there is no next step",
+  "chart_file": "data/charts/carhartt_mens_coverall.json",
+  "crew": {
+    "headcount": 5,
+    "pct_women": 0,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 4
+  }
+}

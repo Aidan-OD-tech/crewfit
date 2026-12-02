@@ -164,7 +164,7 @@ export async function runPipeline(
     chart,
     result,
     order_one_size_up: orderOneSizeUp,
-    explanation: templateExplanation(result.facts),
+    explanation: templateExplanation(result),
     explanation_source: "template",
     stages,
   };

@@ -36,7 +36,7 @@ Single page, two columns on desktop (inputs left ~40%, results right ~60%); stac
   3. **Who's left out** (white card, thin amber left border; the clear next section):
      - *Fits the chart, but their size isn't in this order:* count + alternatives as chips: "Add **M · Short**: +3 in their exact size". Note: "Each is one extra SKU (raise the limit to add it)."
      - *No size on this chart fits:* count by reason (e.g. "7 shorter than the shortest length, 5'3""), each reason with its own women vs men bar and the counts written out ("6.9 women, 0.3 men").
-     - **Next step** (from the summary) closes this section, e.g. ask the supplier for shorter lengths. White, thin green left border.
+     - **Next step** closes this section: whichever helps more expected people, asking the supplier about the biggest outside-the-chart reason (e.g. shorter lengths) or adding the one extra SKU that newly covers the most. Anything under 1 person is ignored; a tie goes to the supplier question; if neither reaches 1 person the box is not shown. White, thin green left border.
   4. *(Next step now lives inside Who's left out.)*
   5. **How confident is this?** (collapsible): "Uses measured dimensions only" or "Uses predicted chest (from the Army-trained model)", % of crew outside the Army data's range, "not checked" measurements, simulated-crew note, and the model validation card (chest MAE 2.54 cm, R² 0.90).
   6. **How this was worked out** (collapsible): the `stages[]` trace with each decision (e.g. "Checked chart: body chart, 2 supported measurements, inseam not checked"; "Wrote summary: template used because…"), and the parsed chart table so a visitor can see what the LLM read.

@@ -11,7 +11,7 @@ import {
   summarize,
 } from "@/lib/engine";
 import type { Chart, OkResult } from "@/lib/engine/types";
-import { nextStepText } from "@/lib/llm/fill";
+import { nextStepText, templateExplanation } from "@/lib/llm/fill";
 import { checkCrew, DEMO_CREW, one, pct, toDraft } from "@/lib/ui/format";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -51,9 +51,79 @@ describe("display formatting", () => {
 });
 
 describe("next step callout", () => {
-  it("asks for a shorter length on the demo case", () => {
-    const r = readJson("data/fixtures/crews/expected/01_demo_mixed_crew_mens_coverall.json") as OkResult;
-    expect(nextStepText(r.facts)).toBe(`Before ordering, ask the supplier whether a length below 5'3" exists.`);
+  const fixture = (name: string) => readJson(`data/fixtures/crews/expected/${name}.json`) as OkResult;
+  /** A result with only the left-out numbers swapped, to pin the rule's edges. */
+  const withLeftOut = (
+    base: OkResult,
+    topReasonPeople: number,
+    addNext: OkResult["outside_order"]["add_next"],
+  ): OkResult => ({
+    ...base,
+    outside_order: {
+      ...base.outside_order,
+      outside_chart_by_reason: { [base.facts.top_outside_reason]: topReasonPeople },
+      add_next: addNext,
+    },
+  });
+  const sku = (name: string, covered: number) => ({ sku: name, adds_covered_expected: covered, adds_exact_expected: 0 });
+  const SHORTER = `Before ordering, ask the supplier whether a length below 5'3" exists.`;
+
+  it("men's example: still asks for a length below 5'3\"", () => {
+    expect(nextStepText(fixture("01_demo_mixed_crew_mens_coverall"))).toBe(SHORTER);
+  });
+
+  it("women's example: still asks for sizes above 2XL", () => {
+    expect(nextStepText(fixture("07_demo_mixed_crew_womens_coverall"))).toBe(
+      "Before ordering, ask the supplier whether sizes above 2XL exist.",
+    );
+  });
+
+  it("a large outside-the-chart reason beats a small SKU gain", () => {
+    // 7.2 people shorter than the shortest length vs at most 0.4 newly covered by an extra SKU
+    const r = fixture("09_greedy_fallback_ten_skus");
+    expect(r.outside_order.outside_chart_by_reason["shorter than the shortest length"]).toBe(7.2);
+    expect(Math.max(...r.outside_order.add_next.map((a) => a.adds_covered_expected))).toBe(0.4);
+    expect(nextStepText(r)).toBe(SHORTER);
+  });
+
+  it("a large SKU gain beats a small outside-the-chart reason", () => {
+    // 1.2 people larger than the largest size vs 2.3 newly covered by 4XL · Regular
+    const r = fixture("04_all_men_mens_coverall");
+    expect(r.outside_order.outside_chart_by_reason["larger than the largest size"]).toBe(1.2);
+    expect(nextStepText(r)).toBe("If you can add one more SKU, 4XL · Regular helps most.");
+  });
+
+  it("picks the SKU with the most newly covered people, not the first in the add-next list", () => {
+    // add_next is ranked by score, so its first SKU here (XL · Regular) newly covers nobody
+    const r = fixture("04_all_men_mens_coverall");
+    expect(r.outside_order.add_next[0]).toMatchObject({ sku: "XL · Regular", adds_covered_expected: 0 });
+    expect(r.facts.best_add_sku).toBe("XL · Regular");
+    expect(nextStepText(r)).toContain("4XL · Regular");
+    expect(templateExplanation(r)).toMatch(/If you can add one more SKU, 4XL · Regular helps most\.$/);
+  });
+
+  it("shows no next step when both are under one person", () => {
+    const r = fixture("16_small_all_men_no_next_step");
+    expect(Math.max(...Object.values(r.outside_order.outside_chart_by_reason))).toBeLessThan(1);
+    expect(Math.max(...r.outside_order.add_next.map((a) => a.adds_covered_expected))).toBeLessThan(1);
+    expect(nextStepText(r)).toBeNull();
+    expect(templateExplanation(r)).not.toMatch(/ask the supplier|add one more SKU/);
+  });
+
+  it("ignores a candidate under one person and counts exactly one", () => {
+    const base = fixture("01_demo_mixed_crew_mens_coverall");
+    expect(nextStepText(withLeftOut(base, 0.9, [sku("M · Short", 0.9)]))).toBeNull();
+    expect(nextStepText(withLeftOut(base, 1.0, [sku("M · Short", 0.9)]))).toBe(SHORTER);
+    expect(nextStepText(withLeftOut(base, 0.9, [sku("M · Short", 1.0)]))).toBe(
+      "If you can add one more SKU, M · Short helps most.",
+    );
+    expect(nextStepText(withLeftOut(base, 0.9, []))).toBeNull();
+  });
+
+  it("prefers the supplier question on a tie", () => {
+    const base = fixture("01_demo_mixed_crew_mens_coverall");
+    expect(nextStepText(withLeftOut(base, 2.5, [sku("M · Short", 2.5)]))).toBe(SHORTER);
+    expect(nextStepText(withLeftOut(base, 2.5, [sku("M · Short", 2.6)]))).toContain("M · Short");
   });
 });
 
