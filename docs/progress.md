@@ -4,6 +4,27 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Phase 4 · UI (2026-12-02, deploy pending)
+**Done**
+- Full single page per `docs/design.md`: inputs left (~40%), results right (~60%), stacked below `lg`. `components/crewfit-app.tsx` holds the state; `crew-form`, `chart-input`, `example-buttons`, `empty-state`, `pipeline-steps` (running list + `stages[]` trace), `result-view`, `coverage-bars`, `order-table`, `left-out-panel`, `confidence-card`, `validation-card`, `work-trace` (trace + parsed chart table), `status-cards` (rejected / unreadable / error / invalid input), `disclosure`. shadcn input, textarea, label, slider, badge, collapsible, card added; colors only via tokens (slider thumb `bg-white` → `bg-card`).
+- Headline uses the engine's `facts` (same rounding as the explanation): "fits about 19 of 35 people (55%) · 11 exact and 8 one size up (plan a try-on)", always visible; women vs men bars drawn from the engine's exact / covered / outside-chart percentages (no numbers derived in the UI). "Not checked: …" under the headline. Left out: not-ordered count + add-next chips showing **both** exact and newly covered; outside-chart reasons with women/men bars and counts written out (reasons at 0.0 hidden). Next step callout. Confidence + model validation card (from `data/model_metrics.json`). Empty-state sample is rendered from the committed demo result (fixture 01), not typed in.
+- Inline crew validation (`lib/ui/format.ts` `checkCrew`, same rules as `validateCrew`); button disabled until valid; 20k-char chart cap mirrored. Example buttons fill the demo crew + chart and run at once. Network/API error card with retry, inputs kept.
+- `lib/llm/fill.ts`: fill-and-check, template and next step moved out of `explain.ts` (re-exported there) so the browser can show the next step without the OpenAI client. New `nextStepText(facts)`.
+- **API addition (architecture contract):** ok responses carry `order_one_size_up` (expected people per ordered SKU who wear it one size up), from `lib/engine/order-lines.ts`. It only re-reads the order step's assignment; the reference result is unchanged. Drives the "includes one size up" tag (shown at ≥ 0.5 people).
+- `?template=1` on the page sends `force_explain_failure`, so the "summary fell back" state can be shown from the UI.
+- Tests: `tests/ui.test.ts` (crew check messages, formatting, demo next step, per-line one-size-up sums to the engine's total). Suite 82/82 with the real key; lint, typecheck, `next build` pass.
+- Local browser check (dev server, real key), every state in the design table: empty; invalid input (headcount 3 → message, button disabled); running; men's example (spec §9 order, 19 of 35, 11 + 8); women's example (M 2, L 4, XL 8, 2XL 8; uses predicted chest); laid-flat → garment card with what was detected; implausible chest; glove → hand circumference; no-table text → "couldn't find a size table"; one-size 6XL chart → "fits almost no one"; inseam chart → "Not checked: inseam"; `?template=1` → template note in the trace; fetch failure → error card, inputs kept. Narrow (375 px): stacked, no horizontal scroll, scrolls to results on run.
+
+**Next**
+- Deploy (`npx vercel deploy --prod`) and run the Phase 4 done-check on the live URL: three example buttons, desktop + narrow.
+- Then Phase 5: demo readiness.
+
+**Open issues**
+- Text with no size table comes back as a reject (`unclear_chart` or `no_supported_dims`, "This chart sizes by none found") because spec §4 checks the measure and dims before sizes. The UI shows these as "Couldn't find a size table" when nothing at all was read (no sizes, dims or unrecognized). Changing the validation order or that message would be a spec + reference change: ask Aidan.
+- The LLM explanation for a no-order result reads awkwardly ("Order: nothing. This covers 0 of 35…"). Numbers are right; consider using the template whenever the order is empty.
+
+---
+
 ## Phase 3 · Pipeline + API + first deploy (2026-12-02)
 **Done**
 - `lib/pipeline.ts`: parse → normalize → validate (→ repair once | reject) → simulate → size → order → summarize → explain → fill_and_check. Crew is validated before any model call. Each stage that ran goes in `stages[]` (name, status, detail, ms). A parse-time API failure returns `{status: "error", message}` (HTTP 502) with no internals.
@@ -22,7 +43,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - Phase 4: the full UI per `docs/design.md`.
 
 **Open issues**
-- Headline shows engine decimals as JS prints them ("8" not "8.0"); Phase 4 formats numbers.
+- ~~Headline shows engine decimals as JS prints them~~ (fixed in Phase 4: headline uses facts; detail counts use one decimal).
 - `vercel link` couldn't connect the GitHub repo (the Vercel GitHub app likely isn't installed for it), so pushes don't auto-deploy. Deploy with `npx vercel deploy --prod`, or install the app and run `vercel git connect`.
 - `vercel link` added `VERCEL_OIDC_TOKEN` to `.env.local` and `.env*` to `.gitignore`; the `.gitignore` change was reverted (it would hide `.env.example`; `.env.local` is already ignored).
 

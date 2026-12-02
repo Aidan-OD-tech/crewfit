@@ -3,6 +3,7 @@ export { buildSummary, runEngine, summarize } from "./run";
 export { simulateCrew } from "./simulate";
 export { sizePeople } from "./size";
 export { chooseOrder, type OrderChoice } from "./order";
+export { oneSizeUpBySku } from "./order-lines";
 export { normalizeChart, validateChart } from "./chart";
 export { validateCrew } from "./crew";
 export { loadPopulation, parsePopulationCsv } from "./population";

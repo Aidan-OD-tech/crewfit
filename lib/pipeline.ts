@@ -1,4 +1,12 @@
-import { buildSummary, chooseOrder, loadPopulation, simulateCrew, sizePeople, validateCrew } from "@/lib/engine";
+import {
+  buildSummary,
+  chooseOrder,
+  loadPopulation,
+  oneSizeUpBySku,
+  simulateCrew,
+  sizePeople,
+  validateCrew,
+} from "@/lib/engine";
 import type { ChartProblem, Crew, NormalizedChart, OkResult } from "@/lib/engine/types";
 import type { CompleteJson } from "@/lib/llm/client";
 import { draftExplanation, fillAndCheck, templateExplanation } from "@/lib/llm/explain";
@@ -35,6 +43,8 @@ export type PlanResponse =
       status: "ok";
       chart: NormalizedChart;
       result: OkResult;
+      /** expected people per ordered SKU who get it one size up (order table tag) */
+      order_one_size_up: Record<string, number>;
       explanation: string;
       explanation_source: "llm" | "template";
       stages: Stage[];
@@ -105,6 +115,8 @@ export async function runPipeline(
     `${plural(r.order.length, "order line")}, ${plural(r.units_ordered, "unit")}; ${Object.keys(r.facts).length} facts for the explanation`,
   );
 
+  const orderOneSizeUp = oneSizeUpBySku(people, choice, crew.headcount);
+
   // explanation: LLM drafts with placeholders, code checks and fills, template on any failure
   let explanation: string | null = null;
   let fallbackWhy = "";
@@ -138,10 +150,18 @@ export async function runPipeline(
     }
   }
   if (explanation !== null) {
-    return { status: "ok", chart, result, explanation, explanation_source: "llm", stages };
+    return { status: "ok", chart, result, order_one_size_up: orderOneSizeUp, explanation, explanation_source: "llm", stages };
   }
   if (!stages.some((s) => s.stage === "fill_and_check")) {
     stages.push({ stage: "fill_and_check", status: "skipped", detail: `template used because ${fallbackWhy}`, ms: 0 });
   }
-  return { status: "ok", chart, result, explanation: templateExplanation(result.facts), explanation_source: "template", stages };
+  return {
+    status: "ok",
+    chart,
+    result,
+    order_one_size_up: orderOneSizeUp,
+    explanation: templateExplanation(result.facts),
+    explanation_source: "template",
+    stages,
+  };
 }

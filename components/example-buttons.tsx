@@ -1,0 +1,31 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+
+export type ExampleKey = "mens" | "womens" | "garment";
+
+/** label + what it loads (the description is for readers of the code) */
+export const EXAMPLES: { key: ExampleKey; label: string; title: string }[] = [
+  { key: "mens", label: "Try an example", title: "Carhartt men's coverall chart with the demo crew" },
+  { key: "womens", label: "Try the women's chart", title: "Carhartt women's coverall chart, same crew" },
+  { key: "garment", label: "Try a laid-flat chart", title: "A garment chart measured laid flat (should be refused)" },
+];
+
+export function ExampleButtons({ onExample, disabled }: { onExample: (k: ExampleKey) => void; disabled?: boolean }) {
+  return (
+    <>
+      {EXAMPLES.map((e) => (
+        <Button
+          key={e.key}
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={disabled}
+          onClick={() => onExample(e.key)}
+        >
+          {e.label}
+        </Button>
+      ))}
+    </>
+  );
+}
