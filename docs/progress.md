@@ -9,6 +9,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - `components/crew-mix-slider.tsx` replaces the share-of-women slider + number box: one bar split by the thumb, men's share on the left, women's on the right, both readouts update while dragging. Built on the Base UI slider primitive (the shadcn wrapper doesn't pass thumb props). The slider's own position is men %; the form state and the API still get `pct_women = 100 − men`, so the engine contract is unchanged.
 - Accessibility: thumb `aria-label` "Crew mix, men to women", `aria-valuetext` "40% men, 60% women"; visible end labels (hidden from screen readers to avoid reading the split twice); helper text names the arrow keys. Arrow / PageUp / PageDown / Home / End work.
 - Local check: arrows (43% men, 57% women), mouse drag (82% / 18%), End and PageDown; the request sent `pct_women: 10` for "90% men, 10% women"; example buttons reset it to 40 / 60. Suite 89/89; lint and typecheck pass.
+- **Deployed** to https://crewfit-theta.vercel.app. Live: slider reads "40% men, 60% women"; the three examples are unchanged (men's 19 of 35, 11 + 8, spec §9 order; women's M 2, L 4, XL 8, 2XL 8; laid-flat → garment card).
 
 ---
 
