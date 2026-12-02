@@ -4,6 +4,14 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## UI: balanced crew-mix slider (2026-12-02)
+**Done**
+- `components/crew-mix-slider.tsx` replaces the share-of-women slider + number box: one bar split by the thumb, men's share on the left, women's on the right, both readouts update while dragging. Built on the Base UI slider primitive (the shadcn wrapper doesn't pass thumb props). The slider's own position is men %; the form state and the API still get `pct_women = 100 − men`, so the engine contract is unchanged.
+- Accessibility: thumb `aria-label` "Crew mix, men to women", `aria-valuetext` "40% men, 60% women"; visible end labels (hidden from screen readers to avoid reading the split twice); helper text names the arrow keys. Arrow / PageUp / PageDown / Home / End work.
+- Local check: arrows (43% men, 57% women), mouse drag (82% / 18%), End and PageDown; the request sent `pct_women: 10` for "90% men, 10% women"; example buttons reset it to 40 / 60. Suite 89/89; lint and typecheck pass.
+
+---
+
 ## Spec change: plausibility ceilings 70 → 90 in (2026-12-02, approved by Aidan)
 **Decision**
 - Chest, hip and waist upper bounds may go up to **90 in** (was 70); lower bounds and thigh (14–40) unchanged. 70 rejected real big-and-tall charts. Checked in `bridged_adults.csv`: 99th percentile waist 58.8, hip 60.7, chest 58.6 in; max waist 73.6, hip 73.7, chest 78.3 in.

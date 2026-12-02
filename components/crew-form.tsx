@@ -1,10 +1,10 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import { CrewMixSlider } from "@/components/crew-mix-slider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
 import type { CrewDraft, CrewErrors, CrewField } from "@/lib/ui/format";
 
 interface Props {
@@ -27,7 +27,6 @@ const numberProps = { type: "text", inputMode: "numeric" as const, autoComplete:
 
 export function CrewForm({ draft, errors, onChange, disabled }: Props) {
   const pct = Number(draft.pct_women);
-  const sliderValue = Number.isFinite(pct) ? Math.min(100, Math.max(0, pct)) : 0;
   const skus = Number(draft.max_skus);
   const ageError = errors.age_min ?? errors.age_max ?? errors.ages;
 
@@ -52,32 +51,19 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
         <FieldError id="headcount-err" msg={errors.headcount} />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor="pct_women">Share of women</Label>
-        <div className="flex items-center gap-4">
-          <Slider
-            aria-label="Share of women"
-            className="flex-1"
-            min={0}
-            max={100}
-            step={1}
-            value={[sliderValue]}
-            disabled={disabled}
-            onValueChange={(v) => onChange("pct_women", String(Array.isArray(v) ? v[0] : v))}
-          />
-          <div className="flex items-center gap-1">
-            <Input
-              id="pct_women"
-              {...numberProps}
-              className="w-16 text-right tabular-nums"
-              value={draft.pct_women}
-              aria-invalid={!!errors.pct_women}
-              aria-describedby={errors.pct_women ? "pct-err" : undefined}
-              onChange={(e) => onChange("pct_women", e.target.value)}
-            />
-            <span className="text-sm text-muted-foreground">%</span>
-          </div>
-        </div>
+      <div className="flex flex-col gap-1.5" role="group" aria-labelledby="mix-label">
+        <span id="mix-label" className="text-sm leading-none font-medium">
+          Crew mix
+        </span>
+        <CrewMixSlider
+          pctWomen={Number.isFinite(pct) ? pct : 0}
+          onChange={(w) => onChange("pct_women", String(w))}
+          disabled={disabled}
+          describedBy={errors.pct_women ? "mix-help pct-err" : "mix-help"}
+        />
+        <p id="mix-help" className="text-xs text-muted-foreground">
+          Drag to set the share of men and women. Arrow keys move it by 1%.
+        </p>
         <FieldError id="pct-err" msg={errors.pct_women} />
       </div>
 
