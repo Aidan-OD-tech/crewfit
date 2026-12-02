@@ -4,6 +4,24 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Phase 2 · Chart parsing (2026-12-02, code done; real-key check pending)
+**Done**
+- `lib/llm/client.ts`: server-only OpenAI client (Responses API, strict JSON schema). Key and model from `OPENAI_API_KEY` / `OPENAI_MODEL`; a refusal throws.
+- `lib/llm/chart-schema.ts`: the parser's wire format. Strict schemas can't have free-form keys, so each supported dim is a nullable field (`{lo, hi}` per size) and length options are a list; `wireToChart` reshapes that into the spec §3 chart (no unit changes). Unsupported measurements can only go in `unrecognized`. `checkWireShape` is the spec's "JSON doesn't match the schema" check (repairable).
+- `lib/llm/parse-chart.ts`: prompt with the spec §3 rules; the pasted text is fenced and treated as data (prompt injection). Repair input carries the problems and the previous transcription.
+- `lib/llm/read-chart.ts`: parse → normalize → validate → one repair retry. Reject-kind problems stop at once (even alongside repairable ones); a second failure is `unreadable`. Empty text is `unreadable` without an API call. Records `steps` (stage, status, detail, ms) for Phase 3's `stages[]`.
+- `tests/read-chart.test.ts` (offline, fake model): wire conversion, strict schema, shape check, cm normalization, retry fed with problems, no third call, invalid JSON retry, garment / no-dims / implausible rejections without retry, empty text, API error.
+- `tests/parse.test.ts` (real key): the Phase 2 done-check. Men's, women's, women's cm and partial-inseam texts → reference JSON (±0.01, `unrecognized` compared case- and underscore-insensitively); garment → `garment_chart`; glove → `no_supported_dims` with hand circumference; women's text, cm text and structured chart → same engine result. Loads `.env.local` via `@next/env`; skipped without a key.
+
+**Next**
+- Add `OPENAI_API_KEY` and `OPENAI_MODEL` to `.env.local`, run `npm test`, and record the real-key result here. Phase 2 isn't done until those 7 tests pass.
+- Then Phase 3.
+
+**Open issues**
+- Real-key parse tests not run yet (no key on this machine).
+
+---
+
 ## Phase 1 · Engine (2026-12-02)
 **Done**
 - `lib/engine/` ports `scripts/reference_engine.py`: `crew.ts` (input validation), `chart.ts` (normalize + validate, spec §4), `population.ts` (CSV load + cache), `simulate.ts`, `size.ts`, `order.ts` (half credit, exhaustive ≤ 200k else greedy, same ties), `quantities.ts` (largest remainder), `facts.ts`, `run.ts` (`runEngine`, plus `summarize` for an already validated chart), `index.ts`.
