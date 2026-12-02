@@ -1,0 +1,142 @@
+import { EXHAUSTIVE_LIMIT, UP_CREDIT } from "./constants";
+import { cmpStr, comb, npSum, pyRound } from "./numeric";
+import type { OrderMethod, SimulatedCrew, SizedPeople } from "./types";
+
+type Score = [number, number];
+
+/** Python tuple comparison a > b. */
+function greater(a: Score, b: Score): boolean {
+  return a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]);
+}
+
+export interface OrderChoice {
+  chosen: string[];
+  nextBest: { sku: string; gainCovered: number; gainExact: number }[];
+  /** SKU each person is assigned to ("" if not covered) */
+  assigned: string[];
+  exact: Uint8Array;
+  up: Uint8Array;
+  method: OrderMethod;
+}
+
+/**
+ * Spec §5.3. Each person who fits the chart accepts their own SKU or one size up (same length).
+ * Objective: exact share + UP_CREDIT × one-size-up share, scores rounded to 12 decimals.
+ * Ties: more exact share, then the first combination in sorted SKU order. Exhaustive when
+ * C(candidates, k) ≤ limit, else greedy with the same objective and tie rules.
+ */
+export function chooseOrder(
+  people: SimulatedCrew,
+  sized: SizedPeople,
+  maxSkus: number,
+  exhaustiveLimit = EXHAUSTIVE_LIMIT,
+): OrderChoice {
+  const n = people.n;
+  const w = people.crewW;
+  const fit = sized.fitsChart;
+  const candSet = new Set<string>();
+  for (let i = 0; i < n; i++) {
+    if (!fit[i]) continue;
+    candSet.add(sized.sku[i]);
+    if (sized.skuUp[i] !== "") candSet.add(sized.skuUp[i]);
+  }
+  const cands = [...candSet].sort(cmpStr);
+  const idx = new Map(cands.map((c, j) => [c, j]));
+  const ownIdx = Int32Array.from({ length: n }, (_, i) => (fit[i] ? idx.get(sized.sku[i])! : -1));
+  const upIdx = Int32Array.from({ length: n }, (_, i) =>
+    fit[i] && sized.skuUp[i] !== "" ? idx.get(sized.skuUp[i])! : -1,
+  );
+
+  const bufE = new Float64Array(n);
+  const bufU = new Float64Array(n);
+  const flags = new Uint8Array(cands.length);
+
+  /** (exact share, one-size-up share) for a set of candidate indices; numpy summation order. */
+  function parts(combo: number[]): [number, number] {
+    flags.fill(0);
+    for (const j of combo) flags[j] = 1;
+    let ne = 0;
+    let nu = 0;
+    for (let i = 0; i < n; i++) {
+      if (ownIdx[i] < 0) continue;
+      if (flags[ownIdx[i]]) bufE[ne++] = w[i];
+      else if (upIdx[i] >= 0 && flags[upIdx[i]]) bufU[nu++] = w[i];
+    }
+    return [npSum(bufE, ne), npSum(bufU, nu)];
+  }
+
+  function score(combo: number[]): Score {
+    const [e, u] = parts(combo);
+    return [pyRound(e + UP_CREDIT * u, 12), pyRound(e, 12)];
+  }
+
+  const k = Math.min(maxSkus, cands.length);
+  const method: OrderMethod = comb(cands.length, k) <= exhaustiveLimit ? "exhaustive" : "greedy";
+  let best: number[] = [];
+  if (method === "exhaustive") {
+    // combinations in lexicographic order; keep the first maximum (sorted order wins ties)
+    const c = Array.from({ length: k }, (_, j) => j);
+    let bestScore: Score | null = null;
+    for (;;) {
+      const s = score(c);
+      if (bestScore === null || greater(s, bestScore)) {
+        bestScore = s;
+        best = [...c];
+      }
+      let j = k - 1;
+      while (j >= 0 && c[j] === cands.length - k + j) j--;
+      if (j < 0) break;
+      c[j]++;
+      for (let m = j + 1; m < k; m++) c[m] = c[m - 1] + 1;
+    }
+  } else {
+    for (let step = 0; step < k; step++) {
+      let pick = -1;
+      let pickScore: Score | null = null;
+      for (let j = 0; j < cands.length; j++) {
+        if (best.includes(j)) continue;
+        const s = score([...best, j]);
+        if (pickScore === null || greater(s, pickScore)) {
+          pickScore = s;
+          pick = j;
+        }
+      }
+      best.push(pick);
+    }
+  }
+  const chosenIdx = [...best].sort((a, b) => a - b); // cands are sorted, so index order = name order
+  const chosen = chosenIdx.map((j) => cands[j]);
+
+  flags.fill(0);
+  for (const j of chosenIdx) flags[j] = 1;
+  const exact = new Uint8Array(n);
+  const up = new Uint8Array(n);
+  const assigned = new Array<string>(n).fill("");
+  for (let i = 0; i < n; i++) {
+    if (ownIdx[i] < 0) continue;
+    if (flags[ownIdx[i]]) {
+      exact[i] = 1;
+      assigned[i] = sized.sku[i];
+    } else if (upIdx[i] >= 0 && flags[upIdx[i]]) {
+      up[i] = 1;
+      assigned[i] = sized.skuUp[i];
+    }
+  }
+
+  // each add-next suggestion is an individual alternative: what adding ONE more SKU would do
+  const [baseE, baseU] = parts(chosenIdx);
+  const baseS = score(chosenIdx);
+  const adds: { s: Score; sku: string; gainCovered: number; gainExact: number }[] = [];
+  for (let j = 0; j < cands.length; j++) {
+    if (chosenIdx.includes(j)) continue;
+    const s = score([...chosenIdx, j]);
+    if (s[0] > baseS[0]) {
+      const [e, u] = parts([...chosenIdx, j]);
+      adds.push({ s, sku: cands[j], gainCovered: e + u - (baseE + baseU), gainExact: e - baseE });
+    }
+  }
+  adds.sort((a, b) => b.s[0] - a.s[0] || b.s[1] - a.s[1] || cmpStr(a.sku, b.sku));
+  const nextBest = adds.slice(0, 3).map(({ sku, gainCovered, gainExact }) => ({ sku, gainCovered, gainExact }));
+
+  return { chosen, nextBest, assigned, exact, up, method };
+}

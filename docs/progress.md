@@ -4,6 +4,23 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Phase 1 · Engine (2026-12-02)
+**Done**
+- `lib/engine/` ports `scripts/reference_engine.py`: `crew.ts` (input validation), `chart.ts` (normalize + validate, spec §4), `population.ts` (CSV load + cache), `simulate.ts`, `size.ts`, `order.ts` (half credit, exhaustive ≤ 200k else greedy, same ties), `quantities.ts` (largest remainder), `facts.ts`, `run.ts` (`runEngine`, plus `summarize` for an already validated chart), `index.ts`.
+- `numeric.ts` reproduces the float behavior that could flip ties or rounding: Python's `round()` (exact value, ties to even), numpy's pairwise `sum()` (first element seeds it), pandas' Kahan group sums, code-point string sorting, `:g` and list-repr formatting for messages.
+- `tests/engine.test.ts`: all 13 fixtures pass, plus 11 (cm) = 03. Checked separately: every TS result is identical to its expected JSON (no number off even by 0.1). All 13 run in under 1 s total.
+- `tests/numeric.test.ts`: Python-rounding cases, numpy sum, largest-remainder ties, feet/inches.
+
+**Next**
+- Phase 2: chart parsing (`lib/llm/parse-chart.ts`), one repair retry. Needs `OPENAI_API_KEY` and `OPENAI_MODEL` in `.env.local` for the real-key test.
+
+**Open issues**
+- numpy/pandas aren't installed on this machine, so `python3 scripts/reference_engine.py` wasn't re-run; tests compare against the committed expected files.
+- JSON objects reorder integer-like keys, so a length option literally named e.g. "30" would lose its order in `lengths_height_in`. Not a concern for real charts (Short/Regular/Tall); revisit if a parser ever emits numeric length names.
+- Crew validation: a value like `35.0` counts as whole in JS but not in Python. Same behavior for every real input.
+
+---
+
 ## Phase 0 · Project setup (2026-12-02)
 **Done**
 - Git initialized on `main`; docs/data committed first (`3ecba73`), then the scaffold.
