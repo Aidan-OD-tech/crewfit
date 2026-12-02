@@ -4,7 +4,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
-## Spec change: no-table text and empty orders (2026-12-02, approved by Aidan; deploy pending)
+## Spec change: no-table text and empty orders (2026-12-02, approved by Aidan)
 **Decisions**
 - **Text with no size table reads as "couldn't read".** New first check in `validate_chart` (spec §4): nothing measured at all (no `dims`, nothing in `unrecognized`) → `no_table`, **repairable**, checked before the garment/unclear/no-supported-dims checks. The pipeline retries the parse once, then returns `unreadable`. Before, such text came back as `unclear_chart` or `no_supported_dims` ("This chart sizes by none found"); that "none found" fallback is now unreachable and was removed.
 - **Empty orders always use the template** (spec §6, §7): no explain call when nothing is ordered; `explain` is `skipped` ("nothing ordered, so no explanation call").
@@ -16,8 +16,10 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - Tests: engine 14 fixtures; read-chart (no table → one retry → unreadable, even with `measure: unclear`); pipeline (empty order → template, explain skipped, no model call); real key: the no-table text → `unreadable` with `no_table`. Suite 86/86 with the real key.
 - Local browser check: shop text and the no-table text → "Couldn't find a size table"; one-size 6XL chart → "fits almost no one" with the template summary and the skip shown in the trace.
 
+- **Deployed** to https://crewfit-theta.vercel.app. Live check (real key): the three example buttons give the same results as before (men's 19 of 35, 11 + 8, spec §9 order; women's M 2, L 4, XL 8, 2XL 8; laid-flat → garment card). The no-table text → "Couldn't find a size table" with the `no_table` message; the 6XL-only chart → "fits almost no one", template summary, explain skipped in the trace.
+
 **Next**
-- Deploy and re-check the three example buttons on the live URL; then Phase 5.
+- Phase 5: demo readiness.
 
 ---
 
