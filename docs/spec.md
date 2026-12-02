@@ -109,8 +109,9 @@ Result JSON shape: see `data/fixtures/crews/expected/*.json`. Other statuses: `r
 ## 6. Explanation (LLM step)
 
 - Input: the `facts` dictionary (names and values) and the result's structure. No raw population data.
-- Output: 3–5 plain sentences for a buyer, written with **placeholders only**: `{covered_people} of {headcount} people`, `{covered_pct_women}`. Cover: what to order, how many it covers and how many of those get one size up (try-on), how women and men compare, the biggest reason people are left out, and one concrete next step (e.g. "Ask the supplier whether a length below {shortest_length_starts} exists").
+- Output: 3–4 plain sentences for a buyer, written with **placeholders only**: `{covered_people} of {headcount} people`, `{covered_pct_women}`. Cover: what to order, how many it covers and how many of those get one size up (try-on), how women and men compare, and the biggest reason people are left out. The LLM does **not** write a next step.
 - **Fill and check (code):** reject the draft if it contains any digit outside a placeholder or any placeholder not in `facts`. Otherwise fill the values in. The LLM never types a number, so it can't attach a number to the wrong group.
+- **Next step (code):** chosen by code and appended as the summary's last sentence, the same sentence the Next step box shows. Two candidates, compared on expected people: asking the supplier about the biggest outside-the-chart reason (people in that reason, e.g. "ask the supplier whether a length below 5'3" exists"), or adding the one extra SKU that newly covers the most people. A candidate under 1.0 person is ignored; the larger one is shown; a tie goes to the supplier question; if neither reaches 1.0 there is no next step and no box. The template explanation uses the same sentence.
 - If the draft fails the check, the call errors, or it takes longer than ~10 s: show the order anyway with a **template explanation** built from the same facts.
 - **Empty order** (nothing is ordered): there's nothing to explain, so skip the LLM call and always use the template.
 
