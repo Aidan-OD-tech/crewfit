@@ -12,6 +12,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - One source: `nextStep` in `lib/llm/fill.ts`. New `withNextStep(summary, result)` appends the box's sentence (`nextStepText`) to the end of a filled summary, or nothing when there is no box. The pipeline applies it to the LLM summary after fill-and-check; `templateExplanation` uses the same call (`templateDraft` no longer contains a next step).
 - Explain prompt (`lib/llm/explain.ts`): now 3 to 4 sentences, the "one concrete next step" item is gone, and it says not to write a next step or advice. The `best_add_*` facts are left out of the list the model sees (they only matter for the next step); they are still in `facts`, and no engine facts were added or changed.
 - Tests (`tests/pipeline.test.ts`), each for both the LLM and the template summary: last sentence equals the box for the men's example (01), the women's example (07) and fixture 04 (4XL · Regular), said once; fixture 16 has no next step in the summary. Plus: the prompt asks for no next step and the model's input has no `best_add_` facts. Suite 106/106; lint and typecheck pass.
+- **Deployed** to https://crewfit-theta.vercel.app (`npx vercel deploy --prod`, deployment `crewfit-hch4tzi7v`). Live check (real key, LLM-written summaries): the summary's last sentence equals the Next step box for the men's example (length below 5'3\"), the women's example (sizes above 2XL) and the men's chart with 30 men, ages 25–60, 4 SKUs (4XL · Regular); with 5 men the summary has no next step and there is no box. Orders unchanged (men's 19 of 35, 11 + 8; women's M 2, L 4, XL 8, 2XL 8). No console errors.
 
 **Next**
 - Phase 5: demo readiness (unchanged).
@@ -19,6 +20,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 **Open issues**
 - `docs/spec.md` §6 still lists "one concrete next step" among the things the LLM output covers. The code now adds it instead; the spec line was left alone because spec changes need Aidan's OK.
 - The prompt tells the model not to write a next step, but nothing rejects a draft that does anyway; if it did, the summary would carry the model's advice and then the box's sentence.
+- Seen live on the 5-person crew: the LLM summary reads the whole-number facts literally ("2 exact and 2 one size up" against 3 covered; a top reason that "applies to 0 people"). Not caused by this change; small crews expose the rounding in `facts`.
 - (Closes the first open issue of the entry below.)
 
 ---
