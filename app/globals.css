@@ -101,3 +101,17 @@
     @apply font-sans;
   }
 }
+/* Archivo's expanded width for headings and the wordmark */
+@utility font-display {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.01em;
+}
+
+/* The reflective band: hi-vis yellow with two silver lines, as on a safety vest */
+@utility hivis-band {
+  background:
+    linear-gradient(var(--color-reflect), var(--color-reflect)) 0 30% / 100% 3px no-repeat,
+    linear-gradient(var(--color-reflect), var(--color-reflect)) 0 70% / 100% 3px no-repeat,
+    var(--color-accent);
+}

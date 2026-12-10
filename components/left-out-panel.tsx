@@ -16,9 +16,9 @@ export function LeftOutPanel({ r, nextStep }: { r: OkResult; nextStep?: string |
   return (
     <section
       aria-labelledby="left-out-h"
-      className="flex flex-col gap-6 rounded-lg border border-l-[3px] border-l-status-warning bg-card p-5 sm:p-6"
+      className="flex flex-col gap-6 rounded-md border border-t-4 border-t-status-warning bg-card p-5 sm:p-8"
     >
-      <h3 id="left-out-h" className="flex items-center gap-2 text-lg font-semibold">
+      <h3 id="left-out-h" className="font-display flex items-center gap-2 text-xl font-bold">
         <UserX className="size-5 text-status-warning" aria-hidden />
         Who&apos;s left out
       </h3>
@@ -33,7 +33,7 @@ export function LeftOutPanel({ r, nextStep }: { r: OkResult; nextStep?: string |
             <>
               <ul className="flex flex-wrap gap-2">
                 {o.add_next.map((a) => (
-                  <li key={a.sku} className="rounded-md bg-muted px-3 py-1.5 text-sm">
+                  <li key={a.sku} className="rounded-sm border px-3 py-1.5 text-sm">
                     Add <span className="font-semibold">{a.sku}</span>:{" "}
                     <span className="tabular-nums">+{one(a.adds_exact_expected)}</span> in their exact size,{" "}
                     <span className="tabular-nums">+{one(a.adds_covered_expected)}</span> newly covered

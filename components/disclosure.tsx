@@ -29,10 +29,10 @@ export function Disclosure({
     );
   }
   return (
-    <Collapsible className="rounded-lg border bg-card">
+    <Collapsible className="rounded-md border bg-card">
       <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 rounded-lg px-5 py-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
         <span className="flex flex-col">
-          <span className="text-base font-semibold">{title}</span>
+          <span className="font-display text-base font-bold">{title}</span>
           {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
         </span>
         <ChevronDown

@@ -33,11 +33,11 @@ export function ChartInput({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="chart_text" className="text-base font-semibold">
-          Size chart
+        <Label htmlFor="chart_text" className="font-display text-xl font-bold">
+          Vendor&apos;s size chart
         </Label>
         <p id="chart-help" className="text-xs text-muted-foreground">
-          Use the chart for the wearer&apos;s body measurements, not the garment&apos;s. Inches or cm.
+          Copy the size table from the product page and paste it here. Use the chart of body measurements (chest, waist, height), not garment measurements. Inches or cm.
         </p>
       </div>
       <Textarea

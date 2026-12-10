@@ -6,35 +6,40 @@
  */
 
 :root {
-  /* Base */
-  --color-bg: #f7f5f1; /* quiet off-white page background */
-  --color-surface: #ffffff; /* cards */
-  --color-text: #2b3036; /* charcoal: body text and the headline number (12:1 on bg) */
-  --color-muted: #5b6670; /* supporting text (AA on bg, surface and soft) */
-  --color-border: #e6e2da; /* thin borders */
-  --color-soft: #f0ede7; /* soft fill: chips, pills, secondary buttons, empty bar track */
-  --color-track: #a8a39a; /* the one neutral slider track */
-  --color-focus: #7d8288; /* keyboard focus ring (neutral, so the accent stays on the button) */
+  /* Direction: workwear spec sheet. Navy twill ink on cool concrete grey, with hi-vis
+     yellow used only where the crew's safety gear would use it: the reflective band in the
+     header and the one primary action. */
 
-  /* One accent: soft terracotta. Only the primary button uses it. */
-  --color-accent: #b5583c; /* white text on it is 4.7:1 */
-  --color-accent-hover: #a34d33;
-  --color-accent-contrast: #ffffff;
+  /* Base */
+  --color-bg: #e8eaeb; /* concrete: cool, not cream */
+  --color-surface: #ffffff; /* the working sheet */
+  --color-text: #17263a; /* navy twill: body text and headline (14:1 on surface) */
+  --color-muted: #536173; /* supporting text (AA on bg and surface) */
+  --color-border: #cfd5db; /* thin borders */
+  --color-soft: #eef1f3; /* soft fill: chips, secondary buttons, empty bar track */
+  --color-track: #9aa5b1; /* the one neutral slider track */
+  --color-focus: #17263a; /* keyboard focus ring */
+
+  /* One accent: hi-vis yellow. Navy text on it (13:1), never yellow text. */
+  --color-accent: #dcf53a;
+  --color-accent-hover: #cbe62a;
+  --color-accent-contrast: #17263a;
+  --color-reflect: #c3cad1; /* the silver reflective lines on the hi-vis band */
 
   /* Status: never used alone; always paired with an icon and words.
-     Amber and the green tint are fills and rules only; text on or beside them stays charcoal. */
-  --color-covered: #2f7d4f; /* exact size (5:1 as text on white) */
-  --color-covered-up: #a9d4b8; /* one size up: a tint of the same green */
-  --color-covered-soft: #dcefe3; /* pill fill for "includes one size up" */
-  --color-warning: #c9953a; /* outside the chart / left out */
-  --color-error: #b4443c; /* rejected / error only */
+     Orange and the green tint are fills and rules only; text on or beside them stays navy. */
+  --color-covered: #1f7a4a; /* exact size (5:1 as text on white) */
+  --color-covered-up: #9fd3b4; /* one size up: a tint of the same green */
+  --color-covered-soft: #dbefe3; /* pill fill for "includes one size up" */
+  --color-warning: #e2661b; /* safety orange: outside the chart / left out */
+  --color-error: #b4363c; /* rejected / error only */
 
-  /* Type */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+  /* Type: Archivo, one family. Body at normal width; display set expanded (wdth 125). */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
 
-  /* Shape */
-  --radius: 0.625rem; /* 10px */
+  /* Shape: tight corners, like stitched labels and steel tags */
+  --radius: 0.375rem; /* 6px */
 
   /* Spacing scale */
   --space-1: 0.25rem;
