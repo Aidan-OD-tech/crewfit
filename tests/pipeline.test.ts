@@ -6,6 +6,7 @@ import type { WireChart } from "@/lib/llm/chart-schema";
 import type { CompleteJson } from "@/lib/llm/client";
 import { EXPLAIN_INSTRUCTIONS } from "@/lib/llm/explain";
 import { nextStepText } from "@/lib/llm/fill";
+import { nameWithCut } from "@/lib/engine/run";
 import { runPipeline } from "@/lib/pipeline";
 
 // The whole pipeline with fake model calls (offline). The real-key run is the deployed done-check.
@@ -89,6 +90,29 @@ describe("runPipeline", () => {
     expect(res.charts).toHaveLength(2);
     expect(res.stages.filter((s) => s.stage === "parse_chart")).toHaveLength(2);
   }, 30_000);
+
+  it("mixed order: finds the women's cut in the text when the parser names it \"Pasted chart\"", async () => {
+    const texts = ["data/fixtures/charts/carhartt_mens_coverall.txt", "data/fixtures/charts/carhartt_womens_coverall.txt"].map(
+      (f) => readFileSync(path.join(ROOT, f), "utf8"),
+    );
+    const parse: CompleteJson = async (req) => {
+      const womens = req.input.includes("WOMEN");
+      const wire = toWire(readJson(`data/charts/carhartt_${womens ? "womens" : "mens"}_coverall.json`));
+      return JSON.stringify({ ...wire, name: "Pasted chart" });
+    };
+    const res = await runPipeline(DEMO, texts, { parseComplete: parse, forceExplainFailure: true });
+    if (res.status !== "ok") throw new Error(res.status);
+    const want = readJson("data/fixtures/crews/expected/19_mixed_mens_womens_coverall.json");
+    expect(res.result.order).toEqual(want.order);
+    expect(res.result.charts?.map((c) => c.label)).toEqual(["Men's", "Women's"]);
+    expect(res.result.order.every((o) => !o.sku.startsWith("Chart"))).toBe(true);
+  }, 30_000);
+
+  it("nameWithCut keeps a parsed name that already says the cut, and leaves single words alone", () => {
+    expect(nameWithCut("Carhartt women's coverall", "MEN'S")).toBe("Carhartt women's coverall");
+    expect(nameWithCut("Pasted chart", "WOMEN'S COVERALLS SIZE GUIDE\nSize Chart")).toBe("WOMEN'S COVERALLS SIZE GUIDE");
+    expect(nameWithCut("Acme coverall", "Size Chart\nS M L")).toBe("Acme coverall");
+  });
 
   it("mixed order: a rejected second chart says which chart", async () => {
     const parse: CompleteJson = async (req) =>

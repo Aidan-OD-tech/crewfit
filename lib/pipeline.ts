@@ -6,7 +6,7 @@ import {
   simulateCrew,
   validateCrew,
 } from "@/lib/engine";
-import { chartLabels, sizeOnCharts } from "@/lib/engine/run";
+import { chartLabels, nameWithCut, sizeOnCharts } from "@/lib/engine/run";
 import type { ChartProblem, Crew, NormalizedChart, OkResult } from "@/lib/engine/types";
 import type { CompleteJson } from "@/lib/llm/client";
 import { draftExplanation, fillAndCheck, templateExplanation, withNextStep } from "@/lib/llm/explain";
@@ -121,7 +121,9 @@ export async function runPipeline(
     }
     if (read.status === "unreadable") return { status: "unreadable", problems: read.problems, ...at, stages };
   }
-  const charts = reads.map((r) => (r.status === "ok" ? r.chart : null)).filter((c): c is NormalizedChart => c !== null);
+  const charts = reads
+    .map((r, k) => (r.status === "ok" ? (mixed ? { ...r.chart, name: nameWithCut(r.chart.name, texts[k]) } : r.chart) : null))
+    .filter((c): c is NormalizedChart => c !== null);
   const warnings = reads.flatMap((r) => (r.status === "ok" ? r.warnings : []));
   const chart = charts[0];
   const labels = chartLabels(charts);

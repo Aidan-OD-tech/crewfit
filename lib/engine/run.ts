@@ -39,6 +39,23 @@ export function chartLabel(chart: Chart, i: number): string {
   return `Chart ${i + 1}`;
 }
 
+/**
+ * In a mixed order the chart label decides who is offered the chart, so it can't depend on the
+ * parser alone: when the parsed name says nothing about the cut, look for "women's", "men's" or
+ * "unisex" in the first lines of the pasted text and put that line in the name.
+ */
+export function nameWithCut(name: string, text: string): string {
+  if (!chartLabel({ name } as Chart, 0).startsWith("Chart ")) return name;
+  const lines = text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(0, 5);
+  const line = lines.find((l) => !chartLabel({ name: l } as Chart, 0).startsWith("Chart "));
+  if (!line) return name;
+  return name && name !== "Pasted chart" ? `${name} (${line})` : line;
+}
+
 /** Labels for a mixed order (unique; falls back to Chart 1 / Chart 2), or null for one chart. */
 export function chartLabels(charts: Chart[]): string[] | null {
   if (charts.length < 2) return null;
