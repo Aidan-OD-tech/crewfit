@@ -462,10 +462,14 @@ def build_facts(r, chart, labels=None):
         "covered_people": str(round(r["covered_expected"])),
         "covered_pct": f'{round(r["covered_pct"]["all"])}%',
         "exact_people": str(round(r["covered_exact_expected"])),
-        "one_size_up_people": str(round(r["covered_one_size_up_expected"])),
+        # one size up = covered minus exact after rounding, so the two parts always add up
+        "one_size_up_people": str(round(r["covered_expected"]) - round(r["covered_exact_expected"])),
         "not_ordered_people": str(round(o["fits_chart_but_size_not_ordered"])),
         "outside_chart_people": str(round(o["outside_chart_expected"])),
     }
+    # count + noun, so a sentence reads right for 1 ("1 person") and for more ("4 people")
+    for k in ("covered", "exact", "one_size_up"):
+        f[f"{k}_people_phrase"] = f'{f[k + "_people"]} {"person" if f[k + "_people"] == "1" else "people"}'
     for sex in ("women", "men"):
         if r["covered_pct"][sex] is not None:
             f[f"covered_pct_{sex}"] = f'{round(r["covered_pct"][sex])}%'

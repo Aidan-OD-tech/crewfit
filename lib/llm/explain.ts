@@ -20,6 +20,7 @@ You get a list of named facts (name = value). The values are shown only so you u
 Write with PLACEHOLDERS ONLY: refer to a fact as {name}, exactly as named, e.g. "{covered_people} of {headcount} people".
 Never type a number, digit, percentage or quantity yourself, and never copy a value into the text. Only use names from the list.
 Don't use curly braces for anything else.
+Counts can be 1. When a verb or noun must agree with a count, use the *_phrase facts ("{one_size_up_people_phrase} need one size up"), or word it so it reads right for any count ("{one_size_up_people} one size up").
 
 Write 3 to 4 plain sentences, no lists or headings:
 1. What to order ({order_skus}).

@@ -32,10 +32,16 @@ export function buildFacts(
     covered_people: r0(r.covered_expected),
     covered_pct: `${r0(r.covered_pct.all)}%`,
     exact_people: r0(r.covered_exact_expected),
-    one_size_up_people: r0(r.covered_one_size_up_expected),
+    // one size up = covered minus exact after rounding, so the two parts always add up
+    one_size_up_people: String(pyRound(r.covered_expected) - pyRound(r.covered_exact_expected)),
     not_ordered_people: r0(o.fits_chart_but_size_not_ordered),
     outside_chart_people: r0(o.outside_chart_expected),
   };
+  // count + noun, so a sentence reads right for 1 ("1 person") and for more ("4 people")
+  for (const k of ["covered", "exact", "one_size_up"]) {
+    const v = f[`${k}_people`];
+    f[`${k}_people_phrase`] = `${v} ${v === "1" ? "person" : "people"}`;
+  }
   for (const sex of ["women", "men"] as const) {
     const cov = r.covered_pct[sex];
     const out = o.outside_chart_pct[sex];

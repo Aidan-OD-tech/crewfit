@@ -4,6 +4,16 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Summary fixes after the local check (2026-12-10)
+**Why**
+- Aidan's local run (real key, 113/113 tests) found two summary glitches: the vest summary rounded to 27 exact + 4 one size up against 30 covered, and the inseam summary said "1 get the next size up".
+
+**Done**
+- Facts (Python + TS): `one_size_up_people` = rounded covered − rounded exact, so the parts always add up to the headline (changes 4 fixtures by one person; e.g. vest 27 + 3 = 30). New facts `covered_people_phrase`, `exact_people_phrase`, `one_size_up_people_phrase` ("1 person" / "3 people"); the explain prompt says to use them, or count-neutral wording, when grammar depends on a count. All expected fixtures regenerated; suite 104 passed, 9 skipped without a key.
+- Merged `feat/mixed-charts` (vest, inseam, mixed charts) into `main`.
+
+---
+
 ## Mixed orders: men's + women's charts (2026-12-10)
 **Why**
 - Promised in the demo day Q&A for the final ("size everyone on both and choose from both lists"). Spec change requested by Aidan ("add 1": mixed charts). Spec §2 and §5.8 updated; backlog item removed; CLAUDE.md rule 9 now allows up to two charts.
