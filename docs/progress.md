@@ -10,6 +10,7 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 - `docs/architecture.md`: diagram and API contract updated for inseam, vests, two charts (`chart_texts`, `charts`) and `/api/rescore`. Image for the portfolio: `docs/system-diagram.svg` / `.png`.
 - Chart names cleaned for display (`lib/chart-name.ts`, applied in the pipeline): "MEN'S COVERALLS SIZE GUIDE" → "Men's Coveralls". Drops size guide / size chart wording and title-cases shouted words; keeps the cut, so mixed-order labels and every number are unchanged. Tests: `tests/chart-name.test.ts`, plus the mixed-order pipeline test checks the names.
 - Notebooks 01 and 02 re-run with outputs (outside the repo, per Aidan): the prepared data files reproduce byte for byte. Filled copies (.ipynb + PDF) are in the project files under `final/notebooks/`, not committed.
+- Independent check with a real key: lint, typecheck, 130/130 tests. Live: 19/35 (11 + 8), vest 30/35 (27 + 3), mixed 20/35 (15 + 5) with "Men's Coveralls + Women's Coveralls" in the result and copy text; editing the mixed order still works (add → 23, reset → 20). README facts checked against the repo (`.env.example`, `scripts/requirements.txt`, model metrics, 4,232 adults, benchmark figures; the offline benchmark command runs). Diagram matches the code (10 s explain timeout, half credit for one size up, `/api/rescore`). The notebook re-run was not repeated in this check.
 
 **Open issues**
 - The live site needs a deploy after merge for the cleaned names.
