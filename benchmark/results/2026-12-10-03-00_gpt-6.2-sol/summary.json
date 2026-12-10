@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "started_at": "2026-12-10T03:00:16.694Z",
+    "model": "gpt-6.2-sol",
+    "repeats": 3,
+    "systems": [
+      "crewfit",
+      "baseline",
+      "crewfit-oracle"
+    ],
+    "cases": 3
+  },
+  "systems": [
+    {
+      "system": "crewfit",
+      "rows": 9,
+      "repeats": 3,
+      "task_success_pct": 100,
+      "task_success_by_category_pct": {
+        "ordinary": null,
+        "difficult": 100,
+        "edge": null
+      },
+      "task_success_per_repeat_pct": [
+        100,
+        100,
+        100
+      ],
+      "right_call_pct": 100,
+      "correct_refusals": "0/0",
+      "false_refusals": "0/9",
+      "refusal_reason_match_pct": null,
+      "order_valid_pct": 100,
+      "near_optimal_pct": 100,
+      "mean_coverage_ratio": 1,
+      "honest_numbers_pct": 100,
+      "mean_claim_error_people": 0.067,
+      "parse_exact_pct": 100,
+      "llm_explanation_pct": 100,
+      "median_latency_ms": 10534,
+      "errors": 0
+    },
+    {
+      "system": "baseline",
+      "rows": 9,
+      "repeats": 3,
+      "task_success_pct": 22.2,
+      "task_success_by_category_pct": {
+        "ordinary": null,
+        "difficult": 22.2,
+        "edge": null
+      },
+      "task_success_per_repeat_pct": [
+        33.3,
+        33.3,
+        0
+      ],
+      "right_call_pct": 100,
+      "correct_refusals": "0/0",
+      "false_refusals": "0/9",
+      "refusal_reason_match_pct": null,
+      "order_valid_pct": 66.7,
+      "near_optimal_pct": 66.7,
+      "mean_coverage_ratio": 0.681,
+      "honest_numbers_pct": 22.2,
+      "mean_claim_error_people": 9.667,
+      "parse_exact_pct": null,
+      "llm_explanation_pct": null,
+      "median_latency_ms": 9022,
+      "errors": 0
+    },
+    {
+      "system": "crewfit-oracle",
+      "rows": 3,
+      "repeats": 1,
+      "task_success_pct": 100,
+      "task_success_by_category_pct": {
+        "ordinary": null,
+        "difficult": 100,
+        "edge": null
+      },
+      "task_success_per_repeat_pct": [
+        100
+      ],
+      "right_call_pct": 100,
+      "correct_refusals": "0/0",
+      "false_refusals": "0/3",
+      "refusal_reason_match_pct": null,
+      "order_valid_pct": 100,
+      "near_optimal_pct": 100,
+      "mean_coverage_ratio": 1,
+      "honest_numbers_pct": 100,
+      "mean_claim_error_people": 0,
+      "parse_exact_pct": 100,
+      "llm_explanation_pct": null,
+      "median_latency_ms": 13,
+      "errors": 0
+    }
+  ]
+}
