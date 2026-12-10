@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "crew": {
+    "headcount": 40,
+    "pct_women": 0,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 3
+  },
+  "chart": "Carhartt women's coverall + Carhartt men's coverall",
+  "order": [
+    {
+      "sku": "Women's XL",
+      "quantity": 13
+    },
+    {
+      "sku": "Women's 2XL",
+      "quantity": 11
+    },
+    {
+      "sku": "Men's 3XL · Regular",
+      "quantity": 5
+    }
+  ],
+  "units_ordered": 29,
+  "covered_expected": 28.9,
+  "covered_exact_expected": 22.7,
+  "covered_one_size_up_expected": 6.2,
+  "covered_but_loose_somewhere_expected": 21.3,
+  "covered_pct": {
+    "all": 72.3,
+    "women": null,
+    "men": 72.3
+  },
+  "covered_exact_pct": {
+    "all": 56.6,
+    "women": null,
+    "men": 56.6
+  },
+  "outside_order": {
+    "fits_chart_but_size_not_ordered": 8.1,
+    "add_next": [
+      {
+        "sku": "Men's 3XL · Tall",
+        "adds_covered_expected": 2.7,
+        "adds_exact_expected": 1.2
+      },
+      {
+        "sku": "Women's L",
+        "adds_covered_expected": 0.3,
+        "adds_exact_expected": 3.0
+      },
+      {
+        "sku": "Men's 2XL · Regular",
+        "adds_covered_expected": -0.0,
+        "adds_exact_expected": 3.2
+      }
+    ],
+    "outside_chart_expected": 3.0,
+    "outside_chart_by_reason": {
+      "larger than the largest size": 1.6,
+      "smaller than the smallest size": 0.7,
+      "outside both charts": 0.6
+    },
+    "outside_chart_by_reason_and_sex": {
+      "larger than the largest size": {
+        "women": 0.0,
+        "men": 1.6
+      },
+      "smaller than the smallest size": {
+        "women": 0.0,
+        "men": 0.7
+      },
+      "outside both charts": {
+        "women": 0.0,
+        "men": 0.6
+      }
+    },
+    "outside_chart_pct": {
+      "women": null,
+      "men": 7.4
+    }
+  },
+  "confidence": {
+    "predicted_dims_used": [
+      "chest"
+    ],
+    "measured_dims_only": false,
+    "pct_crew_outside_army_range": 12.4,
+    "simulated_people": 1321,
+    "not_checked": [],
+    "order_method": "exhaustive",
+    "note": "Crew is simulated from national data, not measured. Real crews vary."
+  },
+  "warnings": [],
+  "charts": [
+    {
+      "label": "Women's",
+      "name": "Carhartt women's coverall"
+    },
+    {
+      "label": "Men's",
+      "name": "Carhartt men's coverall"
+    }
+  ],
+  "facts": {
+    "headcount": "40",
+    "order_skus": "13 × Women's XL, 11 × Women's 2XL, 5 × Men's 3XL · Regular",
+    "units_ordered": "29",
+    "covered_people": "29",
+    "covered_pct": "72%",
+    "exact_people": "23",
+    "one_size_up_people": "6",
+    "not_ordered_people": "8",
+    "outside_chart_people": "3",
+    "covered_pct_men": "72%",
+    "outside_chart_pct_men": "7%",
+    "top_outside_reason": "larger than the largest size",
+    "top_outside_reason_people": "2",
+    "best_add_sku": "Men's 3XL · Tall",
+    "best_add_covered_people": "3",
+    "best_add_exact_people": "1",
+    "smallest_size": "Women's XS / Men's S",
+    "largest_size": "Women's 2XL / Men's 4XL",
+    "shortest_length_starts": "5'3\"",
+    "tallest_length_ends": "6'3\""
+  }
+}

@@ -44,16 +44,19 @@ const cases = readdirSync(CREWS).filter((f) => f.endsWith(".json")).sort();
 describe("engine matches the reference fixtures", () => {
   const pop = loadPopulation(path.join(ROOT, "data/bridged_adults.csv"));
 
-  it("has all 18 fixtures", () => expect(cases).toHaveLength(18));
+  it("has all 20 fixtures", () => expect(cases).toHaveLength(20));
 
   for (const file of cases) {
     it(file, () => {
-      const c = readJson(path.join(CREWS, file)) as { chart_file: string; crew: Crew };
-      const chart = readJson(path.join(ROOT, c.chart_file)) as Chart;
+      const c = readJson(path.join(CREWS, file)) as { chart_file?: string; chart_files?: string[]; crew: Crew };
+      // one chart, or several for a mixed order
+      const chart = c.chart_files
+        ? (c.chart_files.map((f) => readJson(path.join(ROOT, f))) as Chart[])
+        : (readJson(path.join(ROOT, c.chart_file!)) as Chart);
       const expected = readJson(path.join(CREWS, "expected", file));
       const actual = runEngine(c.crew, chart, pop);
       expect(diff(actual, expected)).toEqual([]);
-    });
+    }, 30_000); // mixed orders search ~65k SKU combinations exhaustively
   }
 
   it("cm chart gives the same result as its inch original (11 vs 03)", () => {

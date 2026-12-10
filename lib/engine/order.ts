@@ -27,25 +27,50 @@ export interface OrderChoice {
  */
 export function chooseOrder(
   people: SimulatedCrew,
-  sized: SizedPeople,
+  sized: SizedPeople | SizedPeople[],
   maxSkus: number,
   exhaustiveLimit = EXHAUSTIVE_LIMIT,
 ): OrderChoice {
+  // several tables = a mixed order (one per chart, SKUs already prefixed with the chart label):
+  // a person is exact if their own SKU on ANY chart is ordered, else one size up on any chart
+  const tables = Array.isArray(sized) ? sized : [sized];
   const n = people.n;
   const w = people.crewW;
-  const fit = sized.fitsChart;
   const candSet = new Set<string>();
-  for (let i = 0; i < n; i++) {
-    if (!fit[i]) continue;
-    candSet.add(sized.sku[i]);
-    if (sized.skuUp[i] !== "") candSet.add(sized.skuUp[i]);
+  for (const t of tables) {
+    for (let i = 0; i < n; i++) {
+      if (!t.fitsChart[i]) continue;
+      candSet.add(t.sku[i]);
+      if (t.skuUp[i] !== "") candSet.add(t.skuUp[i]);
+    }
   }
   const cands = [...candSet].sort(cmpStr);
   const idx = new Map(cands.map((c, j) => [c, j]));
-  const ownIdx = Int32Array.from({ length: n }, (_, i) => (fit[i] ? idx.get(sized.sku[i])! : -1));
-  const upIdx = Int32Array.from({ length: n }, (_, i) =>
-    fit[i] && sized.skuUp[i] !== "" ? idx.get(sized.skuUp[i])! : -1,
+  const ownIdxs = tables.map((t) =>
+    Int32Array.from({ length: n }, (_, i) => (t.fitsChart[i] ? idx.get(t.sku[i])! : -1)),
   );
+  const upIdxs = tables.map((t) =>
+    Int32Array.from({ length: n }, (_, i) => (t.fitsChart[i] && t.skuUp[i] !== "" ? idx.get(t.skuUp[i])! : -1)),
+  );
+  const T = tables.length;
+  /** 1 = exact, 2 = one size up, 0 = not covered; `which` gets the table index that covers them */
+  function coverOf(i: number, which?: { t: number }): number {
+    for (let t = 0; t < T; t++) {
+      const o = ownIdxs[t][i];
+      if (o >= 0 && flags[o]) {
+        if (which) which.t = t;
+        return 1;
+      }
+    }
+    for (let t = 0; t < T; t++) {
+      const u = upIdxs[t][i];
+      if (u >= 0 && flags[u]) {
+        if (which) which.t = t;
+        return 2;
+      }
+    }
+    return 0;
+  }
 
   const bufE = new Float64Array(n);
   const bufU = new Float64Array(n);
@@ -58,9 +83,9 @@ export function chooseOrder(
     let ne = 0;
     let nu = 0;
     for (let i = 0; i < n; i++) {
-      if (ownIdx[i] < 0) continue;
-      if (flags[ownIdx[i]]) bufE[ne++] = w[i];
-      else if (upIdx[i] >= 0 && flags[upIdx[i]]) bufU[nu++] = w[i];
+      const c = coverOf(i);
+      if (c === 1) bufE[ne++] = w[i];
+      else if (c === 2) bufU[nu++] = w[i];
     }
     return [npSum(bufE, ne), npSum(bufU, nu)];
   }
@@ -112,14 +137,15 @@ export function chooseOrder(
   const exact = new Uint8Array(n);
   const up = new Uint8Array(n);
   const assigned = new Array<string>(n).fill("");
+  const which = { t: 0 };
   for (let i = 0; i < n; i++) {
-    if (ownIdx[i] < 0) continue;
-    if (flags[ownIdx[i]]) {
+    const c = coverOf(i, which);
+    if (c === 1) {
       exact[i] = 1;
-      assigned[i] = sized.sku[i];
-    } else if (upIdx[i] >= 0 && flags[upIdx[i]]) {
+      assigned[i] = tables[which.t].sku[i];
+    } else if (c === 2) {
       up[i] = 1;
-      assigned[i] = sized.skuUp[i];
+      assigned[i] = tables[which.t].skuUp[i];
     }
   }
 

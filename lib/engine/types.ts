@@ -102,6 +102,8 @@ export interface OkResult {
     note: string;
   };
   warnings: string[];
+  /** mixed order only: each chart's SKU label and name, in input order */
+  charts?: { label: string; name: string }[];
   facts: Record<string, string>;
 }
 
@@ -110,6 +112,8 @@ export interface RejectedResult {
   reason_code: string;
   reason: string;
   problems: ChartProblem[];
+  /** mixed order only: which chart (0-based) was rejected */
+  chart_index?: number;
 }
 
 export interface InvalidInputResult {

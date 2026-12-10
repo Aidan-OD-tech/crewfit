@@ -1,0 +1,14 @@
+{
+  "description": "Mixed order: demo crew sized on the men's and the women's coverall charts, one combined order",
+  "chart_files": [
+    "data/charts/carhartt_mens_coverall.json",
+    "data/charts/carhartt_womens_coverall.json"
+  ],
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

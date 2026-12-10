@@ -201,20 +201,32 @@ def size_people(people, chart):
 
 # ---------------------------------------------------------------- 3. order selection
 def choose_order(people, sized, max_skus, exhaustive_limit=EXHAUSTIVE_LIMIT):
-    """Each person who fits the chart accepts their own SKU or one size up (same length).
+    """`sized` is one size_people() table, or a list of them (one per chart, SKUs already
+    prefixed with the chart label). With several charts a person is exact if their own SKU on
+    ANY chart is ordered, else one size up if their one-size-up SKU on any chart is ordered.
+    Each person who fits the chart accepts their own SKU or one size up (same length).
     Objective: exact share + UP_CREDIT x one-size-up share, so exact fits win close calls and
     the order doesn't skip sizes. Ties: more exact share, then the first combination in sorted
     SKU order. Exhaustive when C(candidates, k) <= exhaustive_limit, else greedy with the
     same objective and tie rules."""
-    fit = sized.fits_chart.values
+    tables = sized if isinstance(sized, list) else [sized]
     w = people.crew_w.values
-    own, upv = sized.sku.values, sized.sku_up.values
-    cands = sorted(set(own[fit]) | set(upv[fit & (upv != "")]))
+    fits = [t.fits_chart.values for t in tables]
+    owns = [t.sku.values for t in tables]
+    ups = [t.sku_up.values for t in tables]
+    cands = sorted(set().union(*(set(o[f]) | set(u[f & (u != "")]) for f, o, u in zip(fits, owns, ups))))
+
+    def masks(S):
+        exact = np.zeros(len(w), bool)
+        for f, o in zip(fits, owns):
+            exact |= f & np.isin(o, S)
+        upok = np.zeros(len(w), bool)
+        for f, u in zip(fits, ups):
+            upok |= f & ~exact & np.isin(u, S)
+        return exact, upok
 
     def parts(combo):
-        S = list(combo)
-        exact = fit & np.isin(own, S)
-        upok = fit & ~exact & np.isin(upv, S)
+        exact, upok = masks(list(combo))
         return float(w[exact].sum()), float(w[upok].sum())
 
     def score(combo):
@@ -232,9 +244,13 @@ def choose_order(people, sized, max_skus, exhaustive_limit=EXHAUSTIVE_LIMIT):
             nxt = max(rest, key=lambda c: score(best + [c]))
             best.append(nxt)
     chosen = sorted(best)
-    exact = fit & np.isin(own, chosen)
-    upok = fit & ~exact & np.isin(upv, chosen)
-    assigned = np.where(exact, own, np.where(upok, upv, ""))
+    exact, upok = masks(chosen)
+    # assigned SKU: the first chart whose own SKU is ordered, else the first whose one-size-up is
+    assigned = np.full(len(w), "", dtype=object)
+    for f, o in reversed(list(zip(fits, owns))):
+        assigned = np.where(upok, assigned, np.where(f & np.isin(o, chosen), o, assigned))
+    for f, u in reversed(list(zip(fits, ups))):
+        assigned = np.where(upok & f & np.isin(u, chosen), u, assigned)
 
     # each add-next suggestion is an individual alternative: what adding ONE more SKU would do
     base_e, base_u = parts(chosen)
@@ -287,21 +303,55 @@ def validate_crew(crew):
     return errs
 
 
+def chart_label(chart, i):
+    """Short label that prefixes a chart's SKUs in a mixed order: from the chart's name
+    ("Women's", "Men's", "Unisex"), else "Chart 1" / "Chart 2"."""
+    name = f' {chart.get("name", "").lower()} '.replace("'", "").replace("’", "")
+    for words, label in (((" women", " womens", " ladies"), "Women's"), ((" men ", " mens "), "Men's"),
+                         ((" unisex",), "Unisex")):
+        if any(wd in name for wd in words):
+            return label
+    return f"Chart {i + 1}"
+
+
+OUTSIDE_BOTH = "outside both charts"
+
+
 def run(crew, chart, pop=None):
+    """`chart` is one parsed chart, or a list of two (mixed order: e.g. a men's and a women's cut).
+    With several charts every person is sized on each; SKUs are prefixed with the chart label
+    and the order may mix them. A person fits if any chart fits them."""
     errs = validate_crew(crew)
     if errs:
         return {"status": "invalid_input", "errors": errs}
-    chart = normalize_chart(chart)
-    problems, warnings = validate_chart(chart)
-    if problems:
-        first = next((p for p in problems if p["kind"] == "reject"), problems[0])
-        return {"status": "rejected", "reason_code": first["code"], "reason": first["message"],
-                "problems": problems}
+    raw = chart if isinstance(chart, list) else [chart]
+    charts, warnings = [], []
+    for i, c in enumerate(raw):
+        c = normalize_chart(c)
+        problems, warns = validate_chart(c)
+        if problems:
+            first = next((p for p in problems if p["kind"] == "reject"), problems[0])
+            out = {"status": "rejected", "reason_code": first["code"], "reason": first["message"],
+                   "problems": problems}
+            if len(raw) > 1:
+                out["chart_index"] = i
+            return out
+        charts.append(c)
+        warnings += warns
+    mixed = len(charts) > 1
+    labels = [chart_label(c, i) for i, c in enumerate(charts)]
+    if mixed and len(set(labels)) < len(labels):
+        labels = [f"Chart {i + 1}" for i in range(len(charts))]
 
     pop = load_population() if pop is None else pop
     people = simulate_crew(pop, crew)
-    sized = size_people(people, chart)
-    chosen, next_best, assigned, exact, upok, method = choose_order(people, sized, crew["max_skus"])
+    tables = [size_people(people, c) for c in charts]
+    if mixed:
+        for t, lab in zip(tables, labels):
+            for col in ("sku", "sku_up"):
+                t[col] = np.where(t[col] != "", lab + " " + t[col], "")
+    chosen, next_best, assigned, exact, upok, method = choose_order(
+        people, tables if mixed else tables[0], crew["max_skus"])
     n = crew["headcount"]
     w = people.crew_w.values
     women = (people.female == 1).values
@@ -310,12 +360,14 @@ def run(crew, chart, pop=None):
 
     # quantities: expected people per chosen SKU, rounded to whole units; zero-unit lines are dropped
     demand = pd.Series(w[covered]).groupby(assigned[covered]).sum()
-    # list the order the way a buyer reads it: chart size order, then length order
-    size_rank = {s: i for i, s in enumerate(chart["sizes"])}
-    len_rank = {l: i for i, l in enumerate(chart.get("lengths_height_in") or {})}
+    # list the order the way a buyer reads it: chart, then chart size order, then length order
     def sku_key(s):
-        size, _, length = s.partition(" · ")
-        return (size_rank[size], len_rank.get(length, 0))
+        ci = next((i for i, lab in enumerate(labels) if s.startswith(lab + " ")), 0) if mixed else 0
+        c = charts[ci]
+        body = s[len(labels[ci]) + 1:] if mixed else s
+        size, _, length = body.partition(" · ")
+        len_rank = {l: i for i, l in enumerate(c.get("lengths_height_in") or {})}
+        return (ci, c["sizes"].index(size), len_rank.get(length, 0))
     order_skus = sorted((s for s in chosen if s in demand.index), key=sku_key)
     qty = round_to_total([demand[s] * n for s in order_skus], round(covered_w * n))
     order = [{"sku": s, "quantity": q} for s, q in zip(order_skus, qty) if q > 0]
@@ -329,10 +381,16 @@ def run(crew, chart, pop=None):
     def ppl(mask):
         return round(float(w[np.asarray(mask)].sum() * n), 1)
 
-    fits = sized.fits_chart.values
+    fits = np.logical_or.reduce([t.fits_chart.values for t in tables])
     outside_chart = ~fits
     not_ordered = fits & ~covered
-    reasons_arr = sized.reason_outside_chart.values
+    reasons_arr = tables[0].reason_outside_chart.values.copy()
+    for t in tables[1:]:   # outside every chart: the shared reason, or "outside both charts"
+        reasons_arr = np.where(reasons_arr == t.reason_outside_chart.values, reasons_arr, OUTSIDE_BOTH)
+    # loose somewhere: on the chart the person's ordered SKU comes from
+    loose = np.zeros(len(people), bool)
+    for t in tables:
+        loose |= t.loose_somewhere.values & (assigned != "") & ((t.sku.values == assigned) | (t.sku_up.values == assigned))
     reason_names = sorted(set(reasons_arr[outside_chart]),
                           key=lambda r: (-w[outside_chart & (reasons_arr == r)].sum(), r))
     by_reason = {r: ppl(outside_chart & (reasons_arr == r)) for r in reason_names}
@@ -341,18 +399,19 @@ def run(crew, chart, pop=None):
 
     add_next = [{"sku": s, "adds_covered_expected": round(g * n, 1), "adds_exact_expected": round(ge * n, 1)}
                 for s, g, ge in next_best]
-    predicted = sorted(set(chart["dims"]) & PREDICTED_DIMS)
+    predicted = sorted(set().union(*(c["dims"] for c in charts)) & PREDICTED_DIMS)
+    not_checked = list(dict.fromkeys(u for c in charts for u in c.get("unrecognized", [])))
 
     result = {
         "status": "ok",
         "crew": crew,
-        "chart": chart["name"],
+        "chart": " + ".join(c["name"] for c in charts),
         "order": order,
         "units_ordered": int(sum(o["quantity"] for o in order)),
         "covered_expected": ppl(covered),
         "covered_exact_expected": ppl(exact),
         "covered_one_size_up_expected": ppl(upok),
-        "covered_but_loose_somewhere_expected": ppl(covered & sized.loose_somewhere.values),
+        "covered_but_loose_somewhere_expected": ppl(covered & loose),
         "covered_pct": {"all": round(100 * covered_w, 1), **pct_by_sex(covered)},
         "covered_exact_pct": {"all": round(100 * share(exact), 1), **pct_by_sex(exact)},
         "outside_order": {
@@ -368,17 +427,19 @@ def run(crew, chart, pop=None):
             "measured_dims_only": len(predicted) == 0,
             "pct_crew_outside_army_range": round(100 * share(people.extrapolated.values == 1), 1),
             "simulated_people": int(len(people)),
-            "not_checked": list(chart.get("unrecognized", [])),
+            "not_checked": not_checked,
             "order_method": method,
             "note": SIMULATED_NOTE,
         },
         "warnings": warnings,
     }
-    result["facts"] = build_facts(result, chart)
+    if mixed:
+        result["charts"] = [{"label": lab, "name": c["name"]} for lab, c in zip(labels, charts)]
+    result["facts"] = build_facts(result, charts if mixed else charts[0], labels if mixed else None)
     return result
 
 
-def build_facts(r, chart):
+def build_facts(r, chart, labels=None):
     """Named, pre-formatted facts. The explanation LLM may only refer to these by name
     ({fact_name}); code fills in the values (spec §6). Every value is copied from the result
     or the validated chart, never computed by the LLM."""
@@ -407,17 +468,33 @@ def build_facts(r, chart):
         f["best_add_sku"] = o["add_next"][0]["sku"]
         f["best_add_covered_people"] = str(round(o["add_next"][0]["adds_covered_expected"]))
         f["best_add_exact_people"] = str(round(o["add_next"][0]["adds_exact_expected"]))
-    L = chart.get("lengths_height_in")
-    if L:
-        f["shortest_length_name"] = next(iter(L))
-        f["shortest_length_starts"] = feet_inches(min(lo for lo, _ in L.values()))
-        f["tallest_length_name"] = list(L)[-1]
-        f["tallest_length_ends"] = feet_inches(max(hi for _, hi in L.values()))
-    f["smallest_size"] = chart["sizes"][0]
-    f["largest_size"] = chart["sizes"][-1]
+    if labels:   # mixed order: name each chart's end sizes; lengths from the charts that have them
+        charts = chart
+        f["smallest_size"] = " / ".join(f"{lab} {c['sizes'][0]}" for lab, c in zip(labels, charts))
+        f["largest_size"] = " / ".join(f"{lab} {c['sizes'][-1]}" for lab, c in zip(labels, charts))
+        Ls = [c.get("lengths_height_in") for c in charts if c.get("lengths_height_in")]
+        if Ls:
+            f["shortest_length_starts"] = feet_inches(min(lo for L in Ls for lo, _ in L.values()))
+            f["tallest_length_ends"] = feet_inches(max(hi for L in Ls for _, hi in L.values()))
+    else:
+        L = chart.get("lengths_height_in")
+        if L:
+            f["shortest_length_name"] = next(iter(L))
+            f["shortest_length_starts"] = feet_inches(min(lo for lo, _ in L.values()))
+            f["tallest_length_name"] = list(L)[-1]
+            f["tallest_length_ends"] = feet_inches(max(hi for _, hi in L.values()))
+        f["smallest_size"] = chart["sizes"][0]
+        f["largest_size"] = chart["sizes"][-1]
     if r["confidence"]["not_checked"]:
         f["not_checked"] = ", ".join(r["confidence"]["not_checked"])
     return f
+
+
+def load_case_chart(case):
+    """A crew case names one chart (`chart_file`) or several (`chart_files`, a mixed order)."""
+    if "chart_files" in case:
+        return [json.load(open(ROOT / f)) for f in case["chart_files"]]
+    return json.load(open(ROOT / case["chart_file"]))
 
 
 def main():
@@ -425,12 +502,12 @@ def main():
     crews_dir = DATA / "fixtures" / "crews"
     if len(sys.argv) > 1:
         case = json.load(open(sys.argv[1]))
-        chart = json.load(open(ROOT / case["chart_file"]))
+        chart = load_case_chart(case)
         print(json.dumps(run(case["crew"], chart, pop), indent=2, ensure_ascii=False)); return
     (crews_dir / "expected").mkdir(exist_ok=True)
     for f in sorted(crews_dir.glob("*.json")):
         case = json.load(open(f))
-        chart = json.load(open(ROOT / case["chart_file"]))
+        chart = load_case_chart(case)
         res = run(case["crew"], chart, pop)
         with open(crews_dir / "expected" / f.name, "w") as fh:
             json.dump(res, fh, indent=2, ensure_ascii=False)
