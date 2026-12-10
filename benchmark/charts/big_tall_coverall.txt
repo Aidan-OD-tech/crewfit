@@ -1,0 +1,12 @@
+TEST FIXTURE (synthetic, not a real vendor): Big & Tall Coverall size chart
+Body measurements, inches.
+
+SIZE    WAIST      HIP (SEAT)
+2XL     44 - 48    50 - 54
+3XL     48 - 52    54 - 58
+4XL     52 - 56    58 - 62
+5XL     56 - 61    62 - 67
+6XL     61 - 67    67 - 72
+7XL     67 - 73    72 - 77
+
+If you are between sizes, buy the larger size.

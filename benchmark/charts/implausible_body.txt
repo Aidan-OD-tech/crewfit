@@ -1,0 +1,6 @@
+TEST FIXTURE (synthetic, not a real vendor): Work shirt size chart
+Body measurements (inches)
+
+Size    S     M     L     XL
+Chest   20    22    24    26
+Length  29    30    31    32
