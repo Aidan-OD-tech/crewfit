@@ -48,7 +48,7 @@ python3 scripts/reference_engine.py   # regenerate expected fixtures (numpy, pan
 6. **Be honest about fit.** Always show how many people get their exact size vs one size up, next to the headline. Never hide the split.
 7. **Fail honestly.** Garment (laid-flat) charts, implausible values, unsupported measurements and unreadable charts produce a clear message and no order. Never guess a size table.
 8. **Don't use race or ethnicity** anywhere: not as input, not as a breakdown.
-9. **Keep scope.** Don't add prices, budgets, rosters, image upload, accounts, extra gear types or multi-chart orders. See `docs/backlog.md`.
+9. **Keep scope.** Don't add prices, budgets, rosters, image upload, accounts, gear types beyond coveralls and hi-vis vests, or multi-chart orders. See `docs/backlog.md`.
 
 ## How to work
 

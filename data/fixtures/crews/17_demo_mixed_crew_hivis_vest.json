@@ -1,0 +1,11 @@
+{
+  "description": "Third example: same demo crew on a hi-vis vest chart (body chest only, predicted chest drives sizing)",
+  "chart_file": "data/charts/cornerstone_csv407_vest.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

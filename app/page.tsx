@@ -2,11 +2,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { CrewFitApp } from "@/components/crewfit-app";
 
-// The three example charts (test fixtures, read on the server at build time).
+// The example charts (test fixtures, read on the server at build time).
 const read = (name: string) => readFileSync(path.join(process.cwd(), "data/fixtures/charts", name), "utf8");
 const EXAMPLES = {
   mens: read("carhartt_mens_coverall.txt"),
   womens: read("carhartt_womens_coverall.txt"),
+  vest: read("cornerstone_csv407_vest.txt"),
   garment: read("test_garment_flat_synthetic.txt"),
 };
 

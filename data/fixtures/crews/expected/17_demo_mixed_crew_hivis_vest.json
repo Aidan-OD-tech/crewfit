@@ -1,0 +1,116 @@
+{
+  "status": "ok",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  },
+  "chart": "CornerStone CSV407 Class 2 safety vest",
+  "order": [
+    {
+      "sku": "M",
+      "quantity": 12
+    },
+    {
+      "sku": "L",
+      "quantity": 7
+    },
+    {
+      "sku": "XL",
+      "quantity": 5
+    },
+    {
+      "sku": "2XL",
+      "quantity": 4
+    },
+    {
+      "sku": "3XL",
+      "quantity": 2
+    }
+  ],
+  "units_ordered": 30,
+  "covered_expected": 30.3,
+  "covered_exact_expected": 26.6,
+  "covered_one_size_up_expected": 3.6,
+  "covered_but_loose_somewhere_expected": 0.0,
+  "covered_pct": {
+    "all": 86.5,
+    "women": 82.3,
+    "men": 92.8
+  },
+  "covered_exact_pct": {
+    "all": 76.1,
+    "women": 67.8,
+    "men": 88.6
+  },
+  "outside_order": {
+    "fits_chart_but_size_not_ordered": 1.0,
+    "add_next": [
+      {
+        "sku": "S",
+        "adds_covered_expected": -0.0,
+        "adds_exact_expected": 3.6
+      },
+      {
+        "sku": "4XL",
+        "adds_covered_expected": 1.0,
+        "adds_exact_expected": 1.0
+      }
+    ],
+    "outside_chart_expected": 3.7,
+    "outside_chart_by_reason": {
+      "smaller than the smallest size": 3.1,
+      "larger than the largest size": 0.6
+    },
+    "outside_chart_by_reason_and_sex": {
+      "smaller than the smallest size": {
+        "women": 2.9,
+        "men": 0.2
+      },
+      "larger than the largest size": {
+        "women": 0.4,
+        "men": 0.2
+      }
+    },
+    "outside_chart_pct": {
+      "women": 15.5,
+      "men": 3.1
+    }
+  },
+  "confidence": {
+    "predicted_dims_used": [
+      "chest"
+    ],
+    "measured_dims_only": false,
+    "pct_crew_outside_army_range": 8.3,
+    "simulated_people": 2598,
+    "not_checked": [],
+    "order_method": "exhaustive",
+    "note": "Crew is simulated from national data, not measured. Real crews vary."
+  },
+  "warnings": [],
+  "facts": {
+    "headcount": "35",
+    "order_skus": "12 × M, 7 × L, 5 × XL, 4 × 2XL, 2 × 3XL",
+    "units_ordered": "30",
+    "covered_people": "30",
+    "covered_pct": "86%",
+    "exact_people": "27",
+    "one_size_up_people": "4",
+    "not_ordered_people": "1",
+    "outside_chart_people": "4",
+    "covered_pct_women": "82%",
+    "outside_chart_pct_women": "16%",
+    "covered_pct_men": "93%",
+    "outside_chart_pct_men": "3%",
+    "top_outside_reason": "smaller than the smallest size",
+    "top_outside_reason_people": "3",
+    "best_add_sku": "S",
+    "best_add_covered_people": "0",
+    "best_add_exact_people": "4",
+    "smallest_size": "S",
+    "largest_size": "4XL"
+  }
+}

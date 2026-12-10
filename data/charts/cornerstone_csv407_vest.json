@@ -1,0 +1,49 @@
+{
+  "name": "CornerStone CSV407 Class 2 safety vest",
+  "units": "in",
+  "measure": "body",
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+  ],
+  "dims": {
+    "chest": [
+      [
+        35,
+        37
+      ],
+      [
+        38,
+        40
+      ],
+      [
+        41,
+        43
+      ],
+      [
+        44,
+        46
+      ],
+      [
+        47,
+        49
+      ],
+      [
+        50,
+        53
+      ],
+      [
+        54,
+        57
+      ]
+    ]
+  },
+  "lengths_height_in": null,
+  "rules": [],
+  "source": "sanmar.com/p/3826/specSheetMeasurements, CornerStone CSV407 ANSI 107 Class 2 vest, body chest chart (checked 2026-12-10)"
+}

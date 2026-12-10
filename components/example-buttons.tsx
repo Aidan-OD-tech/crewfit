@@ -2,12 +2,13 @@
 
 import { Button } from "@/components/ui/button";
 
-export type ExampleKey = "mens" | "womens" | "garment";
+export type ExampleKey = "mens" | "womens" | "vest" | "garment";
 
 /** label + what it loads (the description is for readers of the code) */
 export const EXAMPLES: { key: ExampleKey; label: string; title: string }[] = [
   { key: "mens", label: "Try an example", title: "Carhartt men's coverall chart with the demo crew" },
   { key: "womens", label: "Try the women's chart", title: "Carhartt women's coverall chart, same crew" },
+  { key: "vest", label: "Try a safety vest", title: "CornerStone hi-vis vest chart (body chest only), same crew" },
   { key: "garment", label: "Try a laid-flat chart", title: "A garment chart measured laid flat (should be refused)" },
 ];
 
