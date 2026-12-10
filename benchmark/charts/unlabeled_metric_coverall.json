@@ -1,0 +1,83 @@
+{
+ "name": "Flame-resistant coverall (synthetic, unlabeled cm)",
+ "units": "cm",
+ "measure": "body",
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL",
+  "2XL",
+  "3XL",
+  "4XL"
+ ],
+ "dims": {
+  "waist": [
+   [
+    71,
+    76
+   ],
+   [
+    81,
+    86
+   ],
+   [
+    91,
+    97
+   ],
+   [
+    102,
+    107
+   ],
+   [
+    112,
+    117
+   ],
+   [
+    122,
+    127
+   ],
+   [
+    132,
+    137
+   ]
+  ],
+  "hip": [
+   [
+    86,
+    91
+   ],
+   [
+    97,
+    102
+   ],
+   [
+    107,
+    112
+   ],
+   [
+    117,
+    122
+   ],
+   [
+    127,
+    132
+   ],
+   [
+    137,
+    142
+   ],
+   [
+    147,
+    152
+   ]
+  ]
+ },
+ "lengths_height_in": null,
+ "rules": [
+  "between sizes: buy the larger size"
+ ],
+ "unrecognized": [],
+ "parse_notes": "",
+ "source": "benchmark stress case: centimetre values with no unit printed anywhere"
+}

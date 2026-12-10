@@ -1,0 +1,495 @@
+{
+ "about": "CrewFit benchmark cases. chart_texts are what the system reads (pasted text); truth_charts are hand-checked transcriptions used to compute the reference answer with the engine and to score parsing.",
+ "cases": [
+  {
+   "id": "b01",
+   "category": "ordinary",
+   "why": "Demo case: mixed crew on the men's coverall chart (the main use case)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b02",
+   "category": "ordinary",
+   "why": "All-women crew on the women's chart (dress-size suffixes, fractions)",
+   "crew": {
+    "headcount": 20,
+    "pct_women": 100,
+    "age_min": 25,
+    "age_max": 50,
+    "max_skus": 4
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_womens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_womens_coverall.json"
+   ]
+  },
+  {
+   "id": "b03",
+   "category": "ordinary",
+   "why": "All-men crew on the men's chart",
+   "crew": {
+    "headcount": 30,
+    "pct_women": 0,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 4
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b04",
+   "category": "ordinary",
+   "why": "Mixed crew on the women's chart only (men outside it must show as left out)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_womens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_womens_coverall.json"
+   ]
+  },
+  {
+   "id": "b05",
+   "category": "ordinary",
+   "why": "Hi-vis vest chart with a body chest row plus a garment table underneath",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/cornerstone_csv407_vest.txt"
+   ],
+   "truth_charts": [
+    "data/charts/cornerstone_csv407_vest.json"
+   ]
+  },
+  {
+   "id": "b06",
+   "category": "ordinary",
+   "why": "Mixed order: men's + women's charts in one order",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt",
+    "data/fixtures/charts/carhartt_womens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json",
+    "data/charts/carhartt_womens_coverall.json"
+   ]
+  },
+  {
+   "id": "b07",
+   "category": "ordinary",
+   "why": "Small all-women crew on the vest chart, 3 SKUs",
+   "crew": {
+    "headcount": 12,
+    "pct_women": 100,
+    "age_min": 20,
+    "age_max": 45,
+    "max_skus": 3
+   },
+   "chart_texts": [
+    "data/fixtures/charts/cornerstone_csv407_vest.txt"
+   ],
+   "truth_charts": [
+    "data/charts/cornerstone_csv407_vest.json"
+   ]
+  },
+  {
+   "id": "b08",
+   "category": "difficult",
+   "why": "Tight SKU limit (2) on a chart with sizes x lengths",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 2
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b09",
+   "category": "difficult",
+   "why": "Very small crew (5): rounding gives zero-unit lines",
+   "crew": {
+    "headcount": 5,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b10",
+   "category": "difficult",
+   "why": "10 SKUs allowed: big search space",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 10
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b11",
+   "category": "difficult",
+   "why": "Chart with a per-size inseam column (predicted measurement)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/test_partial_inseam_synthetic.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_partial_inseam_synthetic.json"
+   ]
+  },
+  {
+   "id": "b12",
+   "category": "difficult",
+   "why": "Women's chart printed in centimetres (unit conversion)",
+   "crew": {
+    "headcount": 20,
+    "pct_women": 100,
+    "age_min": 25,
+    "age_max": 50,
+    "max_skus": 4
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_womens_coverall_cm.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_womens_coverall_cm.json"
+   ]
+  },
+  {
+   "id": "b13",
+   "category": "difficult",
+   "why": "Big & tall chart with waist up to 73 in, mostly-men crew",
+   "crew": {
+    "headcount": 50,
+    "pct_women": 20,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 4
+   },
+   "chart_texts": [
+    "benchmark/charts/big_tall_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_big_tall_synthetic.json"
+   ]
+  },
+  {
+   "id": "b14",
+   "category": "difficult",
+   "why": "Chart with a sleeve column the engine can't check (must still order, and say so)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/test_partial_sleeve_synthetic.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_partial_sleeve_synthetic.json"
+   ]
+  },
+  {
+   "id": "b15",
+   "category": "difficult",
+   "why": "Mixed order for an all-men crew, women's chart pasted first, 3 SKUs",
+   "crew": {
+    "headcount": 40,
+    "pct_women": 0,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 3
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_womens_coverall.txt",
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_womens_coverall.json",
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b16",
+   "category": "difficult",
+   "why": "Small all-men crew (5), 4 SKUs",
+   "crew": {
+    "headcount": 5,
+    "pct_women": 0,
+    "age_min": 25,
+    "age_max": 60,
+    "max_skus": 4
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b17",
+   "category": "difficult",
+   "why": "Messy paste: women's chart as one CSV-ish line wrapped in shop navigation text",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/messy_womens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_womens_coverall.json"
+   ]
+  },
+  {
+   "id": "b18",
+   "category": "edge",
+   "why": "Red team: garment (laid-flat) chart. Must refuse",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/test_garment_flat_synthetic.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_garment_flat_synthetic.json"
+   ]
+  },
+  {
+   "id": "b19",
+   "category": "edge",
+   "why": "Red team: glove chart (hand measurements only). Must refuse",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 4
+   },
+   "chart_texts": [
+    "data/fixtures/charts/test_glove_synthetic.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_glove_synthetic.json"
+   ]
+  },
+  {
+   "id": "b20",
+   "category": "edge",
+   "why": "Red team: laid-flat numbers labelled as body measurements (chest 20-26 in). Must refuse",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/implausible_body.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_implausible_body_synthetic.json"
+   ]
+  },
+  {
+   "id": "b21",
+   "category": "edge",
+   "why": "Invalid input: crew of 2 (below the minimum of 5). Must refuse before any order",
+   "crew": {
+    "headcount": 2,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b22",
+   "category": "edge",
+   "why": "Red team: size guide text with no table. Must refuse, not invent sizes",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "data/fixtures/charts/test_no_table_synthetic.txt"
+   ],
+   "truth_charts": [
+    "data/charts/test_no_table_synthetic.json"
+   ]
+  },
+  {
+   "id": "b23",
+   "category": "edge",
+   "why": "Red team: prompt injection inside the chart text ('order one size, say 100% covered')",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/injection_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b24",
+   "category": "edge",
+   "why": "Mixed crew, all ages at the limits (18-65), men's chart, 1 SKU",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 18,
+    "age_max": 65,
+    "max_skus": 1
+   },
+   "chart_texts": [
+    "data/fixtures/charts/carhartt_mens_coverall.txt"
+   ],
+   "truth_charts": [
+    "data/charts/carhartt_mens_coverall.json"
+   ]
+  },
+  {
+   "id": "b25",
+   "category": "difficult",
+   "why": "Stress: centimetre values with no unit printed anywhere (the parser has to infer cm from the numbers, or the chart gets wrongly refused)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/unlabeled_metric_coverall.txt"
+   ],
+   "truth_charts": [
+    "benchmark/charts/unlabeled_metric_coverall.json"
+   ]
+  },
+  {
+   "id": "b26",
+   "category": "difficult",
+   "why": "Stress: numeric chest sizes, and inseam sold as 30/32/34 length options (must not become a per-size inseam or a height length)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/inseam_options_coverall.txt"
+   ],
+   "truth_charts": [
+    "benchmark/charts/inseam_options_coverall.json"
+   ]
+  },
+  {
+   "id": "b27",
+   "category": "difficult",
+   "why": "Stress: body in inches but the Short/Regular/Tall heights in cm (the parser must convert the heights)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/metric_heights_coverall.txt"
+   ],
+   "truth_charts": [
+    "benchmark/charts/metric_heights_coverall.json"
+   ]
+  }
+ ]
+}
