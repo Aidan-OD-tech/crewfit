@@ -86,7 +86,10 @@ export function WorkTrace({
   chart,
   charts,
   explanationSource,
+  title = "How this was worked out",
 }: {
+  /** the result page nests this inside its own "How this was worked out", so it passes a narrower title */
+  title?: string;
   stages: Stage[];
   chart?: NormalizedChart;
   /** mixed order: every chart (takes the place of chart) */
@@ -94,7 +97,7 @@ export function WorkTrace({
   explanationSource?: "llm" | "template";
 }) {
   return (
-    <Disclosure title="How this was worked out" hint="Each step, and the chart as CrewFit read it">
+    <Disclosure title={title} hint="Each step, and the chart as CrewFit read it">
       <div className="flex flex-col gap-6">
         {explanationSource && (
           <p className="text-sm text-muted-foreground">

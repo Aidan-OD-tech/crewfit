@@ -1,5 +1,6 @@
 import { CircleAlert } from "lucide-react";
 import { ConfidenceCard } from "@/components/confidence-card";
+import { CopyOrder } from "@/components/copy-order";
 import { CoverageBars } from "@/components/coverage-bars";
 import { Disclosure } from "@/components/disclosure";
 import { LeftOutPanel } from "@/components/left-out-panel";
@@ -10,7 +11,7 @@ import type { PlanResponse } from "@/lib/pipeline";
 
 type Ok = Extract<PlanResponse, { status: "ok" }>;
 
-/** The result, top to bottom (docs/design.md): headline + bars + order, who's left out (with the next step), confidence, trace. */
+/** The result, top to bottom: headline + the order (with copy buttons), who's left out (with the next step), then "How this was worked out" (women vs men bars, summary, confidence, trace). */
 export function ResultView({ res }: { res: Ok }) {
   const r = res.result;
   const f = r.facts;
@@ -22,7 +23,7 @@ export function ResultView({ res }: { res: Ok }) {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* First screen: headline, women and men bars, the order. */}
+      {/* What a buyer needs: how many it fits, the order, and a way to send it. */}
       <section aria-labelledby="headline" className="flex flex-col gap-6 rounded-lg border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-3">
           <p className="text-xs text-muted-foreground">
@@ -66,30 +67,36 @@ export function ResultView({ res }: { res: Ok }) {
           )}
         </div>
 
-        <CoverageBars r={r} />
-
         {!noOrder && (
-          <div className="flex flex-col gap-2 border-t pt-5">
+          <div className="flex flex-col gap-3 border-t pt-5">
             <h3 id="order-h" className="text-base font-semibold">
-              Suggested order
+              What to order
             </h3>
             <OrderTable r={r} oneSizeUp={res.order_one_size_up ?? {}} />
+            <CopyOrder r={r} />
           </div>
         )}
-
-        <div className="border-t pt-4">
-          <Disclosure title="Read the full summary" flat>
-            <p className="max-w-prose text-sm leading-relaxed">{res.explanation}</p>
-          </Disclosure>
-        </div>
       </section>
 
       <LeftOutPanel r={r} nextStep={step} />
 
-      <div className="flex flex-col gap-4">
-        <ConfidenceCard r={r} dims={dimsUnique} />
-        <WorkTrace stages={res.stages} chart={res.chart} charts={res.charts} explanationSource={res.explanation_source} />
-      </div>
+      {/* Everything behind the numbers, for anyone who wants to check the work. */}
+      <section id="how-worked-out" aria-label="How this was worked out" className="scroll-mt-6">
+        <Disclosure title="How this was worked out" hint="Women vs men, the written summary, confidence, and every step the app took">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <h4 className="text-sm font-semibold">Women and men</h4>
+              <CoverageBars r={r} />
+            </div>
+            <div className="flex flex-col gap-2">
+              <h4 className="text-sm font-semibold">Summary</h4>
+              <p className="max-w-prose text-sm leading-relaxed">{res.explanation}</p>
+            </div>
+            <ConfidenceCard r={r} dims={dimsUnique} />
+            <WorkTrace title="Each step the app took" stages={res.stages} chart={res.chart} charts={res.charts} explanationSource={res.explanation_source} />
+          </div>
+        </Disclosure>
+      </section>
     </div>
   );
 }

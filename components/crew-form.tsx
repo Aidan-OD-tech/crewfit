@@ -31,11 +31,11 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
   const ageError = errors.age_min ?? errors.age_max ?? errors.ages;
 
   return (
-    <fieldset className="flex flex-col gap-5" disabled={disabled}>
+    <fieldset className="grid gap-5 sm:grid-cols-2 sm:gap-x-8" disabled={disabled}>
       <legend className="mb-4 text-base font-semibold">Your crew</legend>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="headcount">Headcount</Label>
+        <Label htmlFor="headcount">How many people</Label>
         <Input
           id="headcount"
           {...numberProps}
@@ -51,7 +51,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
         <FieldError id="headcount-err" msg={errors.headcount} />
       </div>
 
-      <div className="flex flex-col gap-1.5" role="group" aria-labelledby="mix-label">
+      <div className="flex flex-col gap-1.5 sm:col-span-2" role="group" aria-labelledby="mix-label">
         <span id="mix-label" className="text-sm leading-none font-medium">
           Crew mix
         </span>
@@ -62,7 +62,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           describedBy={errors.pct_women ? "mix-help pct-err" : "mix-help"}
         />
         <p id="mix-help" className="text-xs text-muted-foreground">
-          Drag to set the share of men and women. Arrow keys move it by 1%.
+          Drag to set the share of women and men. Arrow keys move it by 1%.
         </p>
         <FieldError id="pct-err" msg={errors.pct_women} />
       </div>
@@ -106,7 +106,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="max_skus">Most SKUs you&apos;ll order</Label>
+        <Label htmlFor="max_skus">Most sizes you&apos;ll stock (SKUs)</Label>
         <div className="flex items-center gap-2">
           <Button
             type="button"
