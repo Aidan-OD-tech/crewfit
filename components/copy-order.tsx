@@ -29,11 +29,11 @@ export function CopyOrder({ r }: { r: OkResult }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="sm" onClick={() => copy("text")}>
+        <Button type="button" size="lg" className="px-4" onClick={() => copy("text")}>
           {copied === "text" ? <Check aria-hidden /> : <Copy aria-hidden />}
           {copied === "text" ? "Copied" : "Copy order"}
         </Button>
-        <Button type="button" size="sm" variant="secondary" onClick={() => copy("sheet")}>
+        <Button type="button" size="lg" variant="outline" className="px-4" onClick={() => copy("sheet")}>
           {copied === "sheet" ? <Check aria-hidden /> : <Copy aria-hidden />}
           {copied === "sheet" ? "Copied" : "Copy for a spreadsheet"}
         </Button>

@@ -19,32 +19,35 @@ const STEPS = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
-      <header className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight">CrewFit</h1>
-          <p className="text-lg font-medium">Order PPE that fits your crew, before you&apos;ve measured anyone.</p>
-          <p className="text-muted-foreground">
-            Coveralls and hi-vis vests are usually bought before the crew is hired, and sizing by guesswork leaves
-            people in gear that doesn&apos;t fit, which is a safety problem as well as a waste. CrewFit reads a
-            vendor&apos;s size chart, compares it with real U.S. body measurements for a crew like yours, and suggests
-            which sizes to buy and how many. It also tells you who the order still leaves out.
-          </p>
-        </div>
-        <ol className="grid gap-3 sm:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="flex gap-3 rounded-lg border bg-card p-3">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold">
-                {i + 1}
-              </span>
-              <div>
-                <p className="text-sm font-semibold">{s.title}</p>
-                <p className="text-xs text-muted-foreground">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </header>
+    <>
+      {/* the one loud element: a reflective hi-vis band across the top, as on the gear itself */}
+      <div className="hivis-band h-7 w-full sm:h-9" aria-hidden />
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-4 pt-10 pb-12 sm:px-6 sm:pt-14">
+        <header className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <h1 className="font-display text-5xl font-extrabold tracking-tight sm:text-6xl">CrewFit</h1>
+            <p className="font-display max-w-xl text-xl leading-snug font-semibold sm:text-2xl">
+              Order PPE that fits your crew, before you&apos;ve measured anyone.
+            </p>
+            <p className="max-w-[62ch] leading-relaxed text-muted-foreground">
+              Coveralls and hi-vis vests are usually bought before the crew is hired, and sizing by guesswork leaves
+              people in gear that doesn&apos;t fit, which is a safety problem as well as a waste. CrewFit reads a
+              vendor&apos;s size chart, compares it with real U.S. body measurements for a crew like yours, and suggests
+              which sizes to buy and how many. It also tells you who the order still leaves out.
+            </p>
+          </div>
+          <ol className="grid gap-4 border-t-2 border-foreground pt-4 sm:grid-cols-3 sm:gap-6">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex gap-3 sm:flex-col sm:gap-1">
+                <span className="font-display text-sm font-bold tabular-nums">{i + 1}</span>
+                <div className="flex flex-col gap-0.5">
+                  <p className="text-sm font-semibold">{s.title}</p>
+                  <p className="text-sm text-muted-foreground">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </header>
       <CrewFitApp examples={EXAMPLES} />
       <footer className="flex flex-col gap-2 border-t pt-4 text-xs text-muted-foreground">
         <p>
@@ -63,6 +66,7 @@ export default function Home() {
         </p>
         <p>Example charts are test copies of published vendor charts. DESIGNTK 530, Duke.</p>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }

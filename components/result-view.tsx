@@ -24,27 +24,27 @@ export function ResultView({ res }: { res: Ok }) {
   return (
     <div className="flex flex-col gap-8">
       {/* What a buyer needs: how many it fits, the order, and a way to send it. */}
-      <section aria-labelledby="headline" className="flex flex-col gap-6 rounded-lg border bg-card p-5 sm:p-6">
+      <section aria-labelledby="headline" className="flex flex-col gap-8 rounded-md border border-t-4 border-t-foreground bg-card p-5 sm:p-8">
         <div className="flex flex-col gap-3">
-          <p className="text-xs text-muted-foreground">
-            {r.chart} · {r.crew.headcount} people, {r.crew.pct_women}% women, ages {r.crew.age_min}–{r.crew.age_max},
+          <p className="text-sm text-muted-foreground">
+            {r.chart}, for {r.crew.headcount} people ({r.crew.pct_women}% women, ages {r.crew.age_min}–{r.crew.age_max}),
             up to {r.crew.max_skus} SKUs
           </p>
           {noOrder ? (
-            <h2 id="headline" className="flex items-start gap-2 text-xl font-semibold">
+            <h2 id="headline" className="font-display flex items-start gap-2 text-2xl font-bold">
               <CircleAlert className="mt-1 size-5 shrink-0 text-status-warning" aria-hidden />
               This chart fits almost no one in this crew.
             </h2>
           ) : (
             <div className="flex flex-col gap-1">
-              <h2 id="headline" className="text-xl leading-snug font-semibold sm:text-2xl">
+              <h2 id="headline" className="font-display text-2xl leading-tight font-bold sm:text-4xl">
                 This order fits about{" "}
                 <span className="tabular-nums">
                   {f.covered_people} of {f.headcount}
                 </span>{" "}
                 people ({f.covered_pct})
               </h2>
-              <p className="text-base">
+              <p className="mt-2 text-lg">
                 <span className="font-semibold text-status-covered tabular-nums">{f.exact_people}</span> in their exact
                 size
                 {f.one_size_up_people !== "0" ? (
@@ -68,8 +68,8 @@ export function ResultView({ res }: { res: Ok }) {
         </div>
 
         {!noOrder && (
-          <div className="flex flex-col gap-3 border-t pt-5">
-            <h3 id="order-h" className="text-base font-semibold">
+          <div className="flex flex-col gap-4">
+            <h3 id="order-h" className="font-display text-xl font-bold">
               What to order
             </h3>
             <OrderTable r={r} oneSizeUp={res.order_one_size_up ?? {}} />

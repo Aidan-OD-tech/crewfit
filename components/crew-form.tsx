@@ -32,7 +32,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
 
   return (
     <fieldset className="grid gap-5 sm:grid-cols-2 sm:gap-x-8" disabled={disabled}>
-      <legend className="mb-4 text-base font-semibold">Your crew</legend>
+      <legend className="font-display mb-5 text-xl font-bold">Your crew</legend>
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="headcount">How many people</Label>

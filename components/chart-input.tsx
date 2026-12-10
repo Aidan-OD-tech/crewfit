@@ -33,7 +33,7 @@ export function ChartInput({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="chart_text" className="text-base font-semibold">
+        <Label htmlFor="chart_text" className="font-display text-xl font-bold">
           Vendor&apos;s size chart
         </Label>
         <p id="chart-help" className="text-xs text-muted-foreground">
