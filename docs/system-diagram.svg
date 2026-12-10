@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>CrewFit system diagram</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#101d2e"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d94e0f"/></marker>
+</defs>
+<rect width="1600" height="1000" fill="#e6e8ea"/>
+<text x="40" y="58" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#101d2e" text-anchor="start">CrewFit · how it works</text>
+<text x="40" y="86" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start">Paste a vendor's body-size chart, describe the crew, get an order that fits as many people as possible, and see who it leaves out.</text>
+<rect x="40" y="100" width="120" height="6" fill="#d8f01c"/>
+<rect x="40" y="140" width="240" height="300" rx="4" fill="#ffffff" stroke="#101d2e" stroke-width="1.5"/>
+<rect x="40" y="140" width="240" height="6" fill="#101d2e"/>
+<text x="58" y="176" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#101d2e" text-anchor="start">1 · Buyer (text input)</text>
+<text x="58" y="208" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start">Crew: headcount, % women,</text>
+<text x="58" y="230" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start">ages, most SKUs to stock</text>
+<text x="58" y="252" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start"></text>
+<text x="58" y="274" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start">Size chart(s): pasted from</text>
+<text x="58" y="296" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start">the vendor's site; one chart,</text>
+<text x="58" y="318" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start">or two (men's + women's)</text>
+<text x="58" y="340" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start"></text>
+<text x="58" y="362" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#334155" text-anchor="start">Gear: coveralls, hi-vis vests</text>
+<rect x="330" y="140" width="270" height="300" rx="4" fill="#ffffff" stroke="#101d2e" stroke-width="1.5"/>
+<rect x="330" y="140" width="270" height="6" fill="#101d2e"/>
+<text x="348" y="176" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#101d2e" text-anchor="start">2 · Web app (Next.js)</text>
+<text x="348" y="208" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Headline: fits about N of M,</text>
+<text x="348" y="230" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">exact vs one size up</text>
+<text x="348" y="252" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Order table; copy as text</text>
+<text x="348" y="274" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">or for a spreadsheet</text>
+<text x="348" y="296" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Who's left out, why, next step</text>
+<text x="348" y="318" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Edit the order: +/−, add,</text>
+<text x="348" y="340" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">remove, reset (live rescore)</text>
+<text x="348" y="362" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">"How this was worked out":</text>
+<text x="348" y="384" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">every stage + parsed chart</text>
+<line x1="280" y1="250" x2="328" y2="250" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="660" y="140" width="900" height="420" rx="4" fill="#ffffff" stroke="#101d2e" stroke-width="1.5"/>
+<rect x="660" y="140" width="900" height="6" fill="#101d2e"/>
+<text x="678" y="176" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="800" fill="#101d2e" text-anchor="start">3 · Agent pipeline (server, /api/plan)</text>
+<text x="1542" y="176" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#475569" text-anchor="end">every stage is logged in stages[] and shown to the buyer</text>
+<line x1="600" y1="250" x2="658" y2="250" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="630" y="228" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">POST</text>
+<text x="630" y="242" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#334155" text-anchor="middle">/api/plan</text>
+<text x="678" y="210" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">A · Read each chart (both in parallel when there are two)</text>
+<rect x="678" y="256" width="150" height="44" rx="3" fill="#d8f01c" stroke="#101d2e" stroke-width="1.3"/>
+<text x="753.0" y="276" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">parse_chart</text>
+<text x="753.0" y="292" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">LLM → strict JSON</text>
+<rect x="858" y="256" width="120" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="918.0" y="276" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">normalize</text>
+<text x="918.0" y="292" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">units → inches</text>
+<rect x="1006" y="256" width="140" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="1076.0" y="276" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">validate_chart</text>
+<text x="1076.0" y="292" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">plausible? body?</text>
+<rect x="1236" y="256" width="140" height="44" rx="3" fill="#d8f01c" stroke="#101d2e" stroke-width="1.3"/>
+<text x="1306.0" y="276" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">repair_parse</text>
+<text x="1306.0" y="292" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">once, with problems</text>
+<rect x="1406" y="256" width="136" height="44" rx="3" fill="#fff6f2" stroke="#d94e0f" stroke-width="1.3"/>
+<text x="1474.0" y="276" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#d94e0f" text-anchor="middle">reject</text>
+<text x="1474.0" y="292" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">clear reason, no order</text>
+<line x1="828" y1="278" x2="856" y2="278" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="978" y1="278" x2="1004" y2="278" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1146" y1="278" x2="1234" y2="278" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1191.0" y="270" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="middle">repairable</text>
+<path d="M 1306 256 C 1306 216, 918 216, 918 254" fill="none" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="1076" y="248" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle">retry once; still failing → "couldn't read"</text>
+<path d="M 1106 300 L 1106 318 L 1474 318 L 1474 302" fill="none" stroke="#d94e0f" stroke-width="1.6" marker-end="url(#ao)"/>
+<text x="1346" y="334" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#d94e0f" text-anchor="middle">garment / laid-flat, implausible, unsupported (e.g. gloves)</text>
+<text x="678" y="372" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">B · Engine (code, every number comes from here)</text>
+<path d="M 1046 300 L 1046 384 " fill="none" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1054" y="326" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#166534" text-anchor="start">ok</text>
+<rect x="678" y="386" width="116" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="736.0" y="406" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">simulate</text>
+<text x="736.0" y="422" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">crew from NHANES</text>
+<rect x="814" y="386" width="146" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="887.0" y="406" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">size</text>
+<text x="887.0" y="422" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">each person, each chart</text>
+<line x1="794" y1="408" x2="812" y2="408" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="980" y="386" width="156" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="1058.0" y="406" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">choose_order</text>
+<text x="1058.0" y="422" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">≤ max SKUs, both charts</text>
+<line x1="960" y1="408" x2="978" y2="408" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1156" y="386" width="112" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="1212.0" y="406" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">summarize</text>
+<text x="1212.0" y="422" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">left out, facts</text>
+<line x1="1136" y1="408" x2="1154" y2="408" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1288" y="386" width="104" height="44" rx="3" fill="#d8f01c" stroke="#101d2e" stroke-width="1.3"/>
+<text x="1340.0" y="406" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">explain</text>
+<text x="1340.0" y="422" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">{placeholders}</text>
+<line x1="1268" y1="408" x2="1286" y2="408" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1412" y="386" width="128" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="1476.0" y="406" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">fill_and_check</text>
+<text x="1476.0" y="422" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">digits? → template</text>
+<line x1="1392" y1="408" x2="1410" y2="408" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="678" y1="464" x2="1542" y2="464" stroke="#c5ccd3" stroke-width="1"/>
+<text x="678" y="488" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">C · Edited order (/api/rescore): engine only, no LLM</text>
+<text x="678" y="510" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">The buyer adds or removes sizes; the charts already read are re-validated and the same simulated crew is scored on exactly those SKUs.</text>
+<text x="678" y="530" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Guardrails: chart text is treated as data (prompt injection ignored), crew checked before any model call, 10 s explain budget, template fallback.</text>
+<path d="M 465 440 L 465 482 L 658 482" fill="none" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="475" y="474" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#334155" text-anchor="start">POST /api/rescore</text>
+<rect x="1280" y="610" width="280" height="250" rx="4" fill="#ffffff" stroke="#101d2e" stroke-width="1.5"/>
+<rect x="1280" y="610" width="280" height="6" fill="#d8f01c"/>
+<text x="1298" y="646" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#101d2e" text-anchor="start">LLM (OpenAI API)</text>
+<text x="1298" y="676" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Reads messy pasted charts into</text>
+<text x="1298" y="698" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">a strict JSON schema: sizes,</text>
+<text x="1298" y="720" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">ranges, units, cut, unrecognized</text>
+<text x="1298" y="742" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">columns. Writes the summary</text>
+<text x="1298" y="764" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">with named placeholders only;</text>
+<text x="1298" y="786" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">code fills in every number.</text>
+<rect x="970" y="610" width="280" height="250" rx="4" fill="#ffffff" stroke="#101d2e" stroke-width="1.5"/>
+<rect x="970" y="610" width="280" height="6" fill="#101d2e"/>
+<text x="988" y="646" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#101d2e" text-anchor="start">Sizing + order engine (TS)</text>
+<text x="988" y="676" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Matches the Python reference</text>
+<text x="988" y="698" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">(scripts/reference_engine.py).</text>
+<text x="988" y="720" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Exact size = full credit,</text>
+<text x="988" y="742" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">one size up = half credit.</text>
+<text x="988" y="764" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">Exhaustive search, greedy</text>
+<text x="988" y="786" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">when the space is too big.</text>
+<rect x="660" y="610" width="280" height="250" rx="4" fill="#ffffff" stroke="#101d2e" stroke-width="1.5"/>
+<rect x="660" y="610" width="280" height="6" fill="#166534"/>
+<text x="678" y="646" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#101d2e" text-anchor="start">Data + ML outputs</text>
+<text x="678" y="676" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">bridged_adults.csv: 4,232</text>
+<text x="678" y="698" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">NHANES 2021–23 adults (18–65),</text>
+<text x="678" y="720" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">survey-weighted, + predicted</text>
+<text x="678" y="742" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">chest, thigh, inseam</text>
+<text x="678" y="764" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">model_metrics.json: held-out</text>
+<text x="678" y="786" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">validation shown in the app</text>
+<line x1="1110" y1="560" x2="1110" y2="608" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1420" y1="560" x2="1420" y2="608" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="968" y1="735" x2="942" y2="735" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="610" width="580" height="250" rx="4" fill="#f4f5f7" stroke="#475569" stroke-width="1.2"/>
+<text x="58" y="646" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" fill="#101d2e" text-anchor="start">4 · Traditional ML (offline, Python notebooks)</text>
+<rect x="58" y="672" width="150" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="133.0" y="692" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">ANSUR II</text>
+<text x="133.0" y="708" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">6,068 soldiers, 93 dims</text>
+<rect x="238" y="672" width="170" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="323.0" y="692" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">Ridge regression</text>
+<text x="323.0" y="708" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">predictors: stature, weight,</text>
+<text x="323" y="730" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">waist, hip, sex (+ interactions), age</text>
+<rect x="440" y="672" width="160" height="44" rx="3" fill="#ffffff" stroke="#101d2e" stroke-width="1.3"/>
+<text x="520.0" y="692" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#101d2e" text-anchor="middle">Apply to NHANES</text>
+<text x="520.0" y="708" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#334155" text-anchor="middle">civilians lack chest etc.</text>
+<line x1="208" y1="694" x2="236" y2="694" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="408" y1="694" x2="438" y2="694" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="58" y="780" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Held out 20% of soldiers (seed 530): chest MAE 2.54 cm, R² 0.90;</text>
+<text x="58" y="802" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">inseam MAE 1.89 cm, R² 0.79. notebooks/01_data_bridge.ipynb</text>
+<text x="58" y="824" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155" text-anchor="start">Coverall analysis (who's left out by sex): notebooks/02_coverall_charts.ipynb</text>
+<line x1="620" y1="735" x2="658" y2="735" stroke="#101d2e" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="639" y="722" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">writes</text>
+<rect x="40" y="905" width="22" height="16" fill="#d8f01c" stroke="#101d2e"/>
+<text x="70" y="918" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#334155" text-anchor="start">LLM step</text>
+<rect x="160" y="905" width="22" height="16" fill="#ffffff" stroke="#101d2e"/>
+<text x="190" y="918" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#334155" text-anchor="start">code step</text>
+<rect x="290" y="905" width="22" height="16" fill="#fff6f2" stroke="#d94e0f"/>
+<text x="320" y="918" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#334155" text-anchor="start">stop with a reason (no order)</text>
+<line x1="530" y1="913" x2="570" y2="913" stroke="#101d2e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="580" y="918" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#334155" text-anchor="start">retry / offline / edit path</text>
+<text x="1560" y="918" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">Data: CDC NHANES 2021–23 · U.S. Army ANSUR II (2012). No race or ethnicity used.</text>
+<text x="1560" y="945" font-family="Archivo, Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">Benchmark: 27 cases × 3 runs, CrewFit 100% task success vs one-prompt baseline 37% (benchmark/README.md)</text>
+</svg>
