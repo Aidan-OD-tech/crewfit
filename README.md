@@ -9,16 +9,18 @@ It's built on U.S. civilian body measurements (NHANES 2021–23), with a regress
 DESIGNTK 530 final project, Duke University · Aidan O'Driscoll
 
 ## Status
-Phase 0 (project setup) is done: a placeholder Next.js page using the design tokens. See `docs/progress.md`.
+Working app: https://crewfit-theta.vercel.app. Build log and open issues: `docs/progress.md`.
 
 ## Repo map
 - `CLAUDE.md`: instructions for coding agents (start here)
+- `app/`, `components/`, `lib/`: the Next.js app (sizing and order engine in `lib/engine/`, LLM steps in `lib/llm/`, pipeline in `lib/pipeline.ts`)
+- `tests/`: Vitest suite (`npm test`)
 - `docs/`: brief, spec, architecture, design, build plan, progress, backlog
 - `data/`: prepared data, charts, test fixtures (see `data/README.md`)
 - `scripts/reference_engine.py`: reference implementation of the sizing and order engine
 - `notebooks/`: data bridge (01) and coverall chart analysis (02)
 
-## Setup (once the app exists)
+## Setup
 ```bash
 npm install
 cp .env.example .env.local   # add your OpenAI key
