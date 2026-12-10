@@ -10,12 +10,9 @@ A web app for people who buy PPE and workwear for a crew (safety managers, lab m
 
 | File | What it holds |
 |---|---|
-| `docs/brief.md` | What the course requires: demo now, final later |
 | `docs/spec.md` | **The product spec.** Inputs, outputs, engine rules, LLM and agent behavior, guardrails |
 | `docs/architecture.md` | System diagram, data flow, file layout, API contract |
-| `docs/design.md` | Screens, interactions, states, visual direction |
-| `docs/build-plan.md` | Phases, in order, each with a done-check |
-| `docs/progress.md` | Running log. **Update it at the end of every phase** |
+| `docs/progress.md` | Running log. **Update it after every change** |
 | `docs/backlog.md` | Ideas deliberately out of scope. Don't build these unless asked |
 | `data/README.md` | Every data file: source, columns, units |
 
@@ -52,8 +49,8 @@ python3 scripts/reference_engine.py   # regenerate expected fixtures (numpy, pan
 
 ## How to work
 
-- Work **one phase at a time** from `docs/build-plan.md`. Finish its done-check before starting the next.
-- After each phase: run lint, typecheck and tests. Fix failures, update `docs/progress.md` (done / next / open issues), then commit with a clear message and push to GitHub.
+- The build phases are finished; the course brief lives on Canvas. Work in small, reviewable changes, one at a time. The current look and UI states are in the code (`styles/tokens.css`, `components/`) and the UX entries in `docs/progress.md`.
+- After each change: run lint, typecheck and tests. Fix failures, update `docs/progress.md` (done / next / open issues), then commit with a clear message and push to GitHub.
 - Prefer small, readable files. Engine logic lives in `lib/engine/` with no React or network code, so it can be unit-tested.
-- Before changing anything in `docs/spec.md`, ask the user. Phase details in the build plan can be adjusted if you log why.
+- Before changing anything in `docs/spec.md`, ask the user.
 - If something in the docs conflicts, stop and ask rather than picking one.

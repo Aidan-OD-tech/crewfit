@@ -66,5 +66,5 @@ Reference engine (Python, regenerates the expected test results): `pip install -
 - `data/`: raw and prepared data, charts, test fixtures
 - `notebooks/`: data bridge (01) and coverall chart analysis (02)
 - `scripts/reference_engine.py`: reference implementation of the engine
-- `docs/`: brief, spec, architecture and diagram, design, build plan, progress log (`docs/progress.md`, with every decision and the demo-day feedback), backlog
+- `docs/`: spec, architecture and diagram, progress log (`docs/progress.md`, with every decision and the demo-day feedback), backlog
 - `CLAUDE.md`: instructions for coding agents

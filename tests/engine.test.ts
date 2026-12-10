@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { loadPopulation, runEngine, type Chart, type Crew } from "@/lib/engine";
 
 // Every crew fixture must reproduce the Python reference engine's expected output
-// (docs/build-plan.md Phase 1). Strings, booleans, keys and order are exact;
+// (the engine must match the Python reference). Strings, booleans, keys and order are exact;
 // numbers within ±0.1; integer fields (quantities, units, counts) exact.
 
 const ROOT = path.resolve(__dirname, "..");

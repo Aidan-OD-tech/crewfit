@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { loadPopulation, normalizeChart, runEngine, type Chart, type NormalizedChart } from "@/lib/engine";
 import { readChart } from "@/lib/llm/read-chart";
 
-// Real-key parser tests (docs/build-plan.md Phase 2). They call OpenAI, so they run only
+// Real-key parser tests (chart reader). They call OpenAI, so they run only
 // when OPENAI_API_KEY and OPENAI_MODEL are set (e.g. in .env.local). A skipped run doesn't
 // count: run once with the real key and record the result in docs/progress.md.
 

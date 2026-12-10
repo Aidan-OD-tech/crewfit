@@ -70,7 +70,7 @@ export function checkCrew(d: CrewDraft): { crew: Crew | null; errors: CrewErrors
 
 // ---------- pipeline stages ----------
 
-/** what the running state shows (docs/design.md: Running) */
+/** what the running state shows (the Running state) */
 export const RUNNING_STEPS = [
   "Reading chart",
   "Checking chart",
