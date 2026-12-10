@@ -2,7 +2,7 @@
 CrewFit reference engine (Python). The source of truth for expected results.
 
 The web app re-implements this logic in TypeScript. Its outputs must match
-data/fixtures/crews/expected/*.json (see docs/build-plan.md, "checks").
+data/fixtures/crews/expected/*.json (checked by tests/engine.test.ts).
 
 Usage:
     python scripts/reference_engine.py                 # regenerate all expected fixtures

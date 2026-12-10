@@ -1,6 +1,6 @@
 /*
  * CrewFit design tokens: the single source for the app's look.
- * Changing the look should only require editing this file (docs/design.md).
+ * Changing the look should only require editing this file.
  * app/globals.css maps these onto the shadcn/ui and Tailwind theme variables;
  * components never hard-code colors or font sizes.
  */

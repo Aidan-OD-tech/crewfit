@@ -4,6 +4,13 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Cleanup before submission (2026-12-10)
+**Done** (approved by Aidan)
+- Removed stale planning files: `docs/brief.md` (the course brief now lives on Canvas), `docs/design.md` (described the pre-UX-pass layout; the current look is in `styles/tokens.css`, `components/` and the UX entries below), `docs/build-plan.md` (all build phases finished) and `.claude/launch.json` (local preview config). Older entries below still mention them as history.
+- Updated every live reference (README, CLAUDE.md, code comments). Merged feature branches deleted on GitHub; tags `v1-demo-day` and `v1-before-restyle` kept.
+
+---
+
 ## Packaging for submission (2026-12-10)
 **Done**
 - README rewritten for the submission: live URL first, what it does (vests, two-chart orders, editable order), how it works with the diagram, benchmark summary and how to run it, data sources and documentation, and local setup (your own OpenAI key + `OPENAI_MODEL`).
