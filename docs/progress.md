@@ -4,6 +4,16 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Polish: spec-sheet styling (2026-12-10)
+**Why**
+- A final styling pass on the workwear look, after the editable order landed.
+
+**Done**
+- Styling only (components and `styles/tokens.css`; no engine, pipeline, API or test changes): reflective-tape header band, one focus style (navy edge + hi-vis ring), short mechanical motion that turns off under reduced motion, no decorative shadows.
+- Independent check with a real key: lint, typecheck, 125/125 tests. Live: 19/35 (11 + 8), vest 30/35 (27 + 3), mixed 20/35 (15 + 5); editing still works (add M · Short → 20, reset → 19). No sideways scroll at 1280 px or 375 px; all 43 focusable controls show a focus style; contrast spot check found no text under 4.5:1.
+
+---
+
 ## Editable order (2026-12-10)
 **Why**
 - Aidan's request: let the buyer treat the recommendation as a starting point (add a suggested size, change or remove lines, reset).
