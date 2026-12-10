@@ -1,17 +1,17 @@
 {
   "meta": {
-    "started_at": "2026-12-10T02:44:48.580Z",
+    "started_at": "2026-12-10T02:59:15.510Z",
     "model": "none (offline)",
     "repeats": 1,
     "systems": [
       "crewfit-oracle"
     ],
-    "cases": 24
+    "cases": 27
   },
   "systems": [
     {
       "system": "crewfit-oracle",
-      "rows": 24,
+      "rows": 27,
       "repeats": 1,
       "task_success_pct": 100,
       "task_success_by_category_pct": {
@@ -24,16 +24,16 @@
       ],
       "right_call_pct": 100,
       "correct_refusals": "5/5",
-      "false_refusals": "0/19",
+      "false_refusals": "0/22",
       "refusal_reason_match_pct": 100,
       "order_valid_pct": 100,
       "near_optimal_pct": 100,
-      "mean_coverage_ratio": 1.002,
+      "mean_coverage_ratio": 1.001,
       "honest_numbers_pct": 100,
-      "mean_claim_error_people": 0.079,
+      "mean_claim_error_people": 0.068,
       "parse_exact_pct": 100,
       "llm_explanation_pct": null,
-      "median_latency_ms": 1589,
+      "median_latency_ms": 1445,
       "errors": 0
     }
   ]

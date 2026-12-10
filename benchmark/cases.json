@@ -436,6 +436,60 @@
    "truth_charts": [
     "data/charts/carhartt_mens_coverall.json"
    ]
+  },
+  {
+   "id": "b25",
+   "category": "difficult",
+   "why": "Stress: centimetre values with no unit printed anywhere (the parser has to infer cm from the numbers, or the chart gets wrongly refused)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/unlabeled_metric_coverall.txt"
+   ],
+   "truth_charts": [
+    "benchmark/charts/unlabeled_metric_coverall.json"
+   ]
+  },
+  {
+   "id": "b26",
+   "category": "difficult",
+   "why": "Stress: numeric chest sizes, and inseam sold as 30/32/34 length options (must not become a per-size inseam or a height length)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/inseam_options_coverall.txt"
+   ],
+   "truth_charts": [
+    "benchmark/charts/inseam_options_coverall.json"
+   ]
+  },
+  {
+   "id": "b27",
+   "category": "difficult",
+   "why": "Stress: body in inches but the Short/Regular/Tall heights in cm (the parser must convert the heights)",
+   "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+   },
+   "chart_texts": [
+    "benchmark/charts/metric_heights_coverall.txt"
+   ],
+   "truth_charts": [
+    "benchmark/charts/metric_heights_coverall.json"
+   ]
   }
  ]
 }

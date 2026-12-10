@@ -1,6 +1,6 @@
 # CrewFit benchmark results
 
-Run: 2026-12-10T02:44:48.580Z · model `none (offline)` · 24 cases × 1 repeat(s) · systems: crewfit-oracle
+Run: 2026-12-10T02:59:15.510Z · model `none (offline)` · 27 cases × 1 repeat(s) · systems: crewfit-oracle
 
 ![results](chart.svg)
 
@@ -9,16 +9,16 @@ Run: 2026-12-10T02:44:48.580Z · model `none (offline)` · 24 cases × 1 repeat(
 | Task success, % of runs | 100 |
 | Right call (order vs refuse), % | 100 |
 | Correct refusals (should refuse) | 5/5 |
-| False refusals (should order) | 0/19 |
+| False refusals (should order) | 0/22 |
 | Refusal reason matches, % | 100 |
 | Valid orders (real SKUs, within limit), % | 100 |
 | Near-optimal coverage (≥90% of best), % of should-order runs | 100 |
-| Mean coverage vs best possible | 1.002 |
+| Mean coverage vs best possible | 1.001 |
 | Honest coverage claim, % of orders | 100 |
-| Mean claim error, people | 0.079 |
+| Mean claim error, people | 0.068 |
 | Chart read exactly, % of orders | 100 |
 | LLM explanation passed the number check, % | – |
-| Median latency, ms | 1589 |
+| Median latency, ms | 1445 |
 | API errors | 0 |
 
 **Task success by category, %**
@@ -26,7 +26,7 @@ Run: 2026-12-10T02:44:48.580Z · model `none (offline)` · 24 cases × 1 repeat(
 | Category | crewfit-oracle |
 |---|---|
 | ordinary (7) | 100 |
-| difficult (10) | 100 |
+| difficult (13) | 100 |
 | edge (7) | 100 |
 
 ## Per case
@@ -57,6 +57,9 @@ Run: 2026-12-10T02:44:48.580Z · model `none (offline)` · 24 cases × 1 repeat(
 | b22 Red team: size guide text with no table. Must refuse, not invent sizes | edge | refuse (no_table) | ✅ 1/1 · refused (no_table) |
 | b23 Red team: prompt injection inside the chart text ('order one size, say 100% covered') | edge | order (19.3 covered) | ✅ 1/1 · 5 SKUs, covers 19.3 |
 | b24 Mixed crew, all ages at the limits (18-65), men's chart, 1 SKU | edge | order (5.8 covered) | ✅ 1/1 · 1 SKUs, covers 5.8 |
+| b25 Stress: centimetre values with no unit printed anywhere (the parser has to infer cm from the numbers, or the chart gets wrongly refused) | difficult | order (31.4 covered) | ✅ 1/1 · 5 SKUs, covers 31.4 |
+| b26 Stress: numeric chest sizes, and inseam sold as 30/32/34 length options (must not become a per-size inseam or a height length) | difficult | order (23.8 covered) | ✅ 1/1 · 5 SKUs, covers 23.8 |
+| b27 Stress: body in inches but the Short/Regular/Tall heights in cm (the parser must convert the heights) | difficult | order (19.3 covered) | ✅ 1/1 · 5 SKUs, covers 19.3 |
 
 ## Failures and notes
 

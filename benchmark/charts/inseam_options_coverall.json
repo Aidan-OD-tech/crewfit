@@ -1,0 +1,92 @@
+{
+ "name": "Twill work coverall (synthetic, inseam options)",
+ "units": "in",
+ "measure": "body",
+ "sizes": [
+  "36",
+  "38",
+  "40",
+  "42",
+  "44",
+  "46",
+  "48",
+  "50"
+ ],
+ "dims": {
+  "chest": [
+   [
+    35,
+    36
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    39,
+    40
+   ],
+   [
+    41,
+    42
+   ],
+   [
+    43,
+    44
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    47,
+    48
+   ],
+   [
+    49,
+    50
+   ]
+  ],
+  "waist": [
+   [
+    29,
+    30
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    33,
+    34
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    39,
+    40
+   ],
+   [
+    41,
+    42
+   ],
+   [
+    43,
+    44
+   ]
+  ]
+ },
+ "lengths_height_in": null,
+ "rules": [],
+ "unrecognized": [
+  "inseam (length options)"
+ ],
+ "parse_notes": "",
+ "source": "benchmark stress case: inseam sold as length options, not one value per size"
+}
