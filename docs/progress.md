@@ -4,6 +4,17 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Fix: mixed-order chart label when the parser says "Pasted chart" (2026-12-10)
+**Why**
+- Live check: the parser sometimes named the women's chart "Pasted chart", so it was labelled "Chart 2", the women-only rule didn't apply, and men were put in women's sizes (27/35, SKUs like "Chart 2 L").
+
+**Done**
+- `nameWithCut` (`lib/engine/run.ts`): in a mixed order, when the parsed name doesn't say the cut, the pipeline scans the first 5 lines of that chart's pasted text for women's / men's / unisex and puts that line in the name, so the label (and the women-only rule) no longer depend on the parser alone. Engine and reference unchanged.
+- Parse prompt: a title line ("WOMEN'S COVERALLS SIZE GUIDE") becomes the name, keeping Women's / Men's / Unisex; "Pasted chart" only when there's no title.
+- Tests: pipeline with a fake parser that names both charts "Pasted chart" gives fixture 19's order with labels Men's / Women's; `nameWithCut` unit cases. Suite 106 passed, 9 skipped without a key.
+
+---
+
 ## Summary fixes after the local check (2026-12-10)
 **Why**
 - Aidan's local run (real key, 113/113 tests) found two summary glitches: the vest summary rounded to 27 exact + 4 one size up against 30 covered, and the inseam summary said "1 get the next size up".
