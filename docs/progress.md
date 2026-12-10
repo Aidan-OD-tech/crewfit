@@ -4,6 +4,24 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Benchmark (2026-12-10)
+**Why**
+- Final requirement §5: 20+ cases, scoring, a baseline, results, failures and next steps.
+
+**Done**
+- `benchmark/`: 27 cases (7 ordinary, 13 difficult, 7 edge/red team), rule-based scoring in `lib/score.ts` (no LLM judge), a one-prompt baseline on the same model, an offline oracle check, and `npm run benchmark` (tsx pinned as a devDependency). Results in `benchmark/results/` (raw, scored, summary, chart); `combined/` merges both real-model runs. README has the design, findings, failures and next steps.
+- Real model, 27 cases × 3 repeats: CrewFit 100% task success (81/81), baseline 37% (30/81). Both refuse correctly; the baseline's coverage claims are honest in only 24% of orders (mean error 5.1 people vs 0.08).
+- Independent check: `--rescore` reproduces the combined results byte for byte (apart from a timestamp); the offline oracle runs without a key; README figures match `scored.jsonl`.
+
+**Next**
+- A held-out set of real vendor charts; re-score orders on measured ANSUR II people; fix the small-crew headline (needs a spec change).
+
+**Open issues**
+- CrewFit's 100% is partly by construction (the reference is its own engine on the truth chart); the README says so.
+- Crews of 5: the headline counts people in SKUs whose quantity rounds to zero (b09, b16), a small overstatement within tolerance.
+
+---
+
 ## Summary fixes after the local check (2026-12-10)
 **Why**
 - Aidan's local run (real key, 113/113 tests) found two summary glitches: the vest summary rounded to 27 exact + 4 one size up against 30 covered, and the inseam summary said "1 get the next size up".
