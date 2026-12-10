@@ -11,35 +11,41 @@
      header and the one primary action. */
 
   /* Base */
-  --color-bg: #e8eaeb; /* concrete: cool, not cream */
+  --color-bg: #e6e8ea; /* concrete: cool, not cream */
   --color-surface: #ffffff; /* the working sheet */
-  --color-text: #17263a; /* navy twill: body text and headline (14:1 on surface) */
-  --color-muted: #536173; /* supporting text (AA on bg and surface) */
-  --color-border: #cfd5db; /* thin borders */
-  --color-soft: #eef1f3; /* soft fill: chips, secondary buttons, empty bar track */
-  --color-track: #9aa5b1; /* the one neutral slider track */
-  --color-focus: #17263a; /* keyboard focus ring */
+  --color-text: #101d2e; /* navy twill: primary ink (16.5:1 on surface, 13:1 on bg) */
+  --color-text-2: #334155; /* secondary ink (10.3:1 on surface) */
+  --color-muted: #475569; /* helper, footer and meta text (7.5:1 on surface, 5.9:1 on bg) */
+  --color-border: #c5ccd3; /* hairline borders */
+  --color-input-border: #94a3b8; /* inputs and outline buttons (3:1 boundary on white) */
+  --color-soft: #f4f5f7; /* soft fill: chips, secondary buttons, empty bar track */
+  --color-track: #94a3b8; /* the one neutral slider track */
+  --color-focus: #101d2e; /* keyboard focus: navy border + hi-vis ring */
 
-  /* One accent: hi-vis yellow. Navy text on it (13:1), never yellow text. */
-  --color-accent: #dcf53a;
-  --color-accent-hover: #cbe62a;
-  --color-accent-contrast: #17263a;
-  --color-reflect: #c3cad1; /* the silver reflective lines on the hi-vis band */
+  /* One accent: hi-vis yellow. Navy text and a navy border on it (13.5:1), never yellow text. */
+  --color-accent: #d8f01c;
+  --color-accent-hover: #c8e012;
+  --color-accent-active: #b8ce0a;
+  --color-accent-contrast: #101d2e;
+  --color-reflect: #d1d5db; /* the silver reflective lines on the hi-vis band */
 
   /* Status: never used alone; always paired with an icon and words.
      Orange and the green tint are fills and rules only; text on or beside them stays navy. */
-  --color-covered: #1f7a4a; /* exact size (5:1 as text on white) */
-  --color-covered-up: #9fd3b4; /* one size up: a tint of the same green */
-  --color-covered-soft: #dbefe3; /* pill fill for "includes one size up" */
-  --color-warning: #e2661b; /* safety orange: outside the chart / left out */
+  --color-covered: #166534; /* exact size (7:1 as text on white) */
+  --color-covered-up: #86c49e; /* one size up: a tint of the same green (bars only) */
+  --color-covered-soft: #ecfdf3; /* pill fill for "includes one size up" */
+  --color-warning: #d94e0f; /* safety orange: left out (5.4:1 on white) */
+  --color-warning-soft: #fff6f2;
+  --color-warning-line: #f3c6b1;
+  --color-men: #52647a; /* second chart series (men), distinct from orange for colour-blind readers */
   --color-error: #b4363c; /* rejected / error only */
 
   /* Type: Archivo, one family. Body at normal width; display set expanded (wdth 125). */
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
 
-  /* Shape: tight corners, like stitched labels and steel tags */
-  --radius: 0.375rem; /* 6px */
+  /* Shape: square, like stitched labels and steel tags */
+  --radius: 0rem; /* square corners everywhere */
 
   /* Spacing scale */
   --space-1: 0.25rem;

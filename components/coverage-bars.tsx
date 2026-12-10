@@ -29,7 +29,7 @@ export function CoverageBars({ r }: { r: OkResult }) {
             </span>
           </div>
           <div
-            className="relative h-3 w-full overflow-hidden rounded-full bg-muted"
+            className="relative h-3 w-full overflow-hidden bg-background"
             role="img"
             aria-label={`${x.label}: ${pct(x.covered)} covered, ${pct(x.exact)} in their exact size, ${pct(x.outside)} outside the chart`}
           >
@@ -42,7 +42,7 @@ export function CoverageBars({ r }: { r: OkResult }) {
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <Legend cls="bg-status-covered" label="Exact size" />
         <Legend cls="bg-status-covered-up" label="One size up" />
-        <Legend cls="bg-muted" label="Size not ordered" />
+        <Legend cls="bg-background ring-1 ring-border ring-inset" label="Size not ordered" />
         <Legend cls="bg-status-warning" label="Outside the chart" />
       </ul>
     </div>
@@ -52,7 +52,7 @@ export function CoverageBars({ r }: { r: OkResult }) {
 function Legend({ cls, label }: { cls: string; label: string }) {
   return (
     <li className="flex items-center gap-1.5">
-      <span className={`inline-block size-2.5 rounded-sm ${cls}`} aria-hidden />
+      <span className={`inline-block size-2.5 ${cls}`} aria-hidden />
       {label}
     </li>
   );

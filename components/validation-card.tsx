@@ -7,7 +7,7 @@ export function ValidationCard() {
   const targets = metrics.targets as Record<string, Target>;
   const rows = (["chest", "thigh", "inseam"] as const).filter((t) => targets[t]);
   return (
-    <div className="rounded-md border bg-background p-4">
+    <div className="border bg-secondary p-4">
       <p className="text-sm font-medium">How accurate is the predicted chest?</p>
       <p className="mt-1 text-xs text-muted-foreground">
         NHANES doesn&apos;t measure chest, thigh or inseam, so a ridge regression trained on U.S. Army body data (ANSUR II)

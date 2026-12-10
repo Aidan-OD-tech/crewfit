@@ -42,14 +42,17 @@ export function CrewMixSlider({
         onValueChange={(v) => onChange(100 - (Array.isArray(v) ? v[0] : v))}
         className="w-full"
       >
-        <SliderPrimitive.Control className="relative flex h-6 w-full touch-none items-center select-none data-disabled:opacity-50">
-          {/* one neutral track: the readouts above say which side is which */}
-          <SliderPrimitive.Track className="relative h-1.5 w-full grow rounded-full bg-track" />
+        <SliderPrimitive.Control className="relative flex h-8 w-full touch-none items-center select-none data-disabled:opacity-50">
+          {/* the track shows the split: navy for men (left), grey for women (right) */}
+          <SliderPrimitive.Track
+            className="relative h-1.5 w-full grow"
+            style={{ background: `linear-gradient(to right, var(--color-text) 0 ${men}%, var(--color-track) ${men}% 100%)` }}
+          />
           <SliderPrimitive.Thumb
             aria-label="Crew mix, men to women"
             aria-describedby={describedBy}
             getAriaValueText={() => spoken}
-            className="block size-5 shrink-0 rounded-full border-2 border-foreground bg-card shadow-sm transition-[box-shadow] select-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-hidden"
+            className="block h-[22px] w-[18px] shrink-0 border-2 border-foreground bg-card select-none after:absolute after:-inset-2 after:content-[''] focus-hivis"
           />
         </SliderPrimitive.Control>
       </SliderPrimitive.Root>

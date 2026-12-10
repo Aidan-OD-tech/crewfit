@@ -19,7 +19,7 @@ export function CopyOrder({ r, order = r.order }: { r: OkResult; order?: OkResul
     try {
       await navigator.clipboard.writeText(value);
       setCopied(kind);
-      setTimeout(() => setCopied((k) => (k === kind ? null : k)), 2000);
+      setTimeout(() => setCopied((k) => (k === kind ? null : k)), 1800);
     } catch {
       // clipboard blocked (e.g. not https): the text stays selectable below
       setCopied(null);
@@ -28,12 +28,24 @@ export function CopyOrder({ r, order = r.order }: { r: OkResult; order?: OkResul
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" size="lg" className="px-4" onClick={() => copy("text")}>
+      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <Button
+          type="button"
+          variant="ink"
+          size="lg"
+          className={`min-h-11 px-4 sm:min-h-9 ${copied === "text" ? "border-status-covered bg-status-covered hover:bg-status-covered" : ""}`}
+          onClick={() => copy("text")}
+        >
           {copied === "text" ? <Check aria-hidden /> : <Copy aria-hidden />}
           {copied === "text" ? "Copied" : "Copy order"}
         </Button>
-        <Button type="button" size="lg" variant="outline" className="px-4" onClick={() => copy("sheet")}>
+        <Button
+          type="button"
+          size="lg"
+          variant="outline"
+          className={`min-h-11 px-4 sm:min-h-9 ${copied === "sheet" ? "border-status-covered text-status-covered" : ""}`}
+          onClick={() => copy("sheet")}
+        >
           {copied === "sheet" ? <Check aria-hidden /> : <Copy aria-hidden />}
           {copied === "sheet" ? "Copied" : "Copy for a spreadsheet"}
         </Button>
@@ -44,7 +56,7 @@ export function CopyOrder({ r, order = r.order }: { r: OkResult; order?: OkResul
       <Disclosure title="See it as text" flat>
         <pre
           aria-label="Order as plain text"
-          className="rounded-md border bg-muted/50 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap select-all"
+          className="border bg-secondary p-3.5 font-mono text-[13px] leading-relaxed whitespace-pre-wrap select-all"
         >
           {text}
         </pre>

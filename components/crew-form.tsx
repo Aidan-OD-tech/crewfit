@@ -23,6 +23,9 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
   );
 }
 
+/** field labels: small, semibold, navy */
+const LABEL = "text-[13px] leading-none font-semibold tracking-[0.01em]";
+
 const numberProps = { type: "text", inputMode: "numeric" as const, autoComplete: "off", className: "tabular-nums" };
 
 export function CrewForm({ draft, errors, onChange, disabled }: Props) {
@@ -32,10 +35,10 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
 
   return (
     <fieldset className="grid gap-5 sm:grid-cols-2 sm:gap-x-8" disabled={disabled}>
-      <legend className="font-display mb-5 text-xl font-bold">Your crew</legend>
+      <legend className="font-display text-[18px] leading-[1.25] font-extrabold tracking-[-0.015em] sm:text-[20px] mb-5">Your crew</legend>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="headcount">How many people</Label>
+        <Label htmlFor="headcount" className={LABEL}>How many people</Label>
         <Input
           id="headcount"
           {...numberProps}
@@ -45,14 +48,14 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           aria-describedby={errors.headcount ? "headcount-err" : "headcount-help"}
           onChange={(e) => onChange("headcount", e.target.value)}
         />
-        <p id="headcount-help" className="text-xs text-muted-foreground">
+        <p id="headcount-help" className="text-xs leading-[1.45] text-muted-foreground">
           5 to 500 people
         </p>
         <FieldError id="headcount-err" msg={errors.headcount} />
       </div>
 
       <div className="flex flex-col gap-1.5 sm:col-span-2" role="group" aria-labelledby="mix-label">
-        <span id="mix-label" className="text-sm leading-none font-medium">
+        <span id="mix-label" className={LABEL}>
           Crew mix
         </span>
         <CrewMixSlider
@@ -61,14 +64,14 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           disabled={disabled}
           describedBy={errors.pct_women ? "mix-help pct-err" : "mix-help"}
         />
-        <p id="mix-help" className="text-xs text-muted-foreground">
+        <p id="mix-help" className="text-xs leading-[1.45] text-muted-foreground">
           Drag to set the share of women and men. Arrow keys move it by 1%.
         </p>
         <FieldError id="pct-err" msg={errors.pct_women} />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-sm leading-none font-medium" id="ages-label">
+        <span className={LABEL} id="ages-label">
           Age range
         </span>
         <div className="flex items-center gap-2" role="group" aria-labelledby="ages-label">
@@ -99,20 +102,20 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           />
           <span className="text-sm text-muted-foreground">years</span>
         </div>
-        <p id="ages-help" className="text-xs text-muted-foreground">
+        <p id="ages-help" className="text-xs leading-[1.45] text-muted-foreground">
           Between 18 and 65
         </p>
         <FieldError id="ages-err" msg={ageError} />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="max_skus">Most sizes you&apos;ll stock (SKUs)</Label>
-        <div className="flex items-center gap-2">
+        <Label htmlFor="max_skus" className={LABEL}>Most sizes you&apos;ll stock (SKUs)</Label>
+        <div className="inline-flex self-start">
           <Button
             type="button"
-            variant="secondary"
-            size="icon"
+            variant="outline"
             aria-label="One fewer SKU"
+            className="size-11 bg-secondary hover:bg-background sm:size-10"
             disabled={disabled || !(skus > 1)}
             onClick={() => onChange("max_skus", String(Math.max(1, (Number.isFinite(skus) ? skus : 2) - 1)))}
           >
@@ -121,7 +124,7 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           <Input
             id="max_skus"
             {...numberProps}
-            className="w-14 text-center tabular-nums"
+            className="-ml-px h-11 w-14 text-center tabular-nums sm:h-10"
             value={draft.max_skus}
             aria-invalid={!!errors.max_skus}
             aria-describedby={errors.max_skus ? "skus-err" : "skus-help"}
@@ -129,16 +132,16 @@ export function CrewForm({ draft, errors, onChange, disabled }: Props) {
           />
           <Button
             type="button"
-            variant="secondary"
-            size="icon"
+            variant="outline"
             aria-label="One more SKU"
+            className="-ml-px size-11 bg-secondary hover:bg-background sm:size-10"
             disabled={disabled || !(skus < 10)}
             onClick={() => onChange("max_skus", String(Math.min(10, (Number.isFinite(skus) ? skus : 0) + 1)))}
           >
             <Plus />
           </Button>
         </div>
-        <p id="skus-help" className="text-xs text-muted-foreground">
+        <p id="skus-help" className="text-xs leading-[1.45] text-muted-foreground">
           1 to 10. A SKU is one size in one length, e.g. L · Short.
         </p>
         <FieldError id="skus-err" msg={errors.max_skus} />

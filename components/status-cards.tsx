@@ -8,7 +8,7 @@ import type { Stage } from "@/lib/pipeline";
 function Shell({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
     <section
-      className="flex flex-col gap-4 rounded-lg border border-l-[3px] border-l-status-error bg-card p-5"
+      className="flex flex-col gap-4 border border-l-4 border-l-status-error bg-card p-5"
       role="alert"
       aria-live="polite"
     >
@@ -52,7 +52,7 @@ export function RejectedCard({
           <p className="text-sm">Sizing people with a garment chart would be wrong, so there&apos;s no order.</p>
         )}
         {chart && (
-          <div className="flex flex-col gap-2 rounded-md bg-muted p-4">
+          <div className="flex flex-col gap-2 bg-secondary p-4">
             <p className="text-sm font-semibold">What CrewFit detected</p>
             <ParsedChart chart={chart} otherLabel="Other columns" />
           </div>

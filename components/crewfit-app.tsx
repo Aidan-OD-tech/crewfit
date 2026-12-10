@@ -102,9 +102,10 @@ export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, 
 
   return (
     // One column, top to bottom: inputs, then the result, then the details (no side-by-side panes).
-    <div className="flex flex-col gap-8">
-      <form onSubmit={onSubmit} className="flex flex-col gap-10 rounded-md border bg-card p-5 sm:p-8">
+    <div className="flex flex-col gap-6">
+      <form onSubmit={onSubmit} className="flex flex-col gap-6 border bg-card p-5 sm:p-7">
         <CrewForm draft={draft} errors={errors} onChange={setField} disabled={running} />
+        <div className="border-t pt-6">
         <ChartInput
           value={chartText}
           onChange={setChartText}
@@ -118,8 +119,9 @@ export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, 
           disabled={running}
           maxChars={MAX_CHART_CHARS}
         />
+        </div>
         <div className="flex flex-col gap-2">
-          <Button type="submit" size="lg" className="font-display h-13 text-lg" disabled={!canRun}>
+          <Button type="submit" size="lg" className="h-12 w-full text-[15px] tracking-[0.01em]" disabled={!canRun}>
             {running ? "Building your order…" : "Build my order"}
           </Button>
           {!running && !chartText.trim() && (
@@ -131,10 +133,10 @@ export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, 
         </div>
       </form>
 
-      <div ref={resultsRef} className="flex scroll-mt-6 flex-col gap-8" aria-live="polite" aria-busy={running}>
+      <div ref={resultsRef} className="flex scroll-mt-6 flex-col gap-6" aria-live="polite" aria-busy={running}>
         {view.kind === "empty" && <EmptyState />}
         {view.kind === "running" && (
-          <div className="rounded-md border bg-card p-6">
+          <div className="border bg-card p-6">
             <RunningSteps />
           </div>
         )}
