@@ -4,6 +4,24 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## UX pass: single column, copyable order, workwear look (2026-12-10)
+**Why**
+- Aidan's feedback after demo day: the result was dense, scrolled sideways, didn't say what to do next, and looked generic.
+
+**Done**
+- Header: a general what/why pitch (no persona) and three steps (describe crew, paste chart, copy the order).
+- One column top to bottom: form, result, details. No side-by-side panes; no page-level horizontal scroll at 1024 px or 375 px.
+- Result shows the headline, "What to order" with **Copy order** (plain text for an email) and **Copy for a spreadsheet** (tab-separated, product per chart in mixed orders), then who's left out. Women vs men bars, the written summary, confidence and every step sit behind "How this was worked out". `lib/ui/order-text.ts` only reformats the engine's order lines; 3 new tests.
+- Footer names the data (CDC NHANES 2021–23, U.S. Army ANSUR II) with links.
+- Restyle (signed off by Aidan): workwear palette (navy on concrete grey, hi-vis yellow for the header band and primary action, safety orange for left out).
+- Independent check with a real key, after merging with the benchmark and chart-name fix: lint, typecheck, 118/118 tests; live men's coverall 19/35 (11 + 8), vest 30/35 (27 + 3), men's + women's 20/35 (15 + 5); copy text matches the order; both data links load.
+
+**Open issues**
+- If the browser blocks the clipboard, the copy buttons give no feedback (the text is still selectable under "See it as text").
+- Mixed-order product names show the chart's raw title line (e.g. "MEN'S COVERALLS SIZE GUIDE") in the header and copy text.
+
+---
+
 ## Fix: mixed-order chart label when the parser says "Pasted chart" (2026-12-10)
 **Why**
 - Live check: the parser sometimes named the women's chart "Pasted chart", so it was labelled "Chart 2", the women-only rule didn't apply, and men were put in women's sizes (27/35, SKUs like "Chart 2 L").
