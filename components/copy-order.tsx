@@ -10,12 +10,12 @@ import { orderAsText, orderAsTsv } from "@/lib/ui/order-text";
 type Kind = "text" | "sheet";
 
 /** The order as plain text, with buttons to copy it for an email or a spreadsheet. */
-export function CopyOrder({ r }: { r: OkResult }) {
+export function CopyOrder({ r, order = r.order }: { r: OkResult; order?: OkResult["order"] }) {
   const [copied, setCopied] = useState<Kind | null>(null);
-  const text = orderAsText(r);
+  const text = orderAsText(r, order);
 
   async function copy(kind: Kind) {
-    const value = kind === "text" ? text : orderAsTsv(r);
+    const value = kind === "text" ? text : orderAsTsv(r, order);
     try {
       await navigator.clipboard.writeText(value);
       setCopied(kind);

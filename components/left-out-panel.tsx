@@ -1,4 +1,4 @@
-import { ArrowRight, UserX } from "lucide-react";
+import { ArrowRight, Plus, UserX } from "lucide-react";
 import type { OkResult } from "@/lib/engine/types";
 import { one } from "@/lib/ui/format";
 
@@ -6,7 +6,18 @@ import { one } from "@/lib/ui/format";
  * Layer 2: who's left out, with the next step at the end. White card with a thin amber rule;
  * never colour alone (icon + words + numbers).
  */
-export function LeftOutPanel({ r, nextStep }: { r: OkResult; nextStep?: string | null }) {
+export function LeftOutPanel({
+  r,
+  nextStep,
+  onAdd,
+  disabled,
+}: {
+  r: OkResult;
+  nextStep?: string | null;
+  /** add a suggested SKU to the order (the page rescores it) */
+  onAdd?: (sku: string) => void;
+  disabled?: boolean;
+}) {
   const o = r.outside_order;
   // reasons that round to 0.0 people are noise; the engine still reports them
   const reasons = Object.entries(o.outside_chart_by_reason).filter(([, n]) => n > 0);
@@ -33,16 +44,27 @@ export function LeftOutPanel({ r, nextStep }: { r: OkResult; nextStep?: string |
             <>
               <ul className="flex flex-wrap gap-2">
                 {o.add_next.map((a) => (
-                  <li key={a.sku} className="rounded-sm border px-3 py-1.5 text-sm">
-                    Add <span className="font-semibold">{a.sku}</span>:{" "}
-                    <span className="tabular-nums">+{one(a.adds_exact_expected)}</span> in their exact size,{" "}
-                    <span className="tabular-nums">+{one(a.adds_covered_expected)}</span> newly covered
+                  <li key={a.sku}>
+                    <button
+                      type="button"
+                      disabled={disabled || !onAdd}
+                      onClick={() => onAdd?.(a.sku)}
+                      aria-label={`Add ${a.sku} to the order`}
+                      className="flex items-center gap-2 rounded-sm border px-3 py-1.5 text-left text-sm outline-none hover:border-foreground hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
+                    >
+                      <Plus className="size-3.5 shrink-0" aria-hidden />
+                      <span>
+                        Add <span className="font-semibold">{a.sku}</span>:{" "}
+                        <span className="tabular-nums">+{one(a.adds_exact_expected)}</span> in their exact size,{" "}
+                        <span className="tabular-nums">+{one(a.adds_covered_expected)}</span> newly covered
+                      </span>
+                    </button>
                   </li>
                 ))}
               </ul>
               <p className="text-xs text-muted-foreground">
-                Each is one extra SKU (raise the limit to add it). &ldquo;Newly covered&rdquo; counts people who had no
-                size in the order before.
+                Click one to add it to the order and see the numbers update. &ldquo;Newly covered&rdquo; counts people
+                who had no size in the order before.
               </p>
             </>
           )}
