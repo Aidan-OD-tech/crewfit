@@ -1,0 +1,11 @@
+{
+  "description": "Unsupported measurement (sleeve) in `unrecognized` is reported as not checked",
+  "chart_file": "data/charts/test_partial_sleeve_synthetic.json",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  }
+}

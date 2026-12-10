@@ -32,7 +32,7 @@ One phase at a time. Each phase ends with its **done-check**, then lint + typech
 - Tests (need the API key): parse each `data/fixtures/charts/*.txt` and compare to the matching `data/charts/*.json` after normalization (sizes, dims, ranges ±0.01, `unrecognized`). **Run these with the real key at least once and record the result in progress.md; a skipped test doesn't count.**
 - End-to-end check: the women's **text**, the women's **cm text** and the structured women's chart all reach the same engine result.
 
-**Done-check:** both Carhartt texts and the cm text parse to the reference JSON; the garment text is `garment`; the glove text has no supported dims and lists hand circumference in `unrecognized`; the inseam text lists `inseam` in `unrecognized`.
+**Done-check:** both Carhartt texts and the cm text parse to the reference JSON; the garment text is `garment`; the glove text has no supported dims and lists hand circumference in `unrecognized`; the inseam text puts `inseam` in `dims`; the sleeve text lists `sleeve` in `unrecognized`.
 
 ## Phase 3 · Pipeline + API + first deploy (thin slice)
 - `lib/pipeline.ts` runs: parse → normalize → validate (→ repair once) → engine → explain → fill_and_check (spec §6–7). Records each stage's name, status, short detail and output in `stages[]`.

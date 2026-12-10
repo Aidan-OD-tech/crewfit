@@ -18,11 +18,12 @@ Fields:
 - measure: "body" if the chart gives the wearer's body measurements. "garment" if it describes the garment itself (e.g. "laid flat", "1/2 chest", "product measurements", a garment "body length"). "unclear" if you can't tell. A chart with both body columns (e.g. "fits chest") and garment columns (e.g. "chest width") is "body": use only the body columns and list the garment columns in unrecognized.
 - sizes: size labels, smallest first. Use the common short form when the chart spells it out: X-SMALL → XS, SMALL → S, MEDIUM → M, LARGE → L, X-LARGE → XL, XXL → 2XL, XXXL → 3XL. Drop numeric dress-size suffixes ("SMALL 4-6" → S) and mention them in parse_notes. Otherwise keep the label as printed.
 - dims: only these measurements, each a list with exactly one {lo, hi} per size in size order, or null if the chart doesn't list it:
-  chest (also "bust"), waist, hip (also "seat"), thigh, stature (body height), weight.
+  chest (also "bust"), waist, hip (also "seat"), thigh, inseam (body inseam: crotch to ankle, also "inside leg"), stature (body height), weight.
+  inseam goes in dims only when the chart gives one inseam value or range per size. If inseam is a separate length choice (e.g. pants sold in 30, 32 and 34 inseams for every waist), list "inseam (length options)" in unrecognized instead.
   A single value v becomes {lo: v, hi: v}. Fractions like "38 1/2" become 38.5. When a size has two rows (e.g. waist 28 and 30 for Small), use one range {lo: 28, hi: 30}.
 - lengths: height-based length options (e.g. Short / Regular / Tall with height ranges), shortest first, with heights CONVERTED TO INCHES (5'3" → 63, 160 cm → 63.0). Use the option name as printed in title case (SHORT → Short). Empty list if none.
 - rules: sizing rules stated in the text, short (e.g. "between sizes: buy the larger size", "size to the largest part of the body").
-- unrecognized: names (no numbers) of every other measurement the chart lists, e.g. "inseam", "sleeve", "hand circumference", and garment columns on a body chart. Never put these in dims.
+- unrecognized: names (no numbers) of every other measurement the chart lists, e.g. "sleeve", "torso", "hand circumference", and garment columns on a body chart. Never put these in dims.
 - parse_notes: anything ambiguous, or "" if nothing.`;
 
 export interface ParseAttempt {

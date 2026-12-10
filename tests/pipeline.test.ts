@@ -28,6 +28,7 @@ function toWire(c: Chart): WireChart {
       waist: dim("waist"),
       hip: dim("hip"),
       thigh: dim("thigh"),
+      inseam: dim("inseam"),
       stature: dim("stature"),
       weight: dim("weight"),
     },

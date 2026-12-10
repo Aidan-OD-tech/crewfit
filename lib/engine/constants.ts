@@ -2,9 +2,9 @@
 
 export const IN = 2.54;
 export const LB_PER_KG = 2.20462;
-export const SUPPORTED_DIMS = ["chest", "waist", "hip", "thigh", "stature", "weight"] as const;
+export const SUPPORTED_DIMS = ["chest", "waist", "hip", "thigh", "inseam", "stature", "weight"] as const;
 /** bridged from ANSUR; the rest are measured in NHANES */
-export const PREDICTED_DIMS = new Set(["chest", "thigh"]);
+export const PREDICTED_DIMS = new Set(["chest", "thigh", "inseam"]);
 /** a one-size-up fit counts half as much as an exact fit */
 export const UP_CREDIT = 0.5;
 export const EXHAUSTIVE_LIMIT = 200_000;
@@ -17,6 +17,7 @@ export const PLAUSIBLE_IN: Record<string, [number, number]> = {
   hip: [28, 90],
   waist: [22, 90],
   thigh: [14, 40],
+  inseam: [20, 40],
 };
 export const SIMULATED_NOTE = "Crew is simulated from national data, not measured. Real crews vary.";
 export const NO_LENGTH = "—";

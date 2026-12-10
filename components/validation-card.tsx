@@ -5,12 +5,12 @@ type Target = { mae_cm: number; r2: number };
 /** Model validation card (spec §8): held-out results on Army data, from data/model_metrics.json. */
 export function ValidationCard() {
   const targets = metrics.targets as Record<string, Target>;
-  const rows = (["chest", "thigh"] as const).filter((t) => targets[t]);
+  const rows = (["chest", "thigh", "inseam"] as const).filter((t) => targets[t]);
   return (
     <div className="rounded-md border bg-background p-4">
       <p className="text-sm font-medium">How accurate is the predicted chest?</p>
       <p className="mt-1 text-xs text-muted-foreground">
-        NHANES doesn&apos;t measure chest or thigh, so a ridge regression trained on U.S. Army body data (ANSUR II)
+        NHANES doesn&apos;t measure chest, thigh or inseam, so a ridge regression trained on U.S. Army body data (ANSUR II)
         predicts them from height, weight, waist, hip, sex and age. Checked on Army people held out of training:
       </p>
       <table className="mt-3 w-full max-w-xs text-sm">

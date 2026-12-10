@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "crew": {
+    "headcount": 35,
+    "pct_women": 60,
+    "age_min": 22,
+    "age_max": 55,
+    "max_skus": 5
+  },
+  "chart": "TEST ONLY: men's coverall chart plus an inseam column",
+  "order": [
+    {
+      "sku": "L · Regular",
+      "quantity": 2
+    },
+    {
+      "sku": "XL · Regular",
+      "quantity": 2
+    },
+    {
+      "sku": "XL · Tall",
+      "quantity": 1
+    },
+    {
+      "sku": "2XL · Regular",
+      "quantity": 1
+    },
+    {
+      "sku": "3XL · Tall",
+      "quantity": 1
+    }
+  ],
+  "units_ordered": 7,
+  "covered_expected": 6.9,
+  "covered_exact_expected": 5.8,
+  "covered_one_size_up_expected": 1.1,
+  "covered_but_loose_somewhere_expected": 3.5,
+  "covered_pct": {
+    "all": 19.7,
+    "women": 7.8,
+    "men": 37.6
+  },
+  "covered_exact_pct": {
+    "all": 16.6,
+    "women": 6.5,
+    "men": 31.8
+  },
+  "outside_order": {
+    "fits_chart_but_size_not_ordered": 0.7,
+    "add_next": [
+      {
+        "sku": "3XL · Regular",
+        "adds_covered_expected": 0.4,
+        "adds_exact_expected": 0.4
+      },
+      {
+        "sku": "4XL · Regular",
+        "adds_covered_expected": 0.6,
+        "adds_exact_expected": 0.2
+      },
+      {
+        "sku": "M · Regular",
+        "adds_covered_expected": 0.0,
+        "adds_exact_expected": 0.7
+      }
+    ],
+    "outside_chart_expected": 27.4,
+    "outside_chart_by_reason": {
+      "smaller than the smallest size": 23.9,
+      "larger than the largest size": 3.5
+    },
+    "outside_chart_by_reason_and_sex": {
+      "smaller than the smallest size": {
+        "women": 18.3,
+        "men": 5.6
+      },
+      "larger than the largest size": {
+        "women": 0.8,
+        "men": 2.7
+      }
+    },
+    "outside_chart_pct": {
+      "women": 90.9,
+      "men": 59.3
+    }
+  },
+  "confidence": {
+    "predicted_dims_used": [
+      "inseam"
+    ],
+    "measured_dims_only": false,
+    "pct_crew_outside_army_range": 8.3,
+    "simulated_people": 2598,
+    "not_checked": [],
+    "order_method": "exhaustive",
+    "note": "Crew is simulated from national data, not measured. Real crews vary."
+  },
+  "warnings": [],
+  "facts": {
+    "headcount": "35",
+    "order_skus": "2 × L · Regular, 2 × XL · Regular, 1 × XL · Tall, 1 × 2XL · Regular, 1 × 3XL · Tall",
+    "units_ordered": "7",
+    "covered_people": "7",
+    "covered_pct": "20%",
+    "exact_people": "6",
+    "one_size_up_people": "1",
+    "not_ordered_people": "1",
+    "outside_chart_people": "27",
+    "covered_pct_women": "8%",
+    "outside_chart_pct_women": "91%",
+    "covered_pct_men": "38%",
+    "outside_chart_pct_men": "59%",
+    "top_outside_reason": "smaller than the smallest size",
+    "top_outside_reason_people": "24",
+    "best_add_sku": "3XL · Regular",
+    "best_add_covered_people": "0",
+    "best_add_exact_people": "0",
+    "shortest_length_name": "Short",
+    "shortest_length_starts": "5'3\"",
+    "tallest_length_name": "Tall",
+    "tallest_length_ends": "6'3\"",
+    "smallest_size": "S",
+    "largest_size": "4XL"
+  }
+}

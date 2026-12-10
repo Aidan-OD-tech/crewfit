@@ -30,14 +30,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 IN = 2.54
 LB_PER_KG = 2.20462
-SUPPORTED_DIMS = ["chest", "waist", "hip", "thigh", "stature", "weight"]
-PREDICTED_DIMS = {"chest", "thigh"}          # bridged from ANSUR; others are measured in NHANES
+SUPPORTED_DIMS = ["chest", "waist", "hip", "thigh", "inseam", "stature", "weight"]
+PREDICTED_DIMS = {"chest", "thigh", "inseam"}         # bridged from ANSUR; others are measured in NHANES
 UP_CREDIT = 0.5                              # a one-size-up fit counts half as much as an exact fit
 EXHAUSTIVE_LIMIT = 200_000
 MIN_HEADCOUNT, MAX_HEADCOUNT = 5, 500
 # plausible body ranges (inches): an upper bound outside these means a garment or misread chart
 # upper ceilings 90: the data's 99th percentile is ~59-61 in and its max 74-78, so big-and-tall charts pass
-PLAUSIBLE_IN = {"chest": (28, 90), "hip": (28, 90), "waist": (22, 90), "thigh": (14, 40)}
+PLAUSIBLE_IN = {"chest": (28, 90), "hip": (28, 90), "waist": (22, 90), "thigh": (14, 40), "inseam": (20, 40)}
 SIMULATED_NOTE = "Crew is simulated from national data, not measured. Real crews vary."
 
 

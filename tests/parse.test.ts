@@ -51,8 +51,12 @@ describe.skipIf(!HAS_KEY)("chart parsing with the real model", { timeout: 120_00
     expectSameChart(await parseOk("carhartt_womens_coverall_cm"), ref("carhartt_womens_coverall_cm"));
   });
 
-  it("partial chart lists inseam as unrecognized", async () => {
+  it("inseam column → inseam in dims", async () => {
     expectSameChart(await parseOk("test_partial_inseam_synthetic"), ref("test_partial_inseam_synthetic"));
+  });
+
+  it("partial chart lists sleeve as unrecognized", async () => {
+    expectSameChart(await parseOk("test_partial_sleeve_synthetic"), ref("test_partial_sleeve_synthetic"));
   });
 
   it("garment text → rejected as garment", async () => {

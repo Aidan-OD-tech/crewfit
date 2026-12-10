@@ -1,5 +1,5 @@
 {
-  "description": "Unsupported measurement in `unrecognized` is reported as not checked",
+  "description": "Men's chart with an inseam column: inseam is checked (predicted from the bridge), so long-legged people fall outside",
   "chart_file": "data/charts/test_partial_inseam_synthetic.json",
   "crew": {
     "headcount": 35,

@@ -43,12 +43,12 @@ The LLM converts pasted text into this JSON. Use structured outputs / JSON schem
   "dims": { "<supported dim>": [[lo, hi], [lo, hi], [lo, hi]] },
   "lengths_height_in": { "Short": [63, 67], "Regular": [67, 71] } | null,
   "rules": ["between sizes: buy the larger size"],
-  "unrecognized": ["inseam", "hand circumference"],
+  "unrecognized": ["sleeve", "hand circumference"],
   "parse_notes": "string: anything ambiguous"
 }
 ```
 
-**Supported dims:** `chest` (also "bust"), `waist`, `hip` (also "seat"), `thigh`, `stature` (height), `weight`. **Only these go in `dims`.** Every other measurement the chart lists goes in `unrecognized` (by name, no numbers) and is reported as "not checked".
+**Supported dims:** `chest` (also "bust"), `waist`, `hip` (also "seat"), `thigh`, `inseam` (body inseam, crotch to ankle; only when the chart gives one value or range per size), `stature` (height), `weight`. **Only these go in `dims`.** Every other measurement the chart lists goes in `unrecognized` (by name, no numbers) and is reported as "not checked".
 
 Parsing rules for the prompt:
 - One range per size per dim, in size order (smallest first). A single value becomes `[v, v]`. Fractions like "38 1/2" become 38.5.
@@ -76,7 +76,7 @@ Parsing rules for the prompt:
 | An unsupported measurement is in `dims` | Repairable | (move it to `unrecognized`) |
 | No supported dims | Reject | "This chart sizes by *hand circumference*. CrewFit can't estimate those measurements from the data it uses, so it won't guess." |
 | No sizes; duplicate size labels; a dim without exactly one range per size; lo > hi; ranges decrease across sizes; length options not shortest-to-tallest | Repairable | |
-| Implausible body values: any upper bound outside chest 28–90 in, hip 28–90, waist 22–90, thigh 14–40; length heights outside 48–84 in | Reject | "The chest values (20–26 in) aren't plausible body measurements. This may be a garment chart or a misread table; please check it." |
+| Implausible body values: any upper bound outside chest 28–90 in, hip 28–90, waist 22–90, thigh 14–40, inseam 20–40; length heights outside 48–84 in | Reject | "The chest values (20–26 in) aren't plausible body measurements. This may be a garment chart or a misread table; please check it." |
 | Some `unrecognized` measurements | Continue | Listed as "not checked" next to the coverage headline |
 
 Gaps between sizes are allowed (a value in a gap gets the larger size, §5).
@@ -101,7 +101,7 @@ All numbers shown in the UI come from here.
 5. **Layer 2: who's left out.**
    - *Fits the chart but their size isn't in the order:* expected count, plus up to 3 SKUs that would most improve the score if added **one at a time** (each is an alternative that requires raising the cap), with expected people newly covered and newly in their exact size.
    - *Outside the chart entirely:* expected count by reason, **by reason × sex** (expected women and men), and the % of women and % of men outside the chart (denominator: all simulated women / men).
-6. **Confidence.** Predicted dims used (`chest`, `thigh` are predicted; the rest are measured) and `measured_dims_only`; the % of the simulated crew outside the Army data's body or age range; `not_checked` (= the chart's `unrecognized`); the order method (exhaustive/greedy); and the standing note that the crew is simulated from national data.
+6. **Confidence.** Predicted dims used (`chest`, `thigh`, `inseam` are predicted; the rest are measured) and `measured_dims_only`; the % of the simulated crew outside the Army data's body or age range; `not_checked` (= the chart's `unrecognized`); the order method (exhaustive/greedy); and the standing note that the crew is simulated from national data.
 7. **Facts.** A flat dictionary of named, pre-formatted values for the explanation (e.g. `covered_people`, `exact_people`, `one_size_up_people`, `covered_pct_women`, `top_outside_reason`, `shortest_length_starts` = `5'3"`). Built only from the result and the validated chart.
 
 Result JSON shape: see `data/fixtures/crews/expected/*.json`. Other statuses: `rejected` (with `reason_code`, `reason`, `problems`) and `invalid_input` (with `errors`).
@@ -134,7 +134,7 @@ Each stage's status and output is recorded in `stages[]` and returned with the r
 
 - The order table (SKU, quantity), units ordered.
 - **Headline:** covered expected count and %, with the split beside it, never hidden: "about **11** in their exact size + **8** one size up (plan a try-on)". Women vs men.
-- "Not checked: inseam" beside the headline when there are unrecognized measurements.
+- "Not checked: sleeve" beside the headline when there are unrecognized measurements.
 - Who's left out: not ordered (with the add-next alternatives) and outside the chart (by reason, with a women vs men bar for each reason).
 - Confidence notes (§5.6), including "Uses measured dimensions only" when no predicted dims were used.
 - The model validation card from `data/model_metrics.json`: chest MAE 2.54 cm, R² 0.90, held-out on Army data.

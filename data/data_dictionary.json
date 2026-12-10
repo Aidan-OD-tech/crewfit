@@ -15,6 +15,7 @@
   "thigh": "cm, predicted",
   "hand_len": "cm, predicted",
   "hand_br": "cm, predicted",
+  "inseam": "cm, predicted; body inseam = ANSUR crotchheight minus lateralmalleolusheight (crotch to ankle bone)",
   "outside_body_range": "1 = stature, weight, waist or hip outside the ANSUR range for that sex",
   "outside_age_range": "1 = age 59-65 (ANSUR max is 58)",
   "extrapolated": "1 = either of the above; prediction not validated"

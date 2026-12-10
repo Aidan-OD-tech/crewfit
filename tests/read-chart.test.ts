@@ -5,7 +5,7 @@ import { readChart } from "@/lib/llm/read-chart";
 
 // Offline tests of the parse → normalize → validate → repair-once flow, with a fake model.
 
-const DIMS_NULL = { chest: null, waist: null, hip: null, thigh: null, stature: null, weight: null };
+const DIMS_NULL = { chest: null, waist: null, hip: null, thigh: null, inseam: null, stature: null, weight: null };
 
 function wire(over: Partial<WireChart> = {}): WireChart {
   return {

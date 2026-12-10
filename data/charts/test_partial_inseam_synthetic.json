@@ -71,6 +71,36 @@
         58,
         60
       ]
+    ],
+    "inseam": [
+      [
+        30,
+        30
+      ],
+      [
+        30,
+        31
+      ],
+      [
+        31,
+        31
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        32
+      ]
     ]
   },
   "lengths_height_in": {
@@ -91,8 +121,6 @@
     "between sizes: buy the larger size",
     "size to the largest part of the body"
   ],
-  "source": "synthetic: carhartt_mens_coverall.json with an added unsupported measurement",
-  "unrecognized": [
-    "inseam"
-  ]
+  "source": "synthetic: carhartt_mens_coverall.json with an added inseam column (inseam is a supported, predicted dim since 2026-12-10)",
+  "unrecognized": []
 }

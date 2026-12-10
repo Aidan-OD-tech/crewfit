@@ -99,6 +99,7 @@ export const DIM_LABELS: Record<string, string> = {
   waist: "Waist",
   hip: "Hip",
   thigh: "Thigh",
+  inseam: "Inseam",
   stature: "Height",
   weight: "Weight",
 };

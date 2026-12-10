@@ -7,7 +7,7 @@
     "age_max": 55,
     "max_skus": 5
   },
-  "chart": "TEST ONLY: men's coverall chart plus an inseam column",
+  "chart": "TEST ONLY: men's coverall chart plus a sleeve column",
   "order": [
     {
       "sku": "L · Short",
@@ -100,13 +100,13 @@
     "pct_crew_outside_army_range": 8.3,
     "simulated_people": 2598,
     "not_checked": [
-      "inseam"
+      "sleeve"
     ],
     "order_method": "exhaustive",
     "note": "Crew is simulated from national data, not measured. Real crews vary."
   },
   "warnings": [
-    "not checked: inseam"
+    "not checked: sleeve"
   ],
   "facts": {
     "headcount": "35",
@@ -133,6 +133,6 @@
     "tallest_length_ends": "6'3\"",
     "smallest_size": "S",
     "largest_size": "4XL",
-    "not_checked": "inseam"
+    "not_checked": "sleeve"
   }
 }

@@ -4,6 +4,24 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Inseam prediction (2026-12-10)
+**Why**
+- Demo day next step: charts that size by inseam (Dickies-style) showed "Not checked: inseam". Spec change requested by Aidan ("add inseam").
+
+**Done**
+- Bridge (`notebooks/01_data_bridge.ipynb`): new target `inseam` = ANSUR `crotchheight` − `lateralmalleolusheight` (crotch to ankle bone, how charts measure a body inseam), same ridge model and predictors. Re-ran the notebook locally: every existing column of `bridged_adults.csv`, `heldout_residuals.csv` and the old metrics reproduce exactly; only the inseam column and rows are new. Held-out: MAE 1.89 cm, R² 0.79 (women 1.85, men 1.91). New `gear_ranking` row "Work pants / bibs" (1-inch steps): 71.5% joint within half a step. Weighted mean inseam: women 27.9 in, men 30.2 in.
+- Engine (Python + TS): `inseam` is a supported, predicted dim; plausible range 20–40 in. Parser prompt: inseam goes in `dims` only when it's one value or range per size; inseam sold as separate length choices (30/32/34) goes to `unrecognized` as "inseam (length options)".
+- Fixtures: `test_partial_inseam_synthetic.json` now has inseam in `dims`; crew 10 renamed `10_mens_chart_with_inseam` (19.7% covered; women mostly smaller than the smallest inseam). The "not checked" case moved to a new sleeve chart (`test_partial_sleeve_synthetic`, crew 18). Other expected files unchanged. Validation card lists inseam. Spec §3–§5, data README and build plan updated. Lint, typecheck, tests pass (100 passed, 9 skipped without a key).
+
+**Next**
+- With a real key: run `tests/parse.test.ts` (inseam text → inseam in dims; sleeve text → sleeve unrecognized).
+
+**Open issues**
+- An inseam outside the chart reads as "smaller/larger than the smallest/largest size", and the next step then asks for a smaller/larger *size*, not a shorter/longer inseam.
+- Inseam as length options (waist × inseam pant charts) isn't supported; it's reported as not checked.
+
+---
+
 ## Demo day snapshot (2026-12-10)
 - Tag `v1-demo-day` and branch `demo-day` both point at `a14ca30` (last commit before demo day, 2026-12-02). Main since then only changed the README and notebook titles. Use it for before-and-after screenshots: `git checkout v1-demo-day && npm run dev`. Don't commit to the `demo-day` branch.
 - Research on the next PPE type (Claude Doc "CrewFit: which PPE to add next"): hi-vis vests now; work pants and bibs next (needs an inseam target in the bridge); harnesses dropped (adjustable, mostly one universal size); gloves, respirators, boots and hard hats out of scope. Men's + women's charts in one order and roster input stay parked for after.
