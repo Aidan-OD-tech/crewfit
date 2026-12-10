@@ -19,7 +19,7 @@ const MAX_CHART_CHARS = 20_000;
 type View =
   | { kind: "empty" }
   | { kind: "running" }
-  | { kind: "response"; res: PlanResponse }
+  | { kind: "response"; res: PlanResponse; id: number }
   | { kind: "network_error"; message: string };
 
 export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, "mixed">, string> }) {
@@ -67,7 +67,7 @@ export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, 
         throw new Error(`the server answered ${r.status} without a result`);
       }
       if (ctrl.signal.aborted) return;
-      setView({ kind: "response", res });
+      setView({ kind: "response", res, id: Date.now() });
     } catch (err) {
       if (ctrl.signal.aborted) return;
       console.error(err);
@@ -139,7 +139,7 @@ export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, 
           </div>
         )}
         {view.kind === "network_error" && <ErrorCard message={view.message} onRetry={retry} />}
-        {view.kind === "response" && <Response res={view.res} onRetry={retry} />}
+        {view.kind === "response" && <Response key={view.id} res={view.res} onRetry={retry} />}
       </div>
     </div>
   );

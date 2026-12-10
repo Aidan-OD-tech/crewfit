@@ -30,6 +30,8 @@ export function chooseOrder(
   sized: SizedPeople | SizedPeople[],
   maxSkus: number,
   exhaustiveLimit = EXHAUSTIVE_LIMIT,
+  /** score this exact set of SKUs instead of searching (the buyer edited the order); unknown SKUs are ignored */
+  fixed?: string[],
 ): OrderChoice {
   // several tables = a mixed order (one per chart, SKUs already prefixed with the chart label):
   // a person is exact if their own SKU on ANY chart is ordered, else one size up on any chart
@@ -98,7 +100,9 @@ export function chooseOrder(
   const k = Math.min(maxSkus, cands.length);
   const method: OrderMethod = comb(cands.length, k) <= exhaustiveLimit ? "exhaustive" : "greedy";
   let best: number[] = [];
-  if (method === "exhaustive") {
+  if (fixed) {
+    best = [...new Set(fixed)].filter((sku) => idx.has(sku)).map((sku) => idx.get(sku)!);
+  } else if (method === "exhaustive") {
     // combinations in lexicographic order; keep the first maximum (sorted order wins ties)
     const c = Array.from({ length: k }, (_, j) => j);
     let bestScore: Score | null = null;

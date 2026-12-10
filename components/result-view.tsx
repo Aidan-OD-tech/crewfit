@@ -1,4 +1,7 @@
-import { CircleAlert } from "lucide-react";
+"use client";
+
+import { CircleAlert, Loader2, RotateCcw } from "lucide-react";
+import { useRef, useState } from "react";
 import { ConfidenceCard } from "@/components/confidence-card";
 import { CopyOrder } from "@/components/copy-order";
 import { CoverageBars } from "@/components/coverage-bars";
@@ -6,20 +9,94 @@ import { Disclosure } from "@/components/disclosure";
 import { LeftOutPanel } from "@/components/left-out-panel";
 import { OrderTable } from "@/components/order-table";
 import { WorkTrace } from "@/components/work-trace";
+import { Button } from "@/components/ui/button";
+import type { OkResult } from "@/lib/engine/types";
 import { nextStepText } from "@/lib/llm/fill";
 import type { PlanResponse } from "@/lib/pipeline";
+import type { RescoreResponse } from "@/lib/rescore";
+import {
+  effectiveOrder,
+  isEdited,
+  keepOverrides,
+  skusOf,
+  stepQty,
+  withSku,
+  withoutSku,
+  type QtyOverrides,
+} from "@/lib/ui/edit-order";
 
 type Ok = Extract<PlanResponse, { status: "ok" }>;
 
 /** The result, top to bottom: headline + the order (with copy buttons), who's left out (with the next step), then "How this was worked out" (women vs men bars, summary, confidence, trace). */
 export function ResultView({ res }: { res: Ok }) {
-  const r = res.result;
+  const reco = res.result;
+  // the order the buyer is looking at: CrewFit's pick until they add or remove a size
+  const [cur, setCur] = useState<{ result: OkResult; oneUp: Record<string, number> }>({
+    result: reco,
+    oneUp: res.order_one_size_up ?? {},
+  });
+  const [overrides, setOverrides] = useState<QtyOverrides>({});
+  const [busy, setBusy] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+  const abort = useRef<AbortController | null>(null);
+
+  const r = cur.result;
   const f = r.facts;
+  const lines = effectiveOrder(r, overrides);
+  const edited = isEdited(reco, r, overrides);
+  const setChanged = skusOf(reco).sort().join() !== skusOf(r).sort().join();
   const noOrder = r.order.length === 0 || r.covered_expected < 1;
   const step = nextStepText(r);
   const charts = res.charts ?? [res.chart];
   const dims = charts.flatMap((c) => [...Object.keys(c.dims), ...(c.lengths_height_in ? ["stature"] : [])]);
   const dimsUnique = [...new Set(dims)];
+
+  /** Score a different set of sizes on the same crew and charts (engine only, no LLM). */
+  async function rescore(skus: string[]) {
+    abort.current?.abort();
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    setBusy(true);
+    setEditError(null);
+    try {
+      const resp = await fetch("/api/rescore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ crew: reco.crew, charts, skus }),
+        signal: ctrl.signal,
+      });
+      const out = (await resp.json()) as RescoreResponse;
+      if (ctrl.signal.aborted) return;
+      if (out.status !== "ok") throw new Error(out.errors.join("; "));
+      setCur({ result: out.result, oneUp: out.order_one_size_up });
+      setOverrides((o) => keepOverrides(out.result, o));
+    } catch (err) {
+      if (ctrl.signal.aborted) return;
+      console.error(err);
+      setEditError("Couldn't update the numbers. Try again, or reset to the recommended order.");
+    } finally {
+      if (!ctrl.signal.aborted) setBusy(false);
+    }
+  }
+
+  const addSku = (sku: string) => void rescore(withSku(skusOf(r), sku));
+  const removeSku = (sku: string) => void rescore(withoutSku(skusOf(r), sku));
+  const changeQty = (sku: string, delta: number) => {
+    const now = lines.find((l) => l.sku === sku)?.quantity ?? 1;
+    const base = r.order.find((o) => o.sku === sku)?.quantity;
+    const next = stepQty(now, delta);
+    setOverrides((o) => {
+      const rest = Object.fromEntries(Object.entries(o).filter(([s]) => s !== sku));
+      return next === base ? rest : { ...rest, [sku]: next };
+    });
+  };
+  function reset() {
+    abort.current?.abort();
+    setBusy(false);
+    setEditError(null);
+    setCur({ result: reco, oneUp: res.order_one_size_up ?? {} });
+    setOverrides({});
+  }
 
   return (
     <div className="flex flex-col gap-8">
@@ -38,7 +115,7 @@ export function ResultView({ res }: { res: Ok }) {
           ) : (
             <div className="flex flex-col gap-1">
               <h2 id="headline" className="font-display text-2xl leading-tight font-bold sm:text-4xl">
-                This order fits about{" "}
+                {setChanged ? "Your edited order fits about" : "This order fits about"}{" "}
                 <span className="tabular-nums">
                   {f.covered_people} of {f.headcount}
                 </span>{" "}
@@ -67,18 +144,61 @@ export function ResultView({ res }: { res: Ok }) {
           )}
         </div>
 
-        {!noOrder && (
-          <div className="flex flex-col gap-4">
+        {setChanged && (
+          <p className="-mt-4 text-sm text-muted-foreground">
+            CrewFit&apos;s recommended order fit about {reco.facts.covered_people} of {reco.facts.headcount} (
+            {reco.facts.exact_people} exact, {reco.facts.one_size_up_people} one size up).
+            {r.order.length > r.crew.max_skus &&
+              ` Yours stocks ${r.order.length} sizes, more than your limit of ${r.crew.max_skus}.`}
+          </p>
+        )}
+
+        <div className="flex flex-col gap-4" aria-busy={busy}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h3 id="order-h" className="font-display text-xl font-bold">
               What to order
             </h3>
-            <OrderTable r={r} oneSizeUp={res.order_one_size_up ?? {}} />
-            <CopyOrder r={r} />
+            {edited && (
+              <span className="rounded-sm bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground ring-1 ring-foreground/15 ring-inset">
+                Edited
+              </span>
+            )}
+            {busy && (
+              <span className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+                <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                Updating the numbers…
+              </span>
+            )}
+            {edited && (
+              <Button type="button" variant="outline" size="sm" className="ml-auto" onClick={reset}>
+                <RotateCcw aria-hidden />
+                Reset to recommended
+              </Button>
+            )}
           </div>
-        )}
+          <p className="text-sm text-muted-foreground">
+            Add or remove sizes to see who that covers. Changing a quantity only adds or drops spare units.
+          </p>
+          {editError && (
+            <p className="text-sm text-destructive" role="alert">
+              {editError}
+            </p>
+          )}
+          {r.order.length > 0 && (
+            <OrderTable
+              r={r}
+              lines={lines}
+              oneSizeUp={cur.oneUp}
+              disabled={busy}
+              onQty={changeQty}
+              onRemove={removeSku}
+            />
+          )}
+          {r.order.length > 0 && <CopyOrder r={r} order={lines} />}
+        </div>
       </section>
 
-      <LeftOutPanel r={r} nextStep={step} />
+      <LeftOutPanel r={r} nextStep={step} onAdd={addSku} disabled={busy} />
 
       {/* Everything behind the numbers, for anyone who wants to check the work. */}
       <section id="how-worked-out" aria-label="How this was worked out" className="scroll-mt-6">
@@ -90,6 +210,9 @@ export function ResultView({ res }: { res: Ok }) {
             </div>
             <div className="flex flex-col gap-2">
               <h4 className="text-sm font-semibold">Summary</h4>
+              {setChanged && (
+                <p className="text-xs text-muted-foreground">This summary describes CrewFit&apos;s recommended order, not your edits.</p>
+              )}
               <p className="max-w-prose text-sm leading-relaxed">{res.explanation}</p>
             </div>
             <ConfidenceCard r={r} dims={dimsUnique} />
