@@ -4,6 +4,12 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Demo day snapshot (2026-12-10)
+- Tag `v1-demo-day` and branch `demo-day` both point at `a14ca30` (last commit before demo day, 2026-12-02). Main since then only changed the README and notebook titles. Use it for before-and-after screenshots: `git checkout v1-demo-day && npm run dev`. Don't commit to the `demo-day` branch.
+- Research on the next PPE type (Claude Doc "CrewFit: which PPE to add next"): hi-vis vests now; work pants and bibs next (needs an inseam target in the bridge); harnesses dropped (adjustable, mostly one universal size); gloves, respirators, boots and hard hats out of scope. Men's + women's charts in one order and roster input stay parked for after.
+
+---
+
 ## Hi-vis vest example (2026-12-10)
 **Why**
 - Research after demo day: vests are the clearest second PPE type. They size on body chest only, the model's most reliable prediction (`gear_ranking`: 94.9% within half a step), and need no engine change. Approved by Aidan; CLAUDE.md rule 9 now allows coveralls and hi-vis vests.
