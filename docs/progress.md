@@ -4,6 +4,20 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Editable order (2026-12-10)
+**Why**
+- Aidan's request: let the buyer treat the recommendation as a starting point (add a suggested size, change or remove lines, reset).
+
+**Done**
+- Each order line has −/+ (spare units only; doesn't change who is covered) and × (remove; disabled on the last line). The "If you added…" suggestions have Add buttons. "Reset to recommended" restores CrewFit's pick exactly; an edited order is tagged and shows the recommended numbers beside it, with a note when it stocks more SKUs than the limit. The written summary is labelled as describing the recommended order.
+- Adding or removing a size calls `/api/rescore` (engine only, no LLM): `chooseOrder` takes an optional fixed SKU list instead of searching; `lib/rescore.ts` re-validates the charts sent back from the browser. The default search path is unchanged, so the Python reference and fixtures are unaffected (the reference has no fixed-SKU mode). Copy text follows the edited lines.
+- Independent check with a real key: 125/125 tests. Recommended numbers unchanged (19, 30, 20 of 35). Men's coverall: add M · Short → 20, then remove XL · Short → 17, then reset → 19 with the original lines. Mixed order: add Men's 3XL · Short → 23, remove Women's 2XL → 20, reset exact. No sideways scroll at 375 px.
+
+**Open issues**
+- The "left out" breakdown and next step follow the edited order, but the LLM summary stays on the recommended one (labelled as such).
+
+---
+
 ## UX pass: single column, copyable order, workwear look (2026-12-10)
 **Why**
 - Aidan's feedback after demo day: the result was dense, scrolled sideways, didn't say what to do next, and looked generic.
