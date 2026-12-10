@@ -10,14 +10,14 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 **Done**
 - Reference + TS engine: `run()` / `runEngine()` take one chart or a list of two. Each chart is validated on its own (a rejection carries `chart_index`). Everyone is sized on both; SKUs get a chart label ("Women's M", "Men's 3XL · Short"); `choose_order` / `chooseOrder` take a list of sized tables (exact if the own SKU on any chart is ordered, else one size up on any chart); outside every chart → the shared reason or "outside both charts"; facts name both charts' end sizes. One-chart results are unchanged: all 18 earlier expected files regenerate byte-identical.
-- Fixtures 19 (demo crew, men's + women's, 5 SKUs) and 20 (40 men, 3 SKUs). Fixture 19: about 26.9 of 35 covered (22.7 exact, 4.2 one size up) vs 19.3 on the men's chart alone and 22.4 on the women's; order Men's 3XL · Short 3, Men's 3XL · Regular 2, Women's L 6, Women's XL 8, Women's 2XL 8. Exhaustive search over 26 candidates takes ~5 s in TS, so the engine fixture tests allow 30 s.
+- Fixtures 19 (demo crew, men's + women's, 5 SKUs) and 20 (40 men, 3 SKUs). Who is offered which chart (Aidan's decision): a women's chart goes to women only; men's, unisex and unlabeled charts to everyone. Fixture 19: about 20.1 of 35 covered (14.9 exact, 5.1 one size up) vs 19.3 on the men's chart alone; order Men's M · Short 3, Men's L · Regular 4, Men's 2XL · Regular 3, Women's XL 6, Women's 2XL 4. (Measurements-only sizing gave 26.9, but mostly by putting men in women's sizes.) Fixture 20 (all men) now orders men's sizes only. Exhaustive search over 26 candidates takes ~5 s in TS, so the engine fixture tests allow 30 s.
 - Pipeline and API: `chart_texts` (two texts) or `chart_text`; both charts are read in parallel, stage details are prefixed "Chart 1:" / "Chart 2:", the response adds `charts`. UI: "+ Add a second chart" textarea, **Try men's + women's** example, "Chart 2: …" on rejections, both parsed charts in the trace. Two pipeline tests (fake parser): fixture 19 end to end, and a rejected second chart reports `chart_index` 1. Suite 104 passed, 9 skipped without a key; lint and typecheck pass.
 
 **Next**
 - With a real key: click **Try men's + women's** and check the order and timing live, then deploy.
 
 **Open issues**
-- Sizing is by measurements only, so fixture 20 (all men) orders mostly Women's XL and 2XL: the women's chart has no length limit, so short men fit it. A real buyer may want each sex offered only its own cut (or women offered both). Decide before the final.
+- The women-only rule keys off the chart label ("Women's" from the chart name). A women's chart whose name doesn't say so is offered to everyone.
 - The LLM summary isn't told the order mixes two charts; the SKU labels carry it.
 - "Outside both charts" has no supplier question, so the Next step box falls back to the extra-SKU suggestion for those people.
 

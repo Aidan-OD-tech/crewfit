@@ -78,7 +78,7 @@ export function ChartInput({
             </Button>
           </div>
           <p id="chart-2-help" className="text-xs text-muted-foreground">
-            Everyone is sized on both charts, and the order can mix SKUs from each, by measurements only.
+            The order can mix SKUs from both charts. Women can be sized on either; a women&apos;s chart is offered to women only.
           </p>
           <Textarea
             id="chart_text_2"

@@ -346,10 +346,17 @@ def run(crew, chart, pop=None):
     pop = load_population() if pop is None else pop
     people = simulate_crew(pop, crew)
     tables = [size_people(people, c) for c in charts]
+    # who may be offered each chart: a women's cut goes to women only; men's, unisex and
+    # unlabeled charts go to everyone (women often wear men's cuts; men rarely wear women's)
+    offered = [np.ones(len(people), bool) for _ in tables]
     if mixed:
-        for t, lab in zip(tables, labels):
+        for k, (t, lab) in enumerate(zip(tables, labels)):
             for col in ("sku", "sku_up"):
                 t[col] = np.where(t[col] != "", lab + " " + t[col], "")
+            if lab == "Women's":
+                offered[k] = (people.female == 1).values
+                t.loc[~offered[k], "fits_chart"] = False
+                t.loc[~offered[k], ["sku", "sku_up"]] = ""
     chosen, next_best, assigned, exact, upok, method = choose_order(
         people, tables if mixed else tables[0], crew["max_skus"])
     n = crew["headcount"]
@@ -384,9 +391,12 @@ def run(crew, chart, pop=None):
     fits = np.logical_or.reduce([t.fits_chart.values for t in tables])
     outside_chart = ~fits
     not_ordered = fits & ~covered
-    reasons_arr = tables[0].reason_outside_chart.values.copy()
-    for t in tables[1:]:   # outside every chart: the shared reason, or "outside both charts"
-        reasons_arr = np.where(reasons_arr == t.reason_outside_chart.values, reasons_arr, OUTSIDE_BOTH)
+    # outside every chart offered to them: the shared reason, or "outside both charts"
+    reasons_arr = np.full(len(people), None, dtype=object)
+    for t, off in zip(tables, offered):
+        r = t.reason_outside_chart.values
+        reasons_arr = np.where(~off, reasons_arr, np.where(
+            pd.isna(reasons_arr), r, np.where(reasons_arr == r, reasons_arr, OUTSIDE_BOTH)))
     # loose somewhere: on the chart the person's ordered SKU comes from
     loose = np.zeros(len(people), bool)
     for t in tables:

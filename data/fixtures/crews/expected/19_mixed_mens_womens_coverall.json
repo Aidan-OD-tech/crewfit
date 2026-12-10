@@ -10,70 +10,72 @@
   "chart": "Carhartt men's coverall + Carhartt women's coverall",
   "order": [
     {
-      "sku": "Men's 3XL · Short",
+      "sku": "Men's M · Short",
       "quantity": 3
     },
     {
-      "sku": "Men's 3XL · Regular",
-      "quantity": 2
+      "sku": "Men's L · Regular",
+      "quantity": 4
     },
     {
-      "sku": "Women's L",
-      "quantity": 6
+      "sku": "Men's 2XL · Regular",
+      "quantity": 3
     },
     {
       "sku": "Women's XL",
-      "quantity": 8
+      "quantity": 6
     },
     {
       "sku": "Women's 2XL",
-      "quantity": 8
+      "quantity": 4
     }
   ],
-  "units_ordered": 27,
-  "covered_expected": 26.9,
-  "covered_exact_expected": 22.7,
-  "covered_one_size_up_expected": 4.2,
-  "covered_but_loose_somewhere_expected": 12.3,
+  "units_ordered": 20,
+  "covered_expected": 20.1,
+  "covered_exact_expected": 14.9,
+  "covered_one_size_up_expected": 5.1,
+  "covered_but_loose_somewhere_expected": 5.3,
   "covered_pct": {
-    "all": 77.0,
-    "women": 77.0,
-    "men": 77.0
+    "all": 57.4,
+    "women": 66.8,
+    "men": 43.3
   },
   "covered_exact_pct": {
-    "all": 64.9,
-    "women": 64.5,
-    "men": 65.5
+    "all": 42.7,
+    "women": 54.6,
+    "men": 24.8
   },
   "outside_order": {
-    "fits_chart_but_size_not_ordered": 3.6,
+    "fits_chart_but_size_not_ordered": 10.1,
     "add_next": [
       {
-        "sku": "Men's M · Short",
-        "adds_covered_expected": 0.9,
-        "adds_exact_expected": 1.4
+        "sku": "Men's 3XL · Short",
+        "adds_covered_expected": 2.7,
+        "adds_exact_expected": 1.2
       },
       {
-        "sku": "Women's M",
-        "adds_covered_expected": 0.2,
-        "adds_exact_expected": 1.6
+        "sku": "Men's 2XL · Short",
+        "adds_covered_expected": 2.1,
+        "adds_exact_expected": 1.5
       },
       {
-        "sku": "Men's 3XL · Tall",
-        "adds_covered_expected": 1.0,
-        "adds_exact_expected": 0.4
+        "sku": "Men's XL · Tall",
+        "adds_covered_expected": 1.7,
+        "adds_exact_expected": 0.8
       }
     ],
-    "outside_chart_expected": 4.4,
+    "outside_chart_expected": 4.8,
     "outside_chart_by_reason": {
-      "outside both charts": 2.2,
+      "outside both charts": 2.0,
       "larger than the largest size": 1.3,
-      "smaller than the smallest size": 0.9
+      "smaller than the smallest size": 0.9,
+      "taller than the tallest length": 0.3,
+      "shorter than the shortest length": 0.3
     },
     "outside_chart_by_reason_and_sex": {
       "outside both charts": {
         "women": 2.0,
-        "men": 0.2
+        "men": 0.0
       },
       "larger than the largest size": {
         "women": 0.7,
@@ -82,11 +84,19 @@
       "smaller than the smallest size": {
         "women": 0.6,
         "men": 0.3
+      },
+      "taller than the tallest length": {
+        "women": 0.0,
+        "men": 0.3
+      },
+      "shorter than the shortest length": {
+        "women": 0.0,
+        "men": 0.3
       }
     },
     "outside_chart_pct": {
       "women": 16.1,
-      "men": 7.6
+      "men": 10.4
     }
   },
   "confidence": {
@@ -113,22 +123,22 @@
   ],
   "facts": {
     "headcount": "35",
-    "order_skus": "3 × Men's 3XL · Short, 2 × Men's 3XL · Regular, 6 × Women's L, 8 × Women's XL, 8 × Women's 2XL",
-    "units_ordered": "27",
-    "covered_people": "27",
-    "covered_pct": "77%",
-    "exact_people": "23",
-    "one_size_up_people": "4",
-    "not_ordered_people": "4",
-    "outside_chart_people": "4",
-    "covered_pct_women": "77%",
+    "order_skus": "3 × Men's M · Short, 4 × Men's L · Regular, 3 × Men's 2XL · Regular, 6 × Women's XL, 4 × Women's 2XL",
+    "units_ordered": "20",
+    "covered_people": "20",
+    "covered_pct": "57%",
+    "exact_people": "15",
+    "one_size_up_people": "5",
+    "not_ordered_people": "10",
+    "outside_chart_people": "5",
+    "covered_pct_women": "67%",
     "outside_chart_pct_women": "16%",
-    "covered_pct_men": "77%",
-    "outside_chart_pct_men": "8%",
+    "covered_pct_men": "43%",
+    "outside_chart_pct_men": "10%",
     "top_outside_reason": "outside both charts",
     "top_outside_reason_people": "2",
-    "best_add_sku": "Men's M · Short",
-    "best_add_covered_people": "1",
+    "best_add_sku": "Men's 3XL · Short",
+    "best_add_covered_people": "3",
     "best_add_exact_people": "1",
     "smallest_size": "Men's S / Women's XS",
     "largest_size": "Men's 4XL / Women's 2XL",

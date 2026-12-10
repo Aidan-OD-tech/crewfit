@@ -46,15 +46,32 @@ export function chartLabels(charts: Chart[]): string[] | null {
   return new Set(labels).size < labels.length ? charts.map((_, i) => `Chart ${i + 1}`) : labels;
 }
 
-/** Size everyone on each chart; in a mixed order, prefix every SKU with its chart's label. */
+/**
+ * Who may be offered each chart in a mixed order: a women's cut goes to women only; men's,
+ * unisex and unlabeled charts go to everyone (women often wear men's cuts; men rarely wear
+ * women's). 1 = offered.
+ */
+export function offeredMasks(people: SimulatedCrew, charts: Chart[]): Uint8Array[] {
+  const labels = chartLabels(charts);
+  return charts.map((_, k) =>
+    labels && labels[k] === "Women's" ? Uint8Array.from(people.female) : new Uint8Array(people.n).fill(1),
+  );
+}
+
+/**
+ * Size everyone on each chart; in a mixed order, prefix every SKU with its chart's label, and
+ * a chart not offered to someone (offeredMasks) doesn't fit them.
+ */
 export function sizeOnCharts(people: SimulatedCrew, charts: NormalizedChart[]): SizedPeople[] {
   const labels = chartLabels(charts);
+  const offered = offeredMasks(people, charts);
   return charts.map((c, k) => {
     const t = sizePeople(people, c);
     if (labels) {
       const pre = (s: string) => (s === "" ? "" : `${labels[k]} ${s}`);
-      t.sku = t.sku.map(pre);
-      t.skuUp = t.skuUp.map(pre);
+      t.sku = t.sku.map((s, i) => (offered[k][i] ? pre(s) : ""));
+      t.skuUp = t.skuUp.map((s, i) => (offered[k][i] ? pre(s) : ""));
+      t.fitsChart = t.fitsChart.map((x, i) => (offered[k][i] ? x : 0));
     }
     return t;
   });
@@ -172,8 +189,17 @@ export function buildSummary(
   const fits = Uint8Array.from({ length: N }, (_, i) => (tables.some((t) => t.fitsChart[i]) ? 1 : 0));
   const outsideChart = not(fits);
   const notOrdered = and(fits, not(covered));
-  // outside every chart: the shared reason, or "outside both charts" when the charts disagree
-  const reason = tables[0].reason.map((r, i) => (tables.every((t) => t.reason[i] === r) ? r : OUTSIDE_BOTH));
+  // outside every chart offered to them: the shared reason, or "outside both charts" when they disagree
+  const offered = offeredMasks(people, charts);
+  const reason = Array.from({ length: N }, (_, i) => {
+    let r: string | null = null;
+    for (let k = 0; k < tables.length; k++) {
+      if (!offered[k][i]) continue;
+      const rk = tables[k].reason[i];
+      r = r === null ? rk : r === rk ? r : OUTSIDE_BOTH;
+    }
+    return r ?? "";
+  });
   // loose somewhere: on the chart the person's ordered SKU comes from
   const loose = Uint8Array.from({ length: N }, (_, i) =>
     assigned[i] !== "" && tables.some((t) => t.looseSomewhere[i] && (t.sku[i] === assigned[i] || t.skuUp[i] === assigned[i]))
