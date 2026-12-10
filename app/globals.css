@@ -25,6 +25,12 @@
   --color-status-error: var(--color-error);
   --color-status-covered-soft: var(--color-covered-soft);
   --color-track: var(--color-track);
+  --color-ink-2: var(--color-text-2);
+  --color-input-line: var(--color-input-border);
+  --color-primary-active: var(--color-accent-active);
+  --color-status-warning-soft: var(--color-warning-soft);
+  --color-status-warning-line: var(--color-warning-line);
+  --color-men-bar: var(--color-men);
   --color-primary-hover: var(--color-accent-hover);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -73,7 +79,7 @@
   --accent-foreground: var(--color-text);
   --destructive: var(--color-error);
   --border: var(--color-border);
-  --input: var(--color-border);
+  --input: var(--color-input-border);
   --ring: var(--color-focus);
   --chart-1: var(--color-covered);
   --chart-2: var(--color-covered-up);
@@ -108,10 +114,52 @@
   letter-spacing: -0.01em;
 }
 
-/* The reflective band: hi-vis yellow with two silver lines, as on a safety vest */
+/* The reflective band, as ANSI Class 2 tape: yellow / silver / yellow, then a navy hairline */
 @utility hivis-band {
-  background:
-    linear-gradient(var(--color-reflect), var(--color-reflect)) 0 30% / 100% 3px no-repeat,
-    linear-gradient(var(--color-reflect), var(--color-reflect)) 0 70% / 100% 3px no-repeat,
-    var(--color-accent);
+  height: 13px;
+  border-bottom: 1px solid var(--color-text);
+  background: linear-gradient(
+    var(--color-accent) 0 4px,
+    var(--color-reflect) 4px 8px,
+    var(--color-accent) 8px 12px
+  );
+}
+
+/* the one focus style: navy edge + hi-vis ring */
+@utility focus-hivis {
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-text);
+    box-shadow: 0 0 0 2px var(--color-accent), 0 0 0 3px var(--color-text);
+  }
+}
+
+/* mechanical motion: short, no springs; off for reduced motion */
+@utility ease-tool {
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-duration: 150ms;
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-result-in {
+  animation: result-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

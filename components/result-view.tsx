@@ -37,6 +37,8 @@ export function ResultView({ res }: { res: Ok }) {
   });
   const [overrides, setOverrides] = useState<QtyOverrides>({});
   const [busy, setBusy] = useState(false);
+  /** the suggested SKU being added, for its "Adding…" state */
+  const [pending, setPending] = useState<string | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
 
@@ -75,11 +77,17 @@ export function ResultView({ res }: { res: Ok }) {
       console.error(err);
       setEditError("Couldn't update the numbers. Try again, or reset to the recommended order.");
     } finally {
-      if (!ctrl.signal.aborted) setBusy(false);
+      if (!ctrl.signal.aborted) {
+        setBusy(false);
+        setPending(null);
+      }
     }
   }
 
-  const addSku = (sku: string) => void rescore(withSku(skusOf(r), sku));
+  const addSku = (sku: string) => {
+    setPending(sku);
+    void rescore(withSku(skusOf(r), sku));
+  };
   const removeSku = (sku: string) => void rescore(withoutSku(skusOf(r), sku));
   const changeQty = (sku: string, delta: number) => {
     const now = lines.find((l) => l.sku === sku)?.quantity ?? 1;
@@ -93,41 +101,42 @@ export function ResultView({ res }: { res: Ok }) {
   function reset() {
     abort.current?.abort();
     setBusy(false);
+    setPending(null);
     setEditError(null);
     setCur({ result: reco, oneUp: res.order_one_size_up ?? {} });
     setOverrides({});
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="animate-result-in flex flex-col gap-6">
       {/* What a buyer needs: how many it fits, the order, and a way to send it. */}
-      <section aria-labelledby="headline" className="flex flex-col gap-8 rounded-md border border-t-4 border-t-foreground bg-card p-5 sm:p-8">
+      <section aria-labelledby="headline" className="flex flex-col gap-7 border border-t-4 border-t-foreground bg-card p-5 sm:p-7">
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs font-medium tracking-[0.04em] text-muted-foreground uppercase">
             {r.chart}, for {r.crew.headcount} people ({r.crew.pct_women}% women, ages {r.crew.age_min}–{r.crew.age_max}),
             up to {r.crew.max_skus} SKUs
           </p>
           {noOrder ? (
-            <h2 id="headline" className="font-display flex items-start gap-2 text-2xl font-bold">
+            <h2 id="headline" className="font-display flex items-start gap-2 text-[26px] leading-[1.12] font-black tracking-[-0.025em]">
               <CircleAlert className="mt-1 size-5 shrink-0 text-status-warning" aria-hidden />
               This chart fits almost no one in this crew.
             </h2>
           ) : (
-            <div className="flex flex-col gap-1">
-              <h2 id="headline" className="font-display text-2xl leading-tight font-bold sm:text-4xl">
+            <div className="flex flex-col gap-3">
+              <h2 id="headline" className="font-display text-[26px] leading-[1.12] font-black tracking-[-0.025em] sm:text-[34px]">
                 {setChanged ? "Your edited order fits about" : "This order fits about"}{" "}
                 <span className="tabular-nums">
                   {f.covered_people} of {f.headcount}
                 </span>{" "}
                 people ({f.covered_pct})
               </h2>
-              <p className="mt-2 text-lg">
-                <span className="font-semibold text-status-covered tabular-nums">{f.exact_people}</span> in their exact
+              <p className="border-l-[3px] border-l-status-covered bg-secondary px-3.5 py-2.5 text-sm text-ink-2">
+                <span className="font-extrabold text-status-covered tabular-nums">{f.exact_people}</span> in their exact
                 size
                 {f.one_size_up_people !== "0" ? (
                   <>
                     {" "}
-                    and <span className="font-semibold tabular-nums">{f.one_size_up_people}</span> one size up{" "}
+                    and <span className="font-extrabold text-foreground tabular-nums">{f.one_size_up_people}</span> one size up{" "}
                     <span className="text-muted-foreground">(plan a try-on)</span>
                   </>
                 ) : (
@@ -145,7 +154,7 @@ export function ResultView({ res }: { res: Ok }) {
         </div>
 
         {setChanged && (
-          <p className="-mt-4 text-sm text-muted-foreground">
+          <p className="-mt-4 text-xs leading-[1.45] text-muted-foreground">
             CrewFit&apos;s recommended order fit about {reco.facts.covered_people} of {reco.facts.headcount} (
             {reco.facts.exact_people} exact, {reco.facts.one_size_up_people} one size up).
             {r.order.length > r.crew.max_skus &&
@@ -155,11 +164,11 @@ export function ResultView({ res }: { res: Ok }) {
 
         <div className="flex flex-col gap-4" aria-busy={busy}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h3 id="order-h" className="font-display text-xl font-bold">
+            <h3 id="order-h" className="font-display text-[18px] leading-[1.25] font-extrabold tracking-[-0.015em] sm:text-[20px]">
               What to order
             </h3>
             {edited && (
-              <span className="rounded-sm bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground ring-1 ring-foreground/15 ring-inset">
+              <span className="border-[1.5px] border-foreground bg-primary px-1.5 py-px text-[11px] font-bold tracking-[0.04em] text-primary-foreground uppercase">
                 Edited
               </span>
             )}
@@ -170,13 +179,13 @@ export function ResultView({ res }: { res: Ok }) {
               </span>
             )}
             {edited && (
-              <Button type="button" variant="outline" size="sm" className="ml-auto" onClick={reset}>
+              <Button type="button" variant="outline" className="ml-auto min-h-10 px-3 sm:min-h-8" onClick={reset}>
                 <RotateCcw aria-hidden />
                 Reset to recommended
               </Button>
             )}
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs leading-[1.45] text-muted-foreground">
             Add or remove sizes to see who that covers. Changing a quantity only adds or drops spare units.
           </p>
           {editError && (
@@ -198,7 +207,7 @@ export function ResultView({ res }: { res: Ok }) {
         </div>
       </section>
 
-      <LeftOutPanel r={r} nextStep={step} onAdd={addSku} disabled={busy} />
+      <LeftOutPanel r={r} nextStep={step} onAdd={addSku} disabled={busy} pending={pending} />
 
       {/* Everything behind the numbers, for anyone who wants to check the work. */}
       <section id="how-worked-out" aria-label="How this was worked out" className="scroll-mt-6">

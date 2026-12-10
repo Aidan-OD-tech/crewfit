@@ -33,10 +33,10 @@ export function ChartInput({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="chart_text" className="font-display text-xl font-bold">
+        <Label htmlFor="chart_text" className="font-display text-[18px] leading-[1.25] font-extrabold tracking-[-0.015em] sm:text-[20px]">
           Vendor&apos;s size chart
         </Label>
-        <p id="chart-help" className="text-xs text-muted-foreground">
+        <p id="chart-help" className="text-xs leading-[1.45] text-muted-foreground">
           Copy the size table from the product page and paste it here. Use the chart of body measurements (chest, waist, height), not garment measurements. Inches or cm.
         </p>
       </div>
@@ -49,7 +49,7 @@ export function ChartInput({
         aria-describedby={tooLong ? "chart-err" : "chart-help"}
         aria-invalid={tooLong}
         spellCheck={false}
-        className="max-h-80 min-h-48 overflow-y-auto font-mono text-xs leading-relaxed"
+        className="max-h-80 min-h-48 overflow-y-auto font-mono text-[13px] leading-[1.55]"
       />
       {tooLong && (
         <p id="chart-err" className="text-xs text-destructive" role="alert">
@@ -89,7 +89,7 @@ export function ChartInput({
             aria-describedby={secondTooLong ? "chart-2-err" : "chart-2-help"}
             aria-invalid={secondTooLong}
             spellCheck={false}
-            className="max-h-60 min-h-32 overflow-y-auto font-mono text-xs leading-relaxed"
+            className="max-h-60 min-h-32 overflow-y-auto font-mono text-[13px] leading-[1.55]"
           />
           {secondTooLong && (
             <p id="chart-2-err" className="text-xs text-destructive" role="alert">
@@ -100,9 +100,14 @@ export function ChartInput({
       )}
       <div className="flex flex-wrap items-center gap-2">
         <ExampleButtons onExample={onExample} disabled={disabled} />
-        <Button type="button" variant="ghost" size="sm" onClick={onClear} disabled={disabled || (!value && !second)}>
+        <button
+          type="button"
+          onClick={onClear}
+          disabled={disabled || (!value && !second)}
+          className="focus-hivis min-h-9 px-2 py-1.5 text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground disabled:opacity-50"
+        >
           Clear
-        </Button>
+        </button>
       </div>
     </div>
   );

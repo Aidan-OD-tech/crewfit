@@ -6,7 +6,7 @@ const f = sample.facts;
 /** Before the first run: a sample of what the result looks like (the how-it-works steps are in the page header). */
 export function EmptyState() {
   return (
-    <figure className="flex flex-col gap-2 rounded-md border-2 border-dashed border-border bg-transparent p-5">
+    <figure className="flex flex-col gap-2 border-2 border-dashed border-border bg-transparent p-5">
         <figcaption className="text-xs font-medium text-muted-foreground">
           What you&apos;ll get (a sample from the example crew)
         </figcaption>

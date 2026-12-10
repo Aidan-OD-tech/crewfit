@@ -20,27 +20,27 @@ export function Disclosure({
   if (flat) {
     return (
       <Collapsible>
-        <CollapsibleTrigger className="group -mx-2 flex items-center gap-1.5 rounded-md px-2 py-1 text-left text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+        <CollapsibleTrigger className="group -mx-2 flex min-h-9 items-center gap-1.5 px-2 py-1 text-left text-[13px] font-semibold text-ink-2 transition-colors ease-tool outline-none hover:text-foreground focus-hivis">
           {title}
-          <ChevronDown className="size-4 shrink-0 transition-transform group-data-[panel-open]:rotate-180" aria-hidden />
+          <ChevronDown className="size-4 shrink-0 transition-transform duration-150 ease-tool group-data-[panel-open]:rotate-180" aria-hidden />
         </CollapsibleTrigger>
         <CollapsibleContent className="pt-2">{children}</CollapsibleContent>
       </Collapsible>
     );
   }
   return (
-    <Collapsible className="rounded-md border bg-card">
-      <CollapsibleTrigger className="group flex w-full items-center justify-between gap-3 rounded-lg px-5 py-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+    <Collapsible className="border bg-card transition-colors ease-tool hover:border-foreground has-[[data-panel-open]]:border-foreground">
+      <CollapsibleTrigger className="group flex min-h-14 w-full items-center justify-between gap-3 px-5 py-4 text-left outline-none focus-hivis sm:px-7">
         <span className="flex flex-col">
           <span className="font-display text-base font-bold">{title}</span>
-          {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+          {hint && <span className="text-xs leading-[1.45] text-muted-foreground">{hint}</span>}
         </span>
         <ChevronDown
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]:rotate-180"
+          className="size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-tool group-data-[panel-open]:rotate-180"
           aria-hidden
         />
       </CollapsibleTrigger>
-      <CollapsibleContent className="px-5 pb-5">{children}</CollapsibleContent>
+      <CollapsibleContent className="px-5 pb-6 sm:px-7">{children}</CollapsibleContent>
     </Collapsible>
   );
 }
