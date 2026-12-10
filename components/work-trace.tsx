@@ -84,10 +84,13 @@ export function ParsedChart({
 export function WorkTrace({
   stages,
   chart,
+  charts,
   explanationSource,
 }: {
   stages: Stage[];
   chart?: NormalizedChart;
+  /** mixed order: every chart (takes the place of chart) */
+  charts?: NormalizedChart[];
   explanationSource?: "llm" | "template";
 }) {
   return (
@@ -101,12 +104,14 @@ export function WorkTrace({
           </p>
         )}
         <StageList stages={stages} />
-        {chart && (
-          <div className="flex flex-col gap-2 border-t pt-4">
-            <p className="text-sm font-semibold">The chart as CrewFit read it</p>
-            <ParsedChart chart={chart} />
+        {(charts ?? (chart ? [chart] : [])).map((c, k, all) => (
+          <div key={k} className="flex flex-col gap-2 border-t pt-4">
+            <p className="text-sm font-semibold">
+              {all.length > 1 ? `Chart ${k + 1} as CrewFit read it` : "The chart as CrewFit read it"}
+            </p>
+            <ParsedChart chart={c} />
           </div>
-        )}
+        ))}
       </div>
     </Disclosure>
   );

@@ -22,10 +22,11 @@ The result has two layers:
 | Age range | two whole numbers | within 18–65 (the data's range); min ≤ max |
 | Max SKUs | whole number | 1–10. One SKU = one size in one length (e.g. "L · Short") |
 | Size chart | pasted text | A vendor's body-size chart copied from a web page. Inches or cm |
+| Second chart (optional) | pasted text | A second body-size chart for a **mixed order**, e.g. the women's cut of the same garment. Same rules |
 
 Defaults for the demo: 35 people, 60% women, ages 22–55, max 5 SKUs.
 
-No prices, budgets, rosters or images (see backlog).
+No prices, budgets, rosters or images (see backlog). At most two charts per order.
 
 ## 3. Chart parsing (LLM step)
 
@@ -103,6 +104,8 @@ All numbers shown in the UI come from here.
    - *Outside the chart entirely:* expected count by reason, **by reason × sex** (expected women and men), and the % of women and % of men outside the chart (denominator: all simulated women / men).
 6. **Confidence.** Predicted dims used (`chest`, `thigh`, `inseam` are predicted; the rest are measured) and `measured_dims_only`; the % of the simulated crew outside the Army data's body or age range; `not_checked` (= the chart's `unrecognized`); the order method (exhaustive/greedy); and the standing note that the crew is simulated from national data.
 7. **Facts.** A flat dictionary of named, pre-formatted values for the explanation (e.g. `covered_people`, `exact_people`, `one_size_up_people`, `covered_pct_women`, `top_outside_reason`, `shortest_length_starts` = `5'3"`). Built only from the result and the validated chart.
+
+8. **Mixed order (two charts).** Each chart is parsed, normalized and validated on its own; if either is rejected or unreadable, stop and say which chart (`chart_index`). Every person is sized on **each** chart. SKUs are prefixed with a chart label taken from the chart's name ("Women's", "Men's", "Unisex", else "Chart 1" / "Chart 2"; duplicates fall back to Chart 1 / Chart 2), e.g. "Women's M", "Men's L · Short". The candidate SKUs are the union. A person counts as exact if their own SKU on **any** chart is ordered, else one size up if their one-size-up SKU on any chart is ordered; they're assigned to the first chart (input order) that covers them. Sizing is by measurements only: anyone may be offered either chart. Someone fits if any chart fits them; outside every chart, the reason is the one both charts share, else "outside both charts". `loose somewhere` comes from the chart they're assigned to. The order is listed by chart, then size, then length. Facts: `smallest_size` / `largest_size` name each chart's end size ("Men's S / Women's XS"); length facts use the charts that list lengths. The result adds `charts: [{label, name}]` and `chart` joins both names with " + ".
 
 Result JSON shape: see `data/fixtures/crews/expected/*.json`. Other statuses: `rejected` (with `reason_code`, `reason`, `problems`) and `invalid_input` (with `errors`).
 

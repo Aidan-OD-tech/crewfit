@@ -15,17 +15,27 @@ export async function POST(req: Request): Promise<Response> {
   } catch {
     return Response.json({ status: "invalid_input", errors: ["the request body must be JSON"] }, { status: 400 });
   }
-  const b = (body ?? {}) as { crew?: unknown; chart_text?: unknown; options?: { force_explain_failure?: unknown } };
+  const b = (body ?? {}) as {
+    crew?: unknown;
+    chart_text?: unknown;
+    /** a mixed order: two chart texts (e.g. a men's and a women's cut) */
+    chart_texts?: unknown;
+    options?: { force_explain_failure?: unknown };
+  };
   const errors: string[] = [];
   if (typeof b.crew !== "object" || b.crew === null) errors.push("crew is required");
-  if (typeof b.chart_text !== "string") errors.push("chart_text must be text");
-  else if (b.chart_text.length > MAX_CHART_CHARS) errors.push(`chart_text is too long (max ${MAX_CHART_CHARS} characters)`);
+  const texts: unknown[] = Array.isArray(b.chart_texts) ? b.chart_texts : [b.chart_text];
+  if (texts.length < 1 || texts.length > 2) errors.push("send one or two charts");
+  else if (texts.some((t) => typeof t !== "string")) errors.push("chart_text must be text");
+  else if (texts.some((t) => (t as string).length > MAX_CHART_CHARS)) {
+    errors.push(`chart_text is too long (max ${MAX_CHART_CHARS} characters)`);
+  }
   if (errors.length) return Response.json({ status: "invalid_input", errors }, { status: 400 });
 
   // copy only the crew fields the spec defines; validateCrew checks their values
   const c = b.crew as Record<string, unknown>;
   const crew = Object.fromEntries(CREW_KEYS.map((k) => [k, c[k]])) as unknown as Crew;
-  const res = await runPipeline(crew, b.chart_text as string, {
+  const res = await runPipeline(crew, texts.length > 1 ? (texts as string[]) : (texts[0] as string), {
     forceExplainFailure: b.options?.force_explain_failure === true,
   });
   const code = res.status === "invalid_input" ? 400 : res.status === "error" ? 502 : 200;

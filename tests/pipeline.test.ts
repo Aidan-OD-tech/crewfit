@@ -71,6 +71,35 @@ describe("runPipeline", () => {
     expect(res.stages.every((s) => s.status === "done")).toBe(true);
   });
 
+  it("mixed order: reads both charts and matches the reference (fixture 19)", async () => {
+    // the fake parser answers by chart text, so the two charts parse in parallel
+    const parse: CompleteJson = async (req) =>
+      JSON.stringify(
+        toWire(readJson(`data/charts/${JSON.stringify(req).includes("WOMENS TEXT") ? "carhartt_womens_coverall" : "carhartt_mens_coverall"}.json`)),
+      );
+    const res = await runPipeline(DEMO, ["MENS TEXT", "WOMENS TEXT"], {
+      parseComplete: parse,
+      forceExplainFailure: true,
+    });
+    if (res.status !== "ok") throw new Error(res.status);
+    const want = readJson("data/fixtures/crews/expected/19_mixed_mens_womens_coverall.json");
+    expect(res.result.order).toEqual(want.order);
+    expect(res.result.facts).toEqual(want.facts);
+    expect(res.result.charts).toEqual(want.charts);
+    expect(res.charts).toHaveLength(2);
+    expect(res.stages.filter((s) => s.stage === "parse_chart")).toHaveLength(2);
+  }, 30_000);
+
+  it("mixed order: a rejected second chart says which chart", async () => {
+    const parse: CompleteJson = async (req) =>
+      JSON.stringify(
+        toWire(readJson(`data/charts/${JSON.stringify(req).includes("FLAT TEXT") ? "test_garment_flat_synthetic" : "carhartt_mens_coverall"}.json`)),
+      );
+    const res = await runPipeline(DEMO, ["MENS TEXT", "FLAT TEXT"], { parseComplete: parse, explainComplete: noCall });
+    expect(res.status).toBe("rejected");
+    if (res.status === "rejected") expect(res.chart_index).toBe(1);
+  });
+
   it("falls back to the template when the draft has a number of its own", async () => {
     const res = await runPipeline(DEMO, "chart text", {
       parseComplete: parseAs("carhartt_mens_coverall.json"),

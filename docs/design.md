@@ -24,7 +24,7 @@ Single page, two columns on desktop (inputs left ~40%, results right ~60%); stac
 
 ### Left: inputs (sticky on desktop)
 1. **Your crew:** headcount (5–500), % women (slider + number), age range (two numbers, 18–65), max SKUs (stepper 1–10, helper: "a SKU is one size in one length"). Whole numbers only.
-2. **Size chart:** large textarea, placeholder "Paste the vendor's body-size chart (copied from their website)". Helper: "Use the chart for the wearer's body measurements, not the garment's." Buttons: **Try an example** (Carhartt men's coverall + demo crew), **Try the women's chart** (Carhartt women's coverall, same crew), **Try a safety vest** (CornerStone hi-vis vest, body chest only, same crew), **Try a laid-flat chart** (the garment red-team case), and **Clear**.
+2. **Size chart:** large textarea, placeholder "Paste the vendor's body-size chart (copied from their website)". Helper: "Use the chart for the wearer's body measurements, not the garment's." Buttons: **Try an example** (Carhartt men's coverall + demo crew), **Try the women's chart** (Carhartt women's coverall, same crew), **Try men's + women's** (both Carhartt charts in one mixed order), **Try a safety vest** (CornerStone hi-vis vest, body chest only, same crew), **Try a laid-flat chart** (the garment red-team case), and **Clear**. Under the textarea, **+ Add a second chart (e.g. the women's cut)** opens a second, optional textarea for a mixed order; **Remove** closes it.
 3. **Primary button:** "Build my order". Disabled until the inputs are valid; inline validation messages.
 
 ### Right: results

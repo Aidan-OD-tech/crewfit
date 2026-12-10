@@ -16,7 +16,8 @@ export function ResultView({ res }: { res: Ok }) {
   const f = r.facts;
   const noOrder = r.order.length === 0 || r.covered_expected < 1;
   const step = nextStepText(r);
-  const dims = [...Object.keys(res.chart.dims), ...(res.chart.lengths_height_in ? ["stature"] : [])];
+  const charts = res.charts ?? [res.chart];
+  const dims = charts.flatMap((c) => [...Object.keys(c.dims), ...(c.lengths_height_in ? ["stature"] : [])]);
   const dimsUnique = [...new Set(dims)];
 
   return (
@@ -87,7 +88,7 @@ export function ResultView({ res }: { res: Ok }) {
 
       <div className="flex flex-col gap-4">
         <ConfidenceCard r={r} dims={dimsUnique} />
-        <WorkTrace stages={res.stages} chart={res.chart} explanationSource={res.explanation_source} />
+        <WorkTrace stages={res.stages} chart={res.chart} charts={res.charts} explanationSource={res.explanation_source} />
       </div>
     </div>
   );

@@ -22,24 +22,27 @@ type View =
   | { kind: "response"; res: PlanResponse }
   | { kind: "network_error"; message: string };
 
-export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> }) {
+export function CrewFitApp({ examples }: { examples: Record<Exclude<ExampleKey, "mixed">, string> }) {
   const [draft, setDraft] = useState<CrewDraft>(() => toDraft(DEMO_CREW));
   const [chartText, setChartText] = useState("");
+  /** second chart for a mixed order; null = only one chart */
+  const [chartText2, setChartText2] = useState<string | null>(null);
   const [view, setView] = useState<View>({ kind: "empty" });
-  const last = useRef<{ crew: Crew; chartText: string } | null>(null);
+  const last = useRef<{ crew: Crew; texts: string[] } | null>(null);
   const abort = useRef<AbortController | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const { crew, errors } = checkCrew(draft);
   const running = view.kind === "running";
-  const chartOk = chartText.trim().length > 0 && chartText.length <= MAX_CHART_CHARS;
+  const texts = chartText2 !== null && chartText2.trim() ? [chartText, chartText2] : [chartText];
+  const chartOk = chartText.trim().length > 0 && texts.every((t) => t.length <= MAX_CHART_CHARS);
   const canRun = !!crew && chartOk && !running;
 
-  async function run(c: Crew, text: string) {
+  async function run(c: Crew, runTexts: string[]) {
     abort.current?.abort();
     const ctrl = new AbortController();
     abort.current = ctrl;
-    last.current = { crew: c, chartText: text };
+    last.current = { crew: c, texts: runTexts };
     setView({ kind: "running" });
     // stacked layout: bring the results into view
     if (window.matchMedia("(max-width: 1023px)").matches) {
@@ -52,7 +55,7 @@ export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> 
         // ?template=1 forces the template summary (to show the "summary fell back" state)
         body: JSON.stringify({
           crew: c,
-          chart_text: text,
+          ...(runTexts.length > 1 ? { chart_texts: runTexts } : { chart_text: runTexts[0] }),
           ...(new URLSearchParams(window.location.search).get("template") === "1"
             ? { options: { force_explain_failure: true } }
             : {}),
@@ -75,19 +78,26 @@ export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> 
   }
 
   function onExample(key: ExampleKey) {
-    const text = examples[key];
     setDraft(toDraft(DEMO_CREW));
+    if (key === "mixed") {
+      setChartText(examples.mens);
+      setChartText2(examples.womens);
+      void run(DEMO_CREW, [examples.mens, examples.womens]);
+      return;
+    }
+    const text = examples[key];
     setChartText(text);
-    void run(DEMO_CREW, text);
+    setChartText2(null);
+    void run(DEMO_CREW, [text]);
   }
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (canRun && crew) void run(crew, chartText);
+    if (canRun && crew) void run(crew, texts);
   }
 
   function retry() {
-    if (last.current) void run(last.current.crew, last.current.chartText);
+    if (last.current) void run(last.current.crew, last.current.texts);
   }
 
   const setField = (field: CrewField, value: string) => setDraft((d) => ({ ...d, [field]: value }));
@@ -99,8 +109,13 @@ export function CrewFitApp({ examples }: { examples: Record<ExampleKey, string> 
         <ChartInput
           value={chartText}
           onChange={setChartText}
+          second={chartText2}
+          onSecondChange={setChartText2}
           onExample={onExample}
-          onClear={() => setChartText("")}
+          onClear={() => {
+            setChartText("");
+            setChartText2(null);
+          }}
           disabled={running}
           maxChars={MAX_CHART_CHARS}
         />
@@ -136,7 +151,14 @@ function Response({ res, onRetry }: { res: PlanResponse; onRetry: () => void }) 
     case "ok":
       return <ResultView res={res} />;
     case "rejected":
-      return <RejectedCard code={res.reason_code} reason={res.reason} chart={res.chart} stages={res.stages} />;
+      return (
+        <RejectedCard
+          code={res.reason_code}
+          reason={res.chart_index !== undefined ? `Chart ${res.chart_index + 1}: ${res.reason}` : res.reason}
+          chart={res.chart}
+          stages={res.stages}
+        />
+      );
     case "unreadable":
       return <UnreadableCard problems={res.problems} stages={res.stages} />;
     case "invalid_input":

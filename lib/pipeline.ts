@@ -4,9 +4,9 @@ import {
   loadPopulation,
   oneSizeUpBySku,
   simulateCrew,
-  sizePeople,
   validateCrew,
 } from "@/lib/engine";
+import { chartLabels, sizeOnCharts } from "@/lib/engine/run";
 import type { ChartProblem, Crew, NormalizedChart, OkResult } from "@/lib/engine/types";
 import type { CompleteJson } from "@/lib/llm/client";
 import { draftExplanation, fillAndCheck, templateExplanation, withNextStep } from "@/lib/llm/explain";
@@ -42,6 +42,8 @@ export type PlanResponse =
   | {
       status: "ok";
       chart: NormalizedChart;
+      /** mixed order only: every chart, in input order (chart = the first) */
+      charts?: NormalizedChart[];
       result: OkResult;
       /** expected people per ordered SKU who get it one size up (order table tag) */
       order_one_size_up: Record<string, number>;
@@ -49,8 +51,16 @@ export type PlanResponse =
       explanation_source: "llm" | "template";
       stages: Stage[];
     }
-  | { status: "rejected"; reason_code: string; reason: string; chart?: NormalizedChart; stages: Stage[] }
-  | { status: "unreadable"; problems: ChartProblem[]; stages: Stage[] }
+  | {
+      status: "rejected";
+      reason_code: string;
+      reason: string;
+      chart?: NormalizedChart;
+      /** mixed order only: which chart (0-based) was rejected */
+      chart_index?: number;
+      stages: Stage[];
+    }
+  | { status: "unreadable"; problems: ChartProblem[]; chart_index?: number; stages: Stage[] }
   | { status: "invalid_input"; errors: string[] }
   | { status: "error"; message: string; stages: Stage[] };
 
@@ -73,45 +83,67 @@ function timed<T>(stages: Stage[], stage: StageName, fn: () => T, detail: (out: 
   return out;
 }
 
+/**
+ * One chart text, or two for a mixed order (e.g. a men's and a women's cut): each is read and
+ * checked on its own (in parallel), then everyone is sized on both and one order mixes them.
+ */
 export async function runPipeline(
   crew: Crew,
-  chartText: string,
+  chartText: string | string[],
   opts: PipelineOptions = {},
 ): Promise<PlanResponse> {
   const errors = validateCrew(crew);
   if (errors.length) return { status: "invalid_input", errors };
-  if (typeof chartText !== "string") return { status: "invalid_input", errors: ["chart_text must be text"] };
+  const texts = Array.isArray(chartText) ? chartText : [chartText];
+  if (texts.length < 1 || texts.length > 2 || texts.some((t) => typeof t !== "string")) {
+    return { status: "invalid_input", errors: ["send one or two chart texts"] };
+  }
+  const mixed = texts.length > 1;
 
   const stages: Stage[] = [];
 
-  // parse → normalize → validate, with one repair retry
-  let read;
+  // parse → normalize → validate, with one repair retry (each chart on its own)
+  let reads;
   try {
-    read = await readChart(chartText, { complete: opts.parseComplete });
+    reads = await Promise.all(texts.map((t) => readChart(t, { complete: opts.parseComplete })));
   } catch (err) {
     console.error("chart parsing failed:", (err as Error).message);
     return { status: "error", message: "Couldn't reach the chart reader. Please try again.", stages };
   }
-  stages.push(...read.steps);
-  if (read.status === "rejected") {
-    return { status: "rejected", reason_code: read.reason_code, reason: read.reason, chart: read.chart, stages };
+  reads.forEach((read, k) =>
+    stages.push(...read.steps.map((st) => (mixed ? { ...st, detail: `Chart ${k + 1}: ${st.detail}` } : st))),
+  );
+  for (let k = 0; k < reads.length; k++) {
+    const read = reads[k];
+    const at = mixed ? { chart_index: k } : {};
+    if (read.status === "rejected") {
+      return { status: "rejected", reason_code: read.reason_code, reason: read.reason, chart: read.chart, ...at, stages };
+    }
+    if (read.status === "unreadable") return { status: "unreadable", problems: read.problems, ...at, stages };
   }
-  if (read.status === "unreadable") return { status: "unreadable", problems: read.problems, stages };
-  const chart = read.chart;
+  const charts = reads.map((r) => (r.status === "ok" ? r.chart : null)).filter((c): c is NormalizedChart => c !== null);
+  const warnings = reads.flatMap((r) => (r.status === "ok" ? r.warnings : []));
+  const chart = charts[0];
+  const labels = chartLabels(charts);
 
   // engine (code): every number shown comes from here
   const pop = loadPopulation();
   const people = timed(stages, "simulate", () => simulateCrew(pop, crew), (p) =>
     `${crew.headcount} people simulated from ${p.n} NHANES adults aged ${crew.age_min}–${crew.age_max}, ${crew.pct_women}% women`,
   );
-  const sized = timed(stages, "size", () => sizePeople(people, chart), (s) => {
-    const fits = s.fitsChart.reduce((a, x) => a + x, 0);
-    return `${fits} of ${people.n} NHANES adults fit a size on the chart`;
+  const sized = timed(stages, "size", () => sizeOnCharts(people, charts), (tables) => {
+    if (!labels) {
+      const fits = tables[0].fitsChart.reduce((a, x) => a + x, 0);
+      return `${fits} of ${people.n} NHANES adults fit a size on the chart`;
+    }
+    const per = tables.map((t, k) => `${t.fitsChart.reduce((a, x) => a + x, 0)} fit the ${labels[k]} chart`);
+    const either = people.columns.age.reduce((a, _, i) => a + (tables.some((t) => t.fitsChart[i]) ? 1 : 0), 0);
+    return `${per.join(", ")}; ${either} of ${people.n} NHANES adults fit at least one`;
   });
-  const choice = timed(stages, "order", () => chooseOrder(people, sized, crew.max_skus), (c) =>
-    `${c.method} search; chose ${plural(c.chosen.length, "SKU")} (max ${crew.max_skus})`,
+  const choice = timed(stages, "order", () => chooseOrder(people, mixed ? sized : sized[0], crew.max_skus), (c) =>
+    `${c.method} search${mixed ? " over both charts' SKUs" : ""}; chose ${plural(c.chosen.length, "SKU")} (max ${crew.max_skus})`,
   );
-  const result = timed(stages, "summarize", () => buildSummary(crew, chart, read.warnings, people, sized, choice), (r) =>
+  const result = timed(stages, "summarize", () => buildSummary(crew, charts, warnings, people, sized, choice), (r) =>
     `${plural(r.order.length, "order line")}, ${plural(r.units_ordered, "unit")}; ${Object.keys(r.facts).length} facts for the explanation`,
   );
 
@@ -155,7 +187,16 @@ export async function runPipeline(
     }
   }
   if (explanation !== null) {
-    return { status: "ok", chart, result, order_one_size_up: orderOneSizeUp, explanation, explanation_source: "llm", stages };
+    return {
+      status: "ok",
+      chart,
+      ...(mixed ? { charts } : {}),
+      result,
+      order_one_size_up: orderOneSizeUp,
+      explanation,
+      explanation_source: "llm",
+      stages,
+    };
   }
   if (!stages.some((s) => s.stage === "fill_and_check")) {
     stages.push({ stage: "fill_and_check", status: "skipped", detail: `template used because ${fallbackWhy}`, ms: 0 });
@@ -163,6 +204,7 @@ export async function runPipeline(
   return {
     status: "ok",
     chart,
+    ...(mixed ? { charts } : {}),
     result,
     order_one_size_up: orderOneSizeUp,
     explanation: templateExplanation(result),

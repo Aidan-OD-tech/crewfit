@@ -2,7 +2,6 @@
 
 Don't build these unless the user asks. Kept here so good ideas aren't lost.
 
-- **Mix charts in one order** (men's and women's cuts, or two vendors). Size everyone on each chart separately, then let the optimizer choose SKUs from the combined list, so the order can mix "Women's M" and "Men's L · Short" purely by measurements. A moderate engine change (two charts per run, combined candidate list), not a rebuild. Strong idea for the final.
 - **Unisex single-chart demo option.** DuPont Tyvek coveralls publish one unisex table with "fits chest" and "fits height" columns next to garment columns (chest width, inseam). It would size everyone on one chart, use the predicted chest, and test the parser's body-vs-garment column handling. Verify the current data sheet before using it.
 - **Low-confidence mode for gloves and other weakly predicted gear.** Instead of rejecting, answer with a clear warning ("hand sizes are estimated; roughly half the crew could land in the wrong size, so plan a try-on"). Needs a hand-length chart mapping; hand circumference stays unsupported.
 - **Roster input.** Let buyers enter real heights, waists and hips (or upload a CSV) so the order is built on actual people, catching outliers the simulation can't.
