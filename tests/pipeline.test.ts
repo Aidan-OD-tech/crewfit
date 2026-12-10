@@ -106,6 +106,9 @@ describe("runPipeline", () => {
     expect(res.result.order).toEqual(want.order);
     expect(res.result.charts?.map((c) => c.label)).toEqual(["Men's", "Women's"]);
     expect(res.result.order.every((o) => !o.sku.startsWith("Chart"))).toBe(true);
+    // the product names are cleaned for display ("MEN'S COVERALLS SIZE GUIDE" → "Men's Coveralls")
+    expect(res.result.charts?.map((c) => c.name)).toEqual(["Men's Coveralls", "Women's Coveralls"]);
+    expect(res.result.chart).toBe("Men's Coveralls + Women's Coveralls");
   }, 30_000);
 
   it("nameWithCut keeps a parsed name that already says the cut, and leaves single words alone", () => {

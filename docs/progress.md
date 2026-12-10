@@ -4,6 +4,18 @@ Agents: update this at the end of every phase. Newest entry on top. Keep entries
 
 ---
 
+## Packaging for submission (2026-12-10)
+**Done**
+- README rewritten for the submission: live URL first, what it does (vests, two-chart orders, editable order), how it works with the diagram, benchmark summary and how to run it, data sources and documentation, and local setup (your own OpenAI key + `OPENAI_MODEL`).
+- `docs/architecture.md`: diagram and API contract updated for inseam, vests, two charts (`chart_texts`, `charts`) and `/api/rescore`. Image for the portfolio: `docs/system-diagram.svg` / `.png`.
+- Chart names cleaned for display (`lib/chart-name.ts`, applied in the pipeline): "MEN'S COVERALLS SIZE GUIDE" → "Men's Coveralls". Drops size guide / size chart wording and title-cases shouted words; keeps the cut, so mixed-order labels and every number are unchanged. Tests: `tests/chart-name.test.ts`, plus the mixed-order pipeline test checks the names.
+- Notebooks 01 and 02 re-run with outputs (outside the repo, per Aidan): the prepared data files reproduce byte for byte. Filled copies (.ipynb + PDF) are in the project files under `final/notebooks/`, not committed.
+
+**Open issues**
+- The live site needs a deploy after merge for the cleaned names.
+
+---
+
 ## Polish: spec-sheet styling (2026-12-10)
 **Why**
 - A final styling pass on the workwear look, after the editable order landed.

@@ -6,6 +6,7 @@ import {
   simulateCrew,
   validateCrew,
 } from "@/lib/engine";
+import { cleanChartName } from "@/lib/chart-name";
 import { chartLabels, nameWithCut, sizeOnCharts } from "@/lib/engine/run";
 import type { ChartProblem, Crew, NormalizedChart, OkResult } from "@/lib/engine/types";
 import type { CompleteJson } from "@/lib/llm/client";
@@ -122,7 +123,12 @@ export async function runPipeline(
     if (read.status === "unreadable") return { status: "unreadable", problems: read.problems, ...at, stages };
   }
   const charts = reads
-    .map((r, k) => (r.status === "ok" ? (mixed ? { ...r.chart, name: nameWithCut(r.chart.name, texts[k]) } : r.chart) : null))
+    .map((r, k) => {
+      if (r.status !== "ok") return null;
+      // display name only: the cut comes from the pasted text in a mixed order, then "SIZE GUIDE" wording is dropped
+      const name = mixed ? nameWithCut(r.chart.name, texts[k]) : r.chart.name;
+      return { ...r.chart, name: cleanChartName(name) };
+    })
     .filter((c): c is NormalizedChart => c !== null);
   const warnings = reads.flatMap((r) => (r.status === "ok" ? r.warnings : []));
   const chart = charts[0];
