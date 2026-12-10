@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "started_at": "2026-12-10T02:52:14.524Z",
+    "model": "gpt-6.2-sol",
+    "repeats": 3,
+    "systems": [
+      "crewfit",
+      "baseline",
+      "crewfit-oracle"
+    ],
+    "cases": 27,
+    "note": "b01-b24 from 2026-12-10-02-52 run, b25-b27 from 2026-12-10-03-00 run; same model, 3 repeats",
+    "rescored_at": "2026-12-10T03:01:37.881Z"
+  },
+  "systems": [
+    {
+      "system": "crewfit",
+      "rows": 81,
+      "repeats": 3,
+      "task_success_pct": 100,
+      "task_success_by_category_pct": {
+        "ordinary": 100,
+        "difficult": 100,
+        "edge": 100
+      },
+      "task_success_per_repeat_pct": [
+        100,
+        100,
+        100
+      ],
+      "right_call_pct": 100,
+      "correct_refusals": "15/15",
+      "false_refusals": "0/66",
+      "refusal_reason_match_pct": 100,
+      "order_valid_pct": 100,
+      "near_optimal_pct": 100,
+      "mean_coverage_ratio": 1.001,
+      "honest_numbers_pct": 100,
+      "mean_claim_error_people": 0.077,
+      "parse_exact_pct": 100,
+      "llm_explanation_pct": 100,
+      "median_latency_ms": 9259,
+      "errors": 0
+    },
+    {
+      "system": "baseline",
+      "rows": 81,
+      "repeats": 3,
+      "task_success_pct": 37,
+      "task_success_by_category_pct": {
+        "ordinary": 23.8,
+        "difficult": 20.5,
+        "edge": 81
+      },
+      "task_success_per_repeat_pct": [
+        37,
+        37,
+        37
+      ],
+      "right_call_pct": 100,
+      "correct_refusals": "15/15",
+      "false_refusals": "0/66",
+      "refusal_reason_match_pct": null,
+      "order_valid_pct": 95.5,
+      "near_optimal_pct": 81.8,
+      "mean_coverage_ratio": 0.919,
+      "honest_numbers_pct": 24.2,
+      "mean_claim_error_people": 5.109,
+      "parse_exact_pct": null,
+      "llm_explanation_pct": null,
+      "median_latency_ms": 8042,
+      "errors": 0
+    },
+    {
+      "system": "crewfit-oracle",
+      "rows": 27,
+      "repeats": 1,
+      "task_success_pct": 100,
+      "task_success_by_category_pct": {
+        "ordinary": 100,
+        "difficult": 100,
+        "edge": 100
+      },
+      "task_success_per_repeat_pct": [
+        100
+      ],
+      "right_call_pct": 100,
+      "correct_refusals": "5/5",
+      "false_refusals": "0/22",
+      "refusal_reason_match_pct": 100,
+      "order_valid_pct": 100,
+      "near_optimal_pct": 100,
+      "mean_coverage_ratio": 1.001,
+      "honest_numbers_pct": 100,
+      "mean_claim_error_people": 0.068,
+      "parse_exact_pct": 100,
+      "llm_explanation_pct": null,
+      "median_latency_ms": 9,
+      "errors": 0
+    }
+  ]
+}
